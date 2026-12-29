@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.0](https://github.com/nicscda/fist-framework/compare/v1.0.4...v2.0.0) (2026-12-29)
+
+
+### ⚠ BREAKING CHANGES
+
+* :rocket: sync framework assets for 2.0.0
+
+### Features
+
+* :rocket: sync framework assets for 2.0.0 ([b1e9175](https://github.com/nicscda/fist-framework/commit/b1e917585cb29a4ae4276127be4b90a653a98e83))
+
 ## [1.0.4](https://github.com/nicscda/fist-framework/compare/v1.0.3...v1.0.4) (2026-08-17)
 
 
