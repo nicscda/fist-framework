@@ -2,14 +2,24 @@
 type: technique
 id: T0020.003
 name: 冒名知名人物
+name_en: "Impersonate Public Figures"
 tactic_id: TA0004
 description: |
   詐騙者冒充名人、投資顧問或具有社會影響力等人物，聲稱借錢或提供投資機會，以騙取受害者信任或金錢。
 
+description_en: |
+  Fraudsters impersonate celebrities, investment advisors, or figures with social influence, claiming to borrow money or offering investment opportunities, in order to obtain victims' trust or money by fraud.
+
 permissions: []
 platforms: []
 tools: []
-mitigations: []
+mitigations:
+  - id: M0001
+    description: "查證發送者身分可識破冒用權威或知名人士的訊息。"
+    description_en: "Checking the sender identity can expose messages that impersonate authorities or celebrities."
+  - id: M0005
+    description: "確認投資顧問公司是否合法登記，可識破假投資與冒名投顧。"
+    description_en: "Checking whether an investment adviser is lawfully registered can expose fake investments and impersonated advisers."
 detection:
   description:
   components: []

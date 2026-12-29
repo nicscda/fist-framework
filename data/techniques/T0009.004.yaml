@@ -2,11 +2,17 @@
 type: technique
 id: T0009.004
 name: 製作假慈善募款文本
+name_en: "Create Fake Charity Fundraising Scripts"
 tactic_id: TA0002
 description: |
   這類手法通常假借慈善機構的名義，並聲稱有大型災難或緊急事件，誘騙受害者捐款或提供個人資料。
 
-  詐騙者利用受害者的愛心，詐騙其將金錢匯款至假冒的慈善組織或個人帳戶。詐騙者可能會偽裝成知名慈善機構的代表，甚至建立假網站或社群媒體帳號，以增加其可信度。這類手法通常聲稱有緊急事件或大型災難發生，需要大量資金支援，並承諾捐款者將獲得榮譽或其他福利。受害者在被誘導捐款後，造成金錢損失，或因此提供機敏資訊。
+  詐騙者假借救助名義，要求將金錢匯款至假冒的慈善組織或個人帳戶。詐騙者可能會偽裝成知名慈善機構的代表，甚至建立假網站或社群媒體帳號，以增加其可信度。這類手法通常聲稱有緊急事件或大型災難發生，需要大量資金支援，並承諾捐款者將獲得榮譽或其他福利。受害者在被誘導捐款後，造成金錢損失，或因此提供機敏資訊。
+
+description_en: |
+  This type of technique usually falsely uses the name of a charitable organization and claims that a large disaster or emergency has occurred, inducing victims to donate money or provide personal data.
+
+  Fraudsters use a relief pretext to require remittance to a fake charitable organization or a personal account. Fraudsters may disguise themselves as representatives of well-known charitable organizations, and even set up fake websites or social media accounts to increase their credibility. This type of technique usually claims that an emergency or large disaster has occurred, that a large amount of funding is needed, and promises that donors will receive honors or other benefits. After victims are induced to donate, they suffer monetary loss, or thereby provide sensitive information.
 
 permissions: []
 platforms: []

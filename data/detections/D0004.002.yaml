@@ -1,6 +1,7 @@
 type: component
 id: D0004.002
 name: 交易金額
+name_en: "Transaction Amounts"
 description: |
   透過統計分析與機器學習模型，檢測交易金額是否異常。
 
@@ -17,6 +18,23 @@ description: |
   - 比對行業標準
 
     企業帳戶交易金額應符合行業基準，若發現零售業帳戶出現頻繁大額匯款，可能是詐騙或非法資金流動。
+
+description_en: |
+  Detect whether transaction amounts are abnormal through statistical analysis and machine learning models.
+
+  Detection methods:
+
+  - Detect abnormally large transactions
+
+    If an account's transaction amount is clearly higher than the historical baseline of that account or industry, it may be a transfer of fraud funds.
+
+  - Detect abnormally small high-frequency transactions
+
+    If an account has consecutive small transactions whose total exceeds the normal range, it may be money laundering that evades monitoring. For example: multiple transactions of New Taiwan Dollar (TWD) 490,000 within a short time may be a strategy to evade bank large-value cash transaction reporting.
+
+  - Compare with industry standards
+
+    Enterprise account transaction amounts should conform to industry baselines; if frequent large remittances appear in a retail account, it may be fraud or illegal fund flows.
 
 external_references:
   - source_name: FIST

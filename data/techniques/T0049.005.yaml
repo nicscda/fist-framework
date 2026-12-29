@@ -2,6 +2,7 @@
 type: technique
 id: T0049.005
 name: 租借虛擬主機
+name_en: "Rent Virtual Servers"
 tactic_id: TA0008
 description: |
   利用租借來自不同國家的虛擬主機來隱藏詐騙者的真實位置，增加追蹤困難度。
@@ -34,12 +35,49 @@ description: |
 
   此外，這種技術可能被廣泛用於其他非法活動中，如散布惡意程式、釣魚網站的架設等，對網路安全環境構成嚴重威脅。
 
+description_en: |
+  Use rented virtual servers from different countries to hide fraudsters' true location, increasing the difficulty of tracking.
+
+  Fraudsters use rented virtual servers (VPS) from different countries to hide their true location, in order to reduce the possibility of being traced to the source and increase the difficulty of tracking. By using virtual servers dispersed across multiple geographic locations, fraudsters can blur the true origin of operations, making tracking and analysis by law enforcement units and security analysts more difficult.
+
+  Methods of execution:
+
+  - Renting virtual servers in multiple countries
+
+    Fraudsters choose to rent virtual servers in different countries, and disperse servers and related data of fraud operations for storage in multiple countries, in order to reduce the risk that a single server or location is locked onto.
+
+  - Using anonymous payment methods
+
+    Fraudsters usually use cryptocurrency such as Bitcoin or other anonymous payment means to rent virtual servers, in order to avoid payment information exposing their identity.
+
+  - Hiding traffic sources
+
+    Fraudsters often combine VPN or proxy servers so that traffic is forwarded from multiple countries and then the virtual server carries out the final operation, in order to reduce the possibility of tracing to the true IP address.
+
+  Characteristics or indicators:
+
+  - IP addresses of fraud operation servers change frequently and are usually dispersed across multiple geographic locations.
+  - Server operation shows payment records from anonymous payment platforms, increasing the covertness of the renter's identity.
+  - Frequently switching different IPs or using VPN, showing highly anonymized operation of fraud operations.
+
+  Possible harm:
+
+  Fraudsters use virtual servers to carry out operations, making it harder to trace the source and the operations, causing law enforcement units difficulty in confirming fraudsters' actual location when investigating fraud operations.
+
+  In addition, this technique may be widely used in other illegal activities, such as spreading malware and setting up phishing websites, posing a serious threat to the cybersecurity environment.
+
 permissions: []
-platforms: []
-tools: []
+platforms:
+  - IaaS
+tools:
+  - id: TL0038
+    description: "可用於查詢 IP 位址信譽。"
 mitigations: []
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0003.002
+      description: "分析詐騙活動使用的 IP 位址與信譽。"
 
 external_references: []

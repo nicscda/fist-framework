@@ -364,7 +364,11 @@ def get_git_metadata(files: list[Path]):
                 timeout=10,
             ).stdout.split("\n\n\n"):
                 lines = iter(chunk.splitlines())
-                if first := next(lines, None):
+                first = next(lines, None)
+                # `%n%n%aI` leaves leading blank lines on the first chunk.
+                while first == "":
+                    first = next(lines, None)
+                if first:
                     committed = datetime.fromisoformat(first)
                     for line in lines:
                         if line:

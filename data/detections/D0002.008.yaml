@@ -1,6 +1,7 @@
 type: component
 id: D0002.008
 name: 自動化行為
+name_en: "Automated Behavior"
 description: |
   偵測使用機器人帳號的行為，例如：自動回覆、批量發佈詐騙廣告、釣魚連結等，以迅速、大量觸及潛在受害者，並誘導其上當。
 
@@ -21,6 +22,27 @@ description: |
   - 互動模式分析
     
     檢測缺乏真實互動、只進行單向發佈的帳號特徵。
+
+description_en: |
+  Detect behavior that uses bot accounts, for example: automatic replies, bulk publishing of fraud advertisements, phishing links, and so on, to reach potential victims quickly and in large numbers, and induce them to fall for the fraud.
+
+  Detection methods:
+
+  - Machine learning behavior pattern analysis
+
+    Detect posting and commenting patterns at fixed intervals.
+
+  - Account activity time analysis
+
+    Analyze whether account activity times are overly regular or abnormally concentrated.
+
+  - Content repetition detection
+
+    Identify accounts that publish large volumes of identical or highly similar content.
+
+  - Interaction pattern analysis
+
+    Detect account features that lack real interaction and only perform one-way publishing.
 
 external_references:
   - source_name: FIST

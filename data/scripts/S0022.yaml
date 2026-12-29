@@ -1,0 +1,101 @@
+type: script
+id: S0022
+name: 假預付型消費詐騙
+name_en: Fake Prepaid Consumption Fraud
+family_id: transaction_fraud
+family_name: 交易欺詐類
+family_name_en: Transaction fraud
+category_id: PRODUCT_AND_SERVICE
+category_secondary: null
+case_types:
+  - 假預付型消費詐財詐騙
+case_types_en:
+  - Fake prepaid consumption fraud
+description: 清華大學團隊的 22 套劇本之一：假預付型消費詐騙。階段依序描述詐騙者的接觸、操作與取財步驟，並對應現行手法編號。
+description_en:
+  "One of the 22 scripts from the NTHU team: Fake Prepaid Consumption Fraud.
+  Stages describe, in order, how the fraudster makes contact, operates, and takes property,
+  and map those steps to current technique IDs."
+stages:
+  - id: S0022.01
+    title: 以刷卡代購佣金吸引聯繫
+    title_en: Attract contact with card-purchase commissions
+    description: 詐騙者以刷卡交易可賺高額佣金為由，吸引民眾聯繫代購。
+    description_en:
+      The fraudster attracts contact by claiming that card purchases for a buying
+      agent earn a large commission.
+    techniques:
+      - T0009
+      - T0009.002
+      - T0009.005
+      - T0014
+      - T0017
+      - T0017.001
+      - T0020
+      - T0021
+      - T0028
+      - T0030
+      - T0034
+      - T0036
+      - T0041
+      - T0042
+      - T0045
+      - T0051
+      - T0058
+      - T0060
+  - id: S0022.02
+    title: 支付小額佣金並鼓吹加碼
+    title_en: Pay a small commission and urge larger spending
+    description: 詐騙者支付小額交易佣金營造賺錢假象，誘使提高刷卡額度，並鼓吹親友加入。
+    description_en:
+      The fraudster pays a small commission to fake a profit, induces a higher
+      card limit, and urges relatives to join.
+    techniques:
+      - T0014
+      - T0015
+      - T0017
+      - T0017.001
+      - T0017.004
+      - T0018
+      - T0020.002
+      - T0034
+      - T0034.001
+      - T0035
+      - T0039
+      - T0045
+  - id: S0022.03
+    title: 偽稱交易涉及刑案並要求賠償
+    title_en: Claim a criminal case and demand compensation
+    description: 詐騙者謊稱交易涉及刑案或警示帳戶，要求負擔賠償責任。
+    description_en:
+      The fraudster claims the transactions involve a criminal case or a flagged
+      account and demands compensation.
+    techniques:
+      - T0009.006
+      - T0009.008
+      - T0017.006
+      - T0020.001
+      - T0020.002
+      - T0020.004
+      - T0034
+      - T0034.002
+  - id: S0022.04
+    title: 轉介借貸並擴大債務
+    title_en: Refer a lender and expand the debt
+    description: 詐騙者介紹借貸來源，使被害人承擔一連串高額債務。
+    description_en:
+      The fraudster refers a lender and leaves the victim with a series of large
+      debts.
+    techniques:
+      - T0009.007
+      - T0017.001
+      - T0020.002
+      - T0027
+      - T0030
+      - T0033
+      - T0034
+      - T0038
+external_references:
+  - source_name: 清華大學團隊
+    description: 22 套詐騙劇本
+    description_en: Twenty-two fraud scripts

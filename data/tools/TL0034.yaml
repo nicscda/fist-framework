@@ -2,8 +2,12 @@
 type: tool
 id: TL0034
 name: BotSentinel
+name_en: "BotSentinel"
 description: |
   BotSentinel 利用機器學習技術分析社群平台上帳號的行為模式，包括固定間隔發文與重複留言等，進而辨識機器人和自動化行為。
+
+description_en: |
+  BotSentinel uses machine learning techniques to analyze behavior patterns of accounts on social platforms, including posting at fixed intervals and repetitive comments, and thereby identifies bots and automated behavior.
 
 platforms: []
 tool_types: []

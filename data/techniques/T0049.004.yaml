@@ -2,18 +2,27 @@
 type: technique
 id: T0049.004
 name: 多層邀請
+name_en: "Use Multi-Layer Invitations"
 tactic_id: TA0008
 description: |
   詐騙集團透過多層的邀請鏈，引導目標進入不同的通訊軟體或平台，每一層邀請都製造出斷點，讓外部難以追蹤到最終的詐騙源頭。
 
-  詐騙集團運用這種技術，會首先透過某個渠道（例如：社群媒體、電子郵件或簡訊）發出初始邀請，吸引受害者進行互動。受害者回應後，詐騙者會隨即引導其進入另一個通訊軟體或平台，例如：從 Facebook 轉到 Line，再從 Line 轉到其他加密通訊軟體。在每一層轉換途中，詐騙者故意製造出通訊斷點，讓執法機關難以追蹤溯源，進而掩蓋其真實身分與位置。這種手法不僅增加了追蹤難度，也增加受害者的判斷難度，逐步降低其防備心。
+  詐騙集團運用這種技術，會首先透過某個渠道（例如：社群媒體、電子郵件或簡訊）發出初始邀請，吸引受害者進行互動。受害者回應後，詐騙者會隨即引導其進入另一個通訊軟體或平台，例如：從 Facebook 轉到 Line，再從 Line 轉到其他加密通訊軟體。在每一層轉換途中，詐騙者故意製造出通訊斷點，讓執法機關難以追蹤溯源，進而掩蓋其真實身分與位置。這種手法增加了追蹤難度，並讓受害者在多次轉換後較難一次核對全部對話。
+
+description_en: |
+  Fraud groups use multi-layer invitation chains to guide targets into different messaging apps or platforms. Each layer of invitation creates a breakpoint, making it difficult for outsiders to trace the ultimate fraud source.
+
+  When fraud groups use this technique, they first send an initial invitation through some channel (for example: social media, email, or SMS), attracting victims to interact. After victims respond, fraudsters immediately guide them into another messaging app or platform, for example: from Facebook to Line, and then from Line to other encrypted messaging apps. At each layer of transition, fraudsters deliberately create communication breakpoints, making it difficult for law enforcement agencies to trace the source, and thereby concealing their true identity and location. This technique increases the difficulty of tracking, and makes it harder for victims to check the whole conversation after repeated channel changes.
 
 permissions: []
 platforms: []
 tools: []
 mitigations: []
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0002.006
+      description: "偵測誘導受害者轉移至其他平台的行為。"
 
 external_references: []

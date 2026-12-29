@@ -1,0 +1,28 @@
+---
+# Topic: Category Template
+# Author: NICS
+
+# yaml-language-server: $schema=
+
+type: category
+id: "CHARITY"
+name: "changeme"
+name_en: "changeme"
+description: |
+  changeme
+description_en: |
+  changeme
+inclusion: |
+  changeme
+inclusion_en: |
+  changeme
+exclusion: |
+  changeme
+exclusion_en: |
+  changeme
+judgment_order: |
+  changeme
+judgment_order_en: |
+  changeme
+external_references: []
+contributors: []

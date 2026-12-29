@@ -2,8 +2,12 @@
 type: tool
 id: TL0044
 name: Numverify
+name_en: "Numverify"
 description: |
   Numverify 提供電話號碼驗證與國際號碼查詢服務，能夠辨識號碼的類型、地區與運營商資料。
+
+description_en: |
+  Numverify provides phone number validation and international number lookup services, and can identify a number's type, region, and carrier data.
 
 platforms: []
 tool_types: []

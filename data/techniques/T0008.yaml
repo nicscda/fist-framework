@@ -2,18 +2,40 @@
 type: technique
 id: T0008
 name: 多媒體素材製作
+name_en: "Create Multimedia Materials"
 tactic_id: TA0002
 description: |
   詐騙者透過製作高質量的影片、圖片或聲音內容，提升詐騙劇本的可信度與說服力。偽造內容主要包含靜態圖像如官方證件、企業商標、通知文件，以及動態內容如宣傳影片、廣告素材，並輔以各類音訊內容。
 
   在技術層面，詐騙者廣泛運用 Deepfake 影像合成、生成式 AI 模型、專業影像處理及音訊編輯等工具，結合網路上豐富的開源素材與現成模板，大幅降低了多媒體偽造的技術門檻。這些工具的整合應用使詐騙者得以低成本、高效率地產出具有高度真實感的偽造內容，從而提升詐騙活動的整體成功率。
 
+description_en: |
+  Fraudsters produce high-quality video, image, or audio content to increase the credibility and persuasiveness of fraud scripts. Forged content mainly includes static images such as official identity documents, corporate logos, and notice documents, as well as dynamic content such as promotional videos and advertising materials, supplemented by various types of audio content.
+
+  At the technical level, fraudsters widely use tools such as Deepfake image synthesis, generative AI models, professional image processing, and audio editing, combined with abundant open-source materials and ready-made templates on the internet, which has greatly lowered the technical threshold for multimedia forgery. The integrated use of these tools enables fraudsters to produce highly realistic forged content at low cost and high efficiency, thereby increasing the overall success rate of fraud operations.
+
 permissions: []
 platforms: []
-tools: []
-mitigations: []
+tools:
+  - id: TL0006
+    description: "可用於影像取證，檢測圖片的操縱痕跡。"
+  - id: TL0007
+    description: "可用於檢查圖片元數據是否矛盾。"
+  - id: TL0012
+    description: "可用於驗證影片的真實性。"
+  - id: TL0014
+    description: "可用於檢查圖像和影片的完整性。"
+mitigations:
+  - id: M0001
+    description: "交叉比對可靠來源並利用查核平台，可驗證偽造的影音內容。"
+    description_en: "Cross-checking reliable sources and using verification platforms can validate forged audio or video."
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0001.003
+      description: "檢查影像是否經過拼接或變造，可發現偽造的圖片與文件影像。"
+    - id: D0001.006
+      description: "檢查影片是否經過後製變造。"
 
 external_references: []

@@ -2,11 +2,17 @@
 type: technique
 id: T0048.002
 name: 銷毀身分文件或證據
+name_en: "Destroy Identity Documents or Evidence"
 tactic_id: TA0008
 description: |
   詐騙者會徹底銷毀涉及詐騙行動的文件或物證，以避免這些證據落入執法機關手中。
 
   手法包括焚燒、粉碎或丟棄在難以尋找的位置等方式，確保所有證據無法被復原。
+
+description_en: |
+  Fraudsters thoroughly destroy documents or physical evidence involved in fraud operations, in order to prevent this evidence from falling into the hands of law enforcement agencies.
+
+  Methods include burning, shredding, or discarding in hard-to-find locations, ensuring that all evidence cannot be restored.
 
 permissions: []
 platforms: []

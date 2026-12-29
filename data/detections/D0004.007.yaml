@@ -1,6 +1,7 @@
 type: component
 id: D0004.007
 name: 帳戶
+name_en: "Accounts"
 description: |
   偵測涉及詐騙的銀行或支付帳戶，辨識可疑的多層資金流動。
 
@@ -13,6 +14,19 @@ description: |
   - 關聯帳戶網路偵測
 
     例如：10個帳戶共用同一個手機號碼
+
+description_en: |
+  Detect bank or payment accounts involved in fraud, and identify suspicious multi-layer fund flows.
+
+  Detection methods:
+
+  - Account lifecycle monitoring
+
+    For example: large inflows and outflows immediately after a new account is opened
+
+  - Linked account network detection
+
+    For example: 10 accounts sharing the same mobile phone number
 
 external_references:
   - source_name: FIST

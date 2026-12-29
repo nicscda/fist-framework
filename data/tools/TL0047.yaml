@@ -2,8 +2,12 @@
 type: tool
 id: TL0047
 name: Chainalysis
+name_en: "Chainalysis"
 description: |
   Chainalysis 提供虛擬貨幣與資金流向追蹤解決方案，利用交易圖譜分析技術識別異常資金流動，可檢測多層洗錢和資金逆向回流行為。
+
+description_en: |
+  Chainalysis provides cryptocurrency and fund flow tracing solutions, using transaction graph analysis techniques to identify abnormal fund flows, and can detect multi-layer money laundering and reverse fund return behavior.
 
 platforms: []
 tool_types: []

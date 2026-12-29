@@ -2,12 +2,20 @@
 type: mitigation
 id: M0007
 name: 查詢是否為詐騙 Line ID
+name_en: "Check Whether a LINE ID Is Fraudulent"
 description: |
   若接獲疑似詐騙電話、假投資廣告或陌生簡訊要求加入 LINE，可至 165 反詐騙網站輸入關鍵字，查詢是否曾被通報。
 
   1. 前往 165 反詐騙網站查詢涉詐資訊，檢視是否有被通報記錄
   2. 立即封鎖或停止聯繫高風險帳號，並通報親友避免同樣受騙
   3. 若已受害或匯款，立即蒐集相關證據並報案
+
+description_en: |
+  If you receive a suspected fraud call, a fake investment advertisement, or a message from an unknown sender asking you to add a LINE contact, you can go to the 165 Anti-Fraud Network, enter keywords, and check whether it has been reported.
+
+  1. Go to the 165 Anti-Fraud Network to look up fraud-related information and see whether there is a report record
+  2. Immediately block or stop contacting high-risk accounts, and notify relatives and friends so they do not fall for the same scam
+  3. If you have already been victimized or have remitted money, immediately collect relevant evidence and report to the police
 
 external_references:
   - source_name: 詐騙 LINE ID 公告頁面

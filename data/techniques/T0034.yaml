@@ -2,16 +2,23 @@
 type: technique
 id: T0034
 name: 騙取金錢
+name_en: "Obtain Money by Fraud"
 tactic_id: TA0006
 description: |
   詐騙者已成功執行具體行動，通過各種手段實現資金轉移，完成詐騙目的。
+
+description_en: |
+  Fraudsters have successfully carried out specific actions, achieved fund transfer through various means, and completed the fraud purpose.
 
 permissions: []
 platforms: []
 tools: []
 mitigations: []
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0004.002
+      description: "檢測異常的交易金額。"
 
 external_references: []

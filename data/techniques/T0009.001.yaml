@@ -2,18 +2,33 @@
 type: technique
 id: T0009.001
 name: 製作假交友文本
+name_en: "Create Fake Romance Scripts"
 tactic_id: TA0002
 description: |
-  這類手法通常透過偽造的個人資料、照片和吸引人的描述來與潛在受害者建立聯繫。並透過感情操控或假承諾，進行金錢詐騙或個人資訊竊取，常見於交友軟體、網路聊天室或社群媒體。
+  這類手法通常透過偽造的個人資料、照片和吸引人的描述來與潛在受害者建立聯繫，並透過感情操控或假承諾，進行金錢詐騙或個人資訊竊取，常見於交友軟體、網路聊天室或社群媒體。
 
-  詐騙者通常精心設計接觸情境，並長期關心問候，以建立情感連結，藉此逐漸獲得受害者的信任。一旦受害者陷入情網中，詐騙者便會要求金錢、個人資訊或其他資源。這種手法的成功很大程度上取決於詐騙者的社交工程技巧及受害者的心理狀態，因此易於忽視及防備。
+  詐騙者通常精心設計接觸情境，並長期關心問候，以建立情感連結，藉此逐漸獲得受害者的信任。一旦受害者陷入情網中，詐騙者便會要求金錢、個人資訊或其他資源。
+
+description_en: |
+  This type of technique usually establishes contact with potential victims through forged personal profiles, photos, and attractive descriptions, and, through emotional manipulation or false promises, carries out monetary fraud or theft of personal information. It is commonly seen on dating apps, online chat rooms, or social media.
+
+  Fraudsters usually carefully design the contact scenario and maintain long-term care and greetings to establish an emotional connection, thereby gradually gaining the victim's trust. Once the victim falls in love, the fraudster will request money, personal information, or other resources.
 
 permissions: []
 platforms: []
-tools: []
+tools:
+  - id: TL0003
+    description: "可用於以圖搜圖，追溯照片來源並識別盜用。"
+  - id: TL0031
+    description: "可用於分析對話中的親暱與操控性用語。"
 mitigations: []
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0001.002
+      description: "比對圖片來源，可發現盜用他人照片建立的假身分。"
+    - id: D0002.005
+      description: "辨識對話初期過度親密的用語。"
 
 external_references: []

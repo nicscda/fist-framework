@@ -2,18 +2,30 @@
 type: technique
 id: T0023
 name: 邀請至其他通訊軟體
+name_en: "Invite Victims to Other Messaging Apps"
 tactic_id: TA0005
 description: |
   詐騙者通過各種管道，主動邀請受害者轉移至另一個通訊平台。這種技術的目的是將互動從較為公開或受監管的平台，轉移到更容易控制、難以追蹤的通訊環境。
 
   詐騙者會使用話術邀請受害者，例如：「這裡更方便交流」、「有更好的群組功能」或「可以獲得獨家資訊」等。詐騙者會製造一種誘惑性、緊迫感或獎勵等誘因，誘導受害者主動接受邀請。這個過程是詐騙者建立私密通訊管道，也可以過濾出較可能受騙的受害者，逐步達成詐騙目的。
 
+description_en: |
+  Fraudsters, through various channels, proactively invite victims to move to another communication platform. The purpose of this technique is to move interaction from a relatively public or regulated platform to a communication environment that is easier to control and harder to trace.
+
+  Fraudsters use scripts to invite victims, for example: "it is more convenient to communicate here", "there are better group functions", or "you can obtain exclusive information". Fraudsters create inducements such as temptation, urgency, or rewards, inducing victims to accept the invitation of their own accord. This process is how fraudsters establish a private communication channel, and can also filter out victims who are more likely to be deceived, gradually achieving the fraud purpose.
+
 permissions: []
 platforms: []
 tools: []
-mitigations: []
+mitigations:
+  - id: M0007
+    description: "被要求加入通訊軟體帳號或群組時，可先查詢該帳號是否曾被通報。"
+    description_en: "When asked to add a messaging account or join a group, first check whether the account has been reported."
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0002.006
+      description: "偵測誘導受害者轉移至其他平台的行為。"
 
 external_references: []

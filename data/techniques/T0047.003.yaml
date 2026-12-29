@@ -2,6 +2,7 @@
 type: technique
 id: T0047.003
 name: 使用空殼公司
+name_en: "Use Shell Companies"
 tactic_id: TA0008
 description: |
   透過空殼公司來掩飾詐騙活動的資金流動和操作，增加調查難度。
@@ -26,12 +27,42 @@ description: |
 
   使用空殼公司能夠有效隱藏詐騙行為的資金流動和來源，讓執法機關難以追蹤和查明資金的最終去向，使得受害者難以追回損失的金錢。空殼公司也可能用來進行洗錢活動，進一步損害金融和商業系統的穩定。
 
+description_en: |
+  Use shell companies to conceal the fund flows and operations of fraud operations, increasing the difficulty of investigation.
+
+  Using shell companies is a strategy commonly used by fraudsters, aimed at hiding the true operation and fund flows of fraud operations, thereby making it harder for investigative agencies to trace the fraudsters' whereabouts. Shell companies are usually companies registered in law but not engaged in substantive business operations, used only to cover illegal activities, especially in money laundering or fund flows.
+
+  Methods of execution:
+
+  - Fraudsters establish one or more shell companies. These companies usually do not provide actual services or products, and are used only to transfer and hide fund flows.
+  - Shell companies often conduct fund movements with other companies or accounts, transferring fraud proceeds through these companies, avoiding funds flowing directly into the fraudsters' accounts.
+  - Sometimes fraudsters also use fake companies to create transactions or business cooperation that appear legitimate, further concealing fraud.
+  - These companies may transact with multiple bank accounts, cryptocurrency platforms, payment systems, and so on, making fund flows even harder to trace.
+
+  Characteristics or indicators:
+
+  - Shell companies usually have only basic legal registration data and no actual business operations.
+  - Information such as the address and telephone number used by the company may be forged or unrelated to actual business.
+  - The company's financial statements or transaction records show no actual income, and all fund flows may point to accounts or platforms related to fraud operations.
+  - Company shareholders or senior personnel are usually third parties associated with the fraud, or anonymous individuals or group organizations.
+
+  Possible harm:
+
+  Using shell companies can effectively hide the fund flows and sources of fraud, making it difficult for law enforcement agencies to trace and ascertain the ultimate destination of funds, and making it difficult for victims to recover lost money. Shell companies may also be used for money laundering, further damaging the stability of financial and commercial systems.
+
 permissions: []
 platforms: []
-tools: []
+tools:
+  - id: TL0035
+    description: "可用於以街景驗證商家地址的真實性。"
+  - id: TL0036
+    description: "可用於查詢企業登記資訊，核實公司資料。"
 mitigations: []
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0002.009
+      description: "查核公司行號與商家地址的真實性。"
 
 external_references: []

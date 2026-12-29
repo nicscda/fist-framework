@@ -2,16 +2,31 @@
 type: technique
 id: T0054
 name: 使用人頭或虛擬帳戶
+name_en: "Use Mule or Virtual Accounts"
 tactic_id: TA0009
 description: |
   詐騙者通過人頭或虛擬帳戶來接收和轉移資金，隱藏自身真實身分。這些帳戶可能由代理人註冊，或使用假身分資訊創建。
 
+description_en: |
+  Fraudsters receive and transfer funds through mule or virtual accounts, hiding their true identity. These accounts may be registered by proxies, or created using fake identity information.
+
 permissions: []
 platforms: []
-tools: []
+tools:
+  - id: TL0045
+    description: "可用於監控高頻與異常交易模式。"
+  - id: TL0052
+    description: "可用於監控帳戶關聯性，辨識多帳戶資金轉移。"
 mitigations: []
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0004.001
+      description: "監測帳戶交易頻率的異常。"
+    - id: D0004.003
+      description: "以交易圖譜分析異常資金流向。"
+    - id: D0004.007
+      description: "偵測涉及詐騙的銀行或支付帳戶。"
 
 external_references: []

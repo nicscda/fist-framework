@@ -1,10 +1,18 @@
 ---
 type: technique
 id: T0020.005
-name: 利用宗教信仰
+name: 假借宗教名義
+name_en: "Invoke Religious Pretexts"
 tactic_id: TA0004
 description: |
-  詐騙者利用受害者對宗教信仰的虔誠，假借宗教活動名義（例如：捐款或儀式費用），進行詐騙活動。
+  詐騙者假借宗教活動名義（例如：捐款或儀式費用），進行詐騙活動。
+
+  詐騙者也會以算命、改運、補財庫或消災解厄為由收取費用，收費後停止提供所稱服務。
+
+description_en: |
+  Fraudsters carry out fraud operations in the name of religious activities (for example: donations or ritual fees).
+
+  Fraudsters also charge fees for fortune-telling, luck changing, replenishing wealth, or averting misfortune, and then stop providing the claimed service.
 
 permissions: []
 platforms: []

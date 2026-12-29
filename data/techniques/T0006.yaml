@@ -2,16 +2,25 @@
 type: technique
 id: T0006
 name: 駭入系統進行情報收集
+name_en: "Compromise Systems for Intelligence Collection"
 tactic_id: TA0001
 description: |
   此技術涉及未經授權地進入目標系統，以獲取內部資訊、機敏資料或其他有價值的情報。駭入者通常會利用系統或應用程式中的漏洞，繞過安全措施，進入網路、伺服器或終端設備（指可透過行動通信網路接取網路服務之機器型通訊終端設備）。
 
   駭入系統進行情報收集是一種常見的網路攻擊技術。駭客利用應用程式漏洞、弱密碼或社交工程等方式，未經授權地訪問目標系統。一旦成功入侵，詐騙者即可提取機敏資料、企業機密及其他有價值的資訊，這些資料可能會被用於後續詐騙活動，或出售給詐騙集團牟利。
 
+description_en: |
+  This technique involves unauthorized entry into a target system to obtain internal information, sensitive data, or other valuable intelligence. Intruders usually exploit vulnerabilities in systems or applications to bypass security measures and enter networks, servers, or terminal devices (referring to machine-type communication terminal devices that can access network services through mobile communication networks).
+
+  Compromise Systems for Intelligence Collection is a common cyberattack technique. Hackers use application vulnerabilities, weak passwords, or social engineering to access target systems without authorization. Once the intrusion succeeds, fraudsters can extract sensitive data, corporate secrets, and other valuable information. This data may be used in subsequent fraud operations, or sold to fraud groups for profit.
+
 permissions: []
 platforms: []
 tools: []
-mitigations: []
+mitigations:
+  - id: M0011
+    description: "防毒軟體可偵測並阻擋惡意程式與網路釣魚攻擊。"
+    description_en: "Antivirus software can detect and block malware and phishing attacks."
 detection:
   description:
   components: []

@@ -1,0 +1,57 @@
+type: script
+id: S0012
+name: 騙取金融帳戶(卡片)詐騙
+name_en: Financial Account or Card Theft Fraud
+family_id: account_compromise
+family_name: 帳戶侵害類
+family_name_en: Account compromise
+category_id: MONEY_MULES
+category_secondary: null
+case_types:
+  - 騙取金融帳戶(卡片)詐騙
+case_types_en:
+  - Financial account or card theft fraud
+description: 清華大學團隊的 22 套劇本之一：騙取金融帳戶(卡片)詐騙。階段依序描述詐騙者的接觸、操作與取財步驟，並對應現行手法編號。
+description_en:
+  "One of the 22 scripts from the NTHU team: Financial Account or Card Theft
+  Fraud. Stages describe, in order, how the fraudster makes contact, operates, and takes property,
+  and map those steps to current technique IDs."
+stages:
+  - id: S0012.01
+    title: 假冒網友並以代領補助接觸
+    title_en: Pose as an online friend and offer to claim a subsidy
+    description: 詐騙者在社群主動聯繫、建立關係，並聲稱可以代領補助款。
+    description_en:
+      The fraudster initiates contact on social media, builds a relationship,
+      and claims to be able to collect a subsidy on the victim's behalf.
+    techniques:
+      - T0062.001
+      - T0014
+      - T0014.001
+      - T0014.003
+      - T0014.004
+      - T0017
+      - T0020.001
+      - T0026
+  - id: S0012.02
+    title: 以核對帳戶為由要求寄出金融卡
+    title_en: Demand a bank card to verify the account
+    description: 詐騙者謊稱核對帳戶資料，要求寄出金融卡與密碼，並聲稱這樣能快速入帳。
+    description_en:
+      The fraudster claims to be verifying account data, asks for the bank card
+      and PIN to be mailed, and says this will speed up the deposit.
+    techniques:
+      - T0009
+      - T0062.001
+      - T0017
+      - T0017.001
+      - T0018
+      - T0030
+      - T0031
+      - T0035
+      - T0035.002
+      - T0036
+external_references:
+  - source_name: 清華大學團隊
+    description: 22 套詐騙劇本
+    description_en: Twenty-two fraud scripts

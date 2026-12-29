@@ -2,14 +2,24 @@
 type: technique
 id: T0019.002
 name: 盜取密碼
+name_en: "Steal Passwords"
 tactic_id: TA0004
 description: |
   詐騙者透過技術手段獲取受害者密碼，進而控制其帳號。例如：釣魚網站、鍵盤記錄器或社交工程等手法。
 
+description_en: |
+  Fraudsters obtain victims' passwords through technical means, and thereby control their accounts. For example: techniques such as phishing websites, keyloggers, or social engineering.
+
 permissions: []
 platforms: []
 tools: []
-mitigations: []
+mitigations:
+  - id: M0011
+    description: "防毒軟體可偵測並阻擋惡意程式與網路釣魚攻擊。"
+    description_en: "Antivirus software can detect and block malware and phishing attacks."
+  - id: M0012
+    description: "啟用多重驗證與強化帳號安全設定，可降低帳號被盜用的風險。"
+    description_en: "Enabling multi-factor authentication and stronger account settings reduces account-takeover risk."
 detection:
   description:
   components: []

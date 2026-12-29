@@ -2,6 +2,7 @@
 type: technique
 id: T0050.005
 name: 消除數位足跡
+name_en: "Erase Digital Footprints"
 tactic_id: TA0008
 description: |
   刪除或隱藏與詐騙活動相關的線上資料和痕跡，確保不被發現。
@@ -35,6 +36,39 @@ description: |
   可能造成的危害：
 
   消除數位足跡使得數位證據取證和分析過程更加困難，阻礙調查人員的追查，這種行為不僅增加詐騙行為的隱蔽性，也加大追蹤和防範的難度，使得詐騙犯罪更難以溯源、偵測和預防，對受害者和執法機關形成重大挑戰。
+
+description_en: |
+  Delete or hide online data and traces related to fraud operations, ensuring they are not discovered.
+
+  Attackers use the "Erase Digital Footprints" technique to delete or hide digital traces related to their fraud operations, with the purpose of avoiding detection by detection systems and security analysts, and ensuring the covertness of further attacks in the future. These acts usually include clearing system logs, deleting files or data related to fraud operations, or using various technical means to conceal traces of operations, in order to weaken tracking difficulty and reduce the risk of being detected.
+
+  Methods of execution:
+
+  - Clearing system logs
+
+    Attackers immediately delete or modify system logs after operations, in order to erase records of their activity and reduce the basis for investigators to trace their behavior.
+
+  - Deleting or modifying files
+
+    Delete or modify key files or data, for example: transaction records, communication records, or data related to fraud operations, ensuring that no substantive evidence is left.
+
+  - Using anti-forensics techniques
+
+    Use data wiping software, encryption tools, or virtual machines to conceal or blur data sources, so that original data cannot be restored or analyzed.
+
+  - Anonymous tools
+
+    Use VPN, proxy servers, and encrypted communication platforms to hide true identity and cut off direct association with attack behavior, increasing detection difficulty.
+
+  Characteristics or indicators:
+
+  - System logs, transaction records, or important files are abnormally deleted or modified.
+  - Preference for anonymous communication methods or untraceable payment means.
+  - Multiple switches of IP or device location, showing highly anonymized operational behavior.
+
+  Possible harm:
+
+  Erasing digital footprints makes digital evidence collection and analysis more difficult and obstructs investigators' tracing. This behavior not only increases the covertness of fraud, but also increases the difficulty of tracking and prevention, making fraud crime harder to trace, detect, and prevent, posing a major challenge to victims and law enforcement agencies.
 
 permissions: []
 platforms: []

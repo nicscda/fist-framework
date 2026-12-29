@@ -2,8 +2,12 @@
 type: tool
 id: TL0004
 name: Tineye
+name_en: "Tineye"
 description: |
   TinEye 是一款反向圖片搜尋引擎，能夠追蹤圖片在網路上的使用情況，有助於識別圖片是否被盜用。
+
+description_en: |
+  TinEye is a reverse image search engine that can track how images are used on the internet, helping to identify whether images have been misappropriated.
 
 platforms: []
 tool_types: []

@@ -2,16 +2,27 @@
 type: technique
 id: T0049.002
 name: 使用假電話號碼
+name_en: "Use Fake Phone Numbers"
 tactic_id: TA0008
 description: |
   詐騙者可能使用技術手段生成假的來電號碼，以掩蓋實際的通訊來源。這些假號碼常常冒充合法機構（例如：銀行或政府單位），從而提升詐騙的可信度。
 
+description_en: |
+  Fraudsters may use technical means to generate fake caller numbers, in order to conceal the actual communication source. These fake numbers often impersonate legitimate institutions (for example: banks or government units), thereby increasing the credibility of the fraud.
+
 permissions: []
 platforms: []
-tools: []
+tools:
+  - id: TL0042
+    description: "可用於比對短期租用的網路電話號碼。"
 mitigations: []
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0003.005
+      description: "辨識使用假號碼或短期租用號碼的網路電話。"
+    - id: D0003.006
+      description: "偵測國際轉接與異常通話路由。"
 
 external_references: []

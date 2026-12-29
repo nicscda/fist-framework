@@ -2,8 +2,12 @@
 type: tool
 id: TL0037
 name: DomainTools
+name_en: "DomainTools"
 description: |
   DomainTools 提供 WHOIS 資料和域名監控服務，可協助分析域名註冊資訊及檢測可疑的 DGA 生成域名。
+
+description_en: |
+  DomainTools provides WHOIS data and domain monitoring services, and can help analyze domain registration information and detect suspicious DGA-generated domains.
 
 platforms: []
 tool_types: []

@@ -1,17 +1,24 @@
 ---
 type: technique
 id: T0018.003
-name: 利用服從性
+name: 假借權威要求配合
+name_en: "Invoke Authority to Demand Compliance"
 tactic_id: TA0004
 description: |
-  假冒權威或可信的角色（例如：公司主管或司法機關），利用受害者的服從性命令其行動。
+  假冒權威或可信的角色（例如：公司主管或司法機關），要求受害者依指示行動。
+
+description_en: |
+  Impersonate an authoritative or trusted role (for example: a company supervisor or a judicial agency), and require victims to act as instructed.
 
 permissions: []
 platforms: []
 tools: []
 mitigations: []
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0001.012
+      description: "比對常見的心理操縱話術模式。"
 
 external_references: []

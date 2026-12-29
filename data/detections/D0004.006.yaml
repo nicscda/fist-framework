@@ -1,6 +1,7 @@
 type: component
 id: D0004.006
 name: 交易設備
+name_en: "Transaction Devices"
 description: |
   透過設備唯一識別碼與帳戶關聯性分析，監測交易設備是否異常。
 
@@ -13,6 +14,19 @@ description: |
   - 偵測異常裝置變更
 
     若同一帳戶短時間內登入不同設備或不同 IP 地區，可能是跨國詐騙行為。
+
+description_en: |
+  Through analysis of device unique identifiers and account correlation, monitor whether transaction devices are abnormal.
+
+  Detection methods:
+
+  - Detect abnormal device sharing
+
+    If multiple accounts share the same device, IP, or browser fingerprint (Browser Fingerprinting), they may be accounts controlled by a fraud organization.
+
+  - Detect abnormal device changes
+
+    If the same account logs in from different devices or different IP regions within a short time, it may be cross-border fraud behavior.
 
 external_references:
   - source_name: FIST

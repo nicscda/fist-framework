@@ -2,6 +2,7 @@
 type: phase
 id: P0002
 name: 宣傳
+name_en: "Dissemination"
 description: |
   進入詐騙活動的宣傳階段，詐騙者的目標是通過多種管道投放，吸引受害者的注意，並引導他們進一步進入詐騙設計的陷阱環境。此階段強調高效的訊息傳遞與情境引誘，讓詐騙活動達到最大的傳播範圍與吸引力，並從心理、行為、技術及環境等面向分析詐騙手法。
 
@@ -14,5 +15,18 @@ description: |
   - 實體宣傳
 
     詐騙者也會通過實體信件、傳單或直接拜訪目標受害者，傳遞詐騙訊息。也會舉辦大型活動，邀請受害者親自參加，例如：吸金（老鼠會）等詐騙模式。
+
+description_en: |
+  Entering the Dissemination phase of a fraud operation, the fraudster's goal is to deliver through multiple channels, attract the victim's attention, and guide them further into the trap environment designed for the fraud. This phase emphasizes efficient message delivery and situational luring, so that the fraud operation achieves the greatest reach and attractiveness, and analyzes fraud methods from psychological, behavioral, technical, and environmental aspects.
+
+  Fraudsters usually adopt the following strategies for dissemination:
+
+  - Online channels
+
+    Fraudsters use social media advertisements, mass emails, or messaging apps to deliver messages.
+
+  - Physical dissemination
+
+    Fraudsters also deliver fraud messages through physical letters, flyers, or by visiting target victims in person. They also host large events and invite victims to attend in person, for example fraud models such as fundraising (pyramid scheme).
 
 external_references: []

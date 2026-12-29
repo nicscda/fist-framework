@@ -1,6 +1,7 @@
 type: component
 id: D0001.007
 name: 以人工智慧技術生成聲音
+name_en: "AI-Generated Audio"
 description: |
   詐騙者運用 AI 語音合成技術模仿特定個體的聲音，進行詐騙或冒充身份，增加欺騙的可信度。例如：冒充公司高層下達假指令，或偽造親友的聲音進行詐騙。
 
@@ -13,6 +14,19 @@ description: |
   - 語音生物特徵比對
 
     例如：ASVspoof 資料庫模型。
+
+description_en: |
+  Fraudsters use AI speech synthesis technology to imitate the voice of a specific individual, carrying out fraud or impersonating an identity, and increasing the credibility of the deception. For example: impersonating company executives to issue fake instructions, or forging the voices of relatives and friends to carry out fraud.
+
+  Detection methods:
+
+  - Audio spectrogram analysis
+
+    For example: detect high-frequency noise in synthesized speech.
+
+  - Voice biometric comparison
+
+    For example: ASVspoof database models.
 
 external_references:
   - source_name: FIST

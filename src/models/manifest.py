@@ -17,11 +17,13 @@ from ..utils.functions import (
     load_files,
     next_non_none_type,
 )
+from .category import Category
 from .contributor import Individual, Organization
 from .detection import Component, Source
 from .mitigation import Mitigation
 from .note import Note
 from .phase import Phase
+from .script import Script
 from .tactic import Tactic
 from .technique import Technique
 from .tool import Tool
@@ -83,6 +85,14 @@ class Manifest:
         default_factory=list,
         init=False,
     )
+    categories: list[Category] = field(
+        default_factory=list,
+        init=False,
+    )
+    scripts: list[Script] = field(
+        default_factory=list,
+        init=False,
+    )
 
     def __post_init__(
         self,
@@ -135,6 +145,7 @@ class Manifest:
                 callable(on_count) and on_count(table_count, k)
             else:
                 callable(on_count) and on_count(total, None)
+            self._validate_script_references(on_error)
 
     @property
     def contributors(self):
@@ -295,6 +306,54 @@ class Manifest:
 
     def get_tactics(self, phase_id: str):
         return [data for data in self.tactics if data.phase_id == phase_id]
+
+    def get_category(self, id: str):
+        for category in self.categories:
+            if id == category.id:
+                return category
+        else:
+            return None
+
+    def get_script(self, id: str):
+        for script in self.scripts:
+            if id == script.id:
+                return script
+        else:
+            return None
+
+    def _validate_script_references(
+        self,
+        on_error: Callable[[Path, Exception], None] | None,
+    ):
+        technique_ids = {technique.id: technique for technique in self.techniques}
+        category_ids = {category.id: category for category in self.categories}
+        errors: list[str] = []
+        for script in self.scripts:
+            for category_id in (script.category_id, script.category_secondary):
+                if not category_id:
+                    continue
+                category = category_ids.get(category_id)
+                if category is None:
+                    errors.append(f"{script.id} cites missing category {category_id}")
+                elif category.revoked:
+                    errors.append(f"{script.id} cites revoked category {category_id}")
+            for stage in script.stages:
+                for technique_id in stage.techniques:
+                    technique = technique_ids.get(technique_id)
+                    if technique is None:
+                        errors.append(
+                            f"{script.id} cites missing technique {technique_id}"
+                        )
+                    elif technique.revoked:
+                        errors.append(
+                            f"{script.id} cites revoked technique {technique_id}"
+                        )
+        if errors:
+            error = ValueError("; ".join(errors))
+            if callable(on_error):
+                on_error(Path("data"), error)
+            else:
+                raise error
 
     def get_technique(self, id: str):
         for technique in self.techniques:

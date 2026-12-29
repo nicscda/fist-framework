@@ -2,9 +2,13 @@
 type: technique
 id: T0057
 name: 轉換資產種類
+name_en: "Convert Asset Types"
 tactic_id: TA0009
 description: |
   詐騙者通過將資金從一種類型轉換為另一種類型（例如：從現金轉換為古董），隱藏資金的來源和流向。這種行為通常發生在多層洗錢過程中，旨在模糊資金的真正來源。
+
+description_en: |
+  Fraudsters hide the source and flow of funds by converting funds from one type to another (for example: from cash to antiques). This behavior usually occurs in multi-layer money laundering processes, aimed at blurring the true source of funds.
 
 permissions: []
 platforms: []

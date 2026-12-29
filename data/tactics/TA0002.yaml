@@ -2,6 +2,7 @@
 type: tactic
 id: TA0002
 name: 詐騙內容製作
+name_en: "Content Development"
 phase_id: P0001
 description: |
   詐騙內容製作是詐騙活動中極其關鍵的前期準備階段，詐騙者會先系統性設計和準備用於欺騙受害者的資訊與材料。這個階段的本質是通過擬定虛構的敘事劇本，例如模仿政府機構、創建具有英俊美貌外表的假帳號、偽造值得信賴的角色等等。
@@ -21,5 +22,24 @@ description: |
     包括偽造的電子郵件、假證件、詐騙網站或應用程式，通過仿造真實與機構的外觀功能，增強詐騙的可信度。
 
   本階段強調製作內容的細節與真實感，並結合當前熱門話題以提高吸引力。隨著現代技術的發展，詐騙材料的製作可能透過人工智慧輔助，讓詐騙行為更加高效且難以追查。
+
+description_en: |
+  Content Development is an extremely critical early preparation phase in a fraud operation. Fraudsters first systematically design and prepare the information and materials used to deceive victims. The essence of this phase is drafting fictional narrative scripts, for example impersonating government agencies, creating fake accounts with handsome or beautiful appearances, forging trustworthy roles, and so on.
+
+  The fraudster's main actions include:
+
+  - Creating credible roles and scenarios
+
+    For example: impersonating government agencies, law enforcement units, or well-known brands, and designing highly attractive fake roles, such as handsome or beautiful social accounts or professional and credible investment advisors, to further gain the victim's trust.
+
+  - Create Multimedia Materials
+
+    Fraudsters may widely use artificial intelligence technology to generate realistic images, videos, and audio that imitate people familiar to the victim; at the same time they write realistic fraud copy, such as fake romance, fake investment, or fake prize notifications, to create a scenario that lures the victim in.
+
+  - Designing fictional supporting tools and environments
+
+    Including forged emails, fake identity documents, fraudulent websites, or applications, enhancing the credibility of the fraud by imitating the appearance and functions of real people and institutions.
+
+  This phase emphasizes the detail and realism of the produced content, and combines current trending topics to increase attractiveness. With the development of modern technology, the production of fraud materials may be assisted by artificial intelligence, making fraud more efficient and harder to trace.
 
 external_references: []

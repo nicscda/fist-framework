@@ -2,8 +2,12 @@
 type: tool
 id: TL0026
 name: Botometer
+name_en: "Botometer"
 description: |
   Botometer 是一款線上工具，通過分析社群平台帳號的活動模式、個人資料一致性以及網路行為（例如：發文頻率和時間等），評估帳號是否異常。
+
+description_en: |
+  Botometer is an online tool that evaluates whether an account is abnormal by analyzing activity patterns of social platform accounts, profile consistency, and network behavior (for example: posting frequency and time, and so on).
 
 platforms: []
 tool_types: []

@@ -20,6 +20,7 @@
 type: component # Fixed, immutable field
 id: "changeme" # Align with source ID for components, e.g., D0001.001
 name: "changeme" # Human-readable, no wrap
+name_en: "changeme" # English name, optional, no wrap
 
 # Supplementary Information (Optional)
 # Additional context for documentation purposes.
@@ -27,6 +28,8 @@ name: "changeme" # Human-readable, no wrap
 # Note:
 # Please remove unused fields and use `[]` for empty arrays.
 description: |
+  changeme
+description_en: |
   changeme
 
 external_references:

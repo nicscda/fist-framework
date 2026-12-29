@@ -2,14 +2,26 @@
 type: technique
 id: T0021.001
 name: 下載投資看盤軟體
+name_en: "Investment Trading Apps"
 tactic_id: TA0005
 description: |
   詐騙者透過精心設計的話術，誘使受害者下載股票或加密貨幣交易所的軟體，或自行開發的假投資軟體，聲稱只有透過這些專屬軟體，才能購買特定的高報酬商品或參與特殊投資計劃。詐騙者藉此騙取受害者信任，最終目的在於誘導受害者投入資金（俗稱入金）。
 
+description_en: |
+  Fraudsters use carefully designed scripts to induce victims to download software of stock or cryptocurrency exchanges, or fake investment software they developed themselves, claiming that only through these exclusive apps can specific high-return products be purchased or special investment plans be joined. Fraudsters thereby obtain victims' trust by fraud; the ultimate purpose is to induce victims to put in funds (commonly known as depositing funds).
+
 permissions: []
 platforms: []
-tools: []
-mitigations: []
+tools:
+  - id: TL0032
+    description: "投資類應用程式常伴隨釣魚下載連結，可用釣魚網站資料庫查核。"
+mitigations:
+  - id: M0005
+    description: "確認投資顧問公司是否合法登記，可識破假投資與冒名投顧。"
+    description_en: "Checking whether an investment adviser is lawfully registered can expose fake investments and impersonated advisers."
+  - id: M0011
+    description: "誘導下載投資類應用程式時，防毒軟體可協助阻擋惡意程式。"
+    description_en: "When induced to download investment apps, antivirus software can help block malware."
 detection:
   description:
   components: []

@@ -2,6 +2,7 @@
 type: technique
 id: T0051.001
 name: 利用教戰守則
+name_en: "Use Playbooks"
 tactic_id: TA0008
 description: |
   詐騙組織制定詳細的教戰守則，教導成員如何詐騙受害者或如何應對執法機關的調查。
@@ -12,6 +13,16 @@ description: |
   - 如何回應執法機關的提問。
   - 如何篡改或隱藏證據。
   - 如何利用法律漏洞進行辯解。
+
+description_en: |
+  Fraud organizations formulate detailed playbooks, teaching members how to defraud victims or how to respond to investigations by law enforcement agencies.
+
+  Playbooks may include:
+
+  - How to execute fraud scripts.
+  - How to respond to questions from law enforcement agencies.
+  - How to tamper with or hide evidence.
+  - How to use legal loopholes to make defenses.
 
 permissions: []
 platforms: []

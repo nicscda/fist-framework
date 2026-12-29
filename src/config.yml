@@ -1,8 +1,8 @@
 ---
 # project_name: FIST
-base_url: http://localhost:4000
+base_url: https://nicscda.github.io/fist-framework
 # textdomain: messages
-# locale_dir: "./18n"
+# locale_dir: "./i18n"
 # output_dir: "./out"
 # subfolder:
 # artifact: "bundle.json"

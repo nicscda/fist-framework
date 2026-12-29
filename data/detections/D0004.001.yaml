@@ -1,6 +1,7 @@
 type: component
 id: D0004.001
 name: 交易頻率
+name_en: "Transaction Frequency"
 description: |
   透過時間序列分析，監測帳戶的交易頻率，找出異常模式。
 
@@ -13,6 +14,19 @@ description: |
   - 異常低頻大額交易
 
   長期未交易的帳戶突然發生大額轉帳，可能是詐騙所得轉移。
+
+description_en: |
+  Monitor account transaction frequency through time-series analysis to find abnormal patterns.
+
+  Detection methods:
+
+  - Abnormally high-frequency transactions
+
+    If an account has a large number of transactions within a short time, it may be money laundering or fund dispersal behavior.
+
+  - Abnormally low-frequency large-amount transactions
+
+  If an account that has long been inactive suddenly makes a large transfer, it may be a transfer of fraud proceeds.
 
 external_references:
   - source_name: FIST

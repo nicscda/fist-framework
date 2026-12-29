@@ -1,15 +1,25 @@
 ---
 type: technique
 id: T0018.004
-name: 利用安全疲勞/貪圖方便
+name: 以省略安全步驟為誘因
+name_en: "Offer to Skip Security Steps"
 tactic_id: TA0004
 description: |
-  詐騙者利用受害者對安全措施的疲勞感或追求方便，誘使其忽略風險操作，例如：關閉 2FA 認證。
+  詐騙者誘使受害者略過或關閉安全步驟，例如關閉雙重驗證。
+
+description_en: |
+  Fraudsters induce victims to skip or turn off security steps, for example turning off two-factor authentication.
 
 permissions: []
 platforms: []
 tools: []
-mitigations: []
+mitigations:
+  - id: M0006
+    description: "防詐教育可提升對常見詐騙話術與風險操作的辨識能力。"
+    description_en: "Anti-fraud education improves recognition of common scam scripts and risky operations."
+  - id: M0012
+    description: "啟用多重驗證與強化帳號安全設定，可降低帳號被盜用的風險。"
+    description_en: "Enabling multi-factor authentication and stronger account settings reduces account-takeover risk."
 detection:
   description:
   components: []

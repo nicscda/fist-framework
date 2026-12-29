@@ -2,8 +2,12 @@
 type: tool
 id: TL0028
 name: Gephi
+name_en: "Gephi"
 description: |
   Gephi 是一款開源的網路分析與視覺化工具，可用於監控社群群組動態、成員互動模式及檢測異常成員湧入或主題集中控制等情形。
+
+description_en: |
+  Gephi is an open-source network analysis and visualization tool that can be used to monitor social group dynamics and member interaction patterns, and to detect situations such as abnormal member influx or centralized topic control.
 
 platforms: []
 tool_types: []

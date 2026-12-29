@@ -2,6 +2,7 @@
 type: technique
 id: T0050.006
 name: 銷毀物理證據
+name_en: "Destroy Physical Evidence"
 tactic_id: TA0008
 description: |
   清除所有可能連接到詐騙活動的實體證據，避免被實體物證指認。
@@ -37,6 +38,41 @@ description: |
   銷毀物理證據使得詐騙活動的追蹤變得更加困難。
 
   對於執法機構來說，這種行為可以大幅降低調查詐騙案件的成功率，並延長案件的解決時間。這樣的技術增加了詐騙者逃脫法律制裁的機會，並可能導致更多無辜的受害者受害，破壞社會的信任和經濟安全。
+
+description_en: |
+  Clear all physical evidence that may connect to fraud operations, avoiding identification by physical evidence.
+
+  Destroying physical evidence means that fraudsters, after their criminal activity, in order to avoid being tracked or exposed, proactively clear physical evidence related to the fraud. This evidence may include paper documents, transaction records, identity documents, and other physical items that can be used to trace fraud. Fraudsters use this means to reduce investigative agencies' ability to trace the criminal process and increase the possibility of evading legal accountability.
+
+  Methods of execution:
+
+  - Destroying documents
+
+    Fraudsters destroy all physical documents related to fraud operations, for example: receipts, contracts, bank statements, or other written evidence related to transactions. Common practices include burning, tearing, or shredding documents.
+
+  - Destroying hard drives or storage devices
+
+    For digital data, fraudsters may destroy hard drives, USB flash drives, or other storage media related to criminal activity, ensuring that data cannot be recovered from them.
+
+  - Clearing physical evidence
+
+    When physical goods, currency, or other identifiable items are involved, fraudsters destroy these items or conceal them, so as not to leave traceable evidence.
+
+  - Anonymous transactions
+
+    In some cases, fraudsters may destroy victims' identity documents, currency, or other transaction evidence, further concealing their acts.
+
+  Characteristics or indicators:
+
+  - Sudden disappearance or destruction of related documents or items, especially data related to suspicious transactions or events.
+  - Missing physical evidence at the scene involved, or discovery that certain data or evidence was deliberately damaged.
+  - Transaction records or financial documents not fully retained, or storage devices showing failure or damage.
+
+  Possible harm:
+
+  Destroying physical evidence makes tracking of fraud operations more difficult.
+
+  For law enforcement agencies, this behavior can greatly reduce the success rate of investigating fraud cases and prolong the time to resolve cases. Such techniques increase fraudsters' chance of escaping legal sanctions, and may cause more innocent victims to be harmed, damaging social trust and economic security.
 
 permissions: []
 platforms: []

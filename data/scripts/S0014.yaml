@@ -1,0 +1,53 @@
+type: script
+id: S0014
+name: 盜(冒)用 LINE 帳號詐騙
+name_en: Stolen or Impersonated LINE Account Fraud
+family_id: identity_manipulation
+family_name: 身分操控類
+family_name_en: Identity manipulation
+category_id: IMPERSONATION
+category_secondary: null
+case_types:
+  - 盜(冒)用LINE帳號詐騙
+case_types_en:
+  - Stolen or impersonated LINE account fraud
+description: 清華大學團隊的 22 套劇本之一：盜(冒)用 LINE 帳號詐騙。階段依序描述詐騙者的接觸、操作與取財步驟，並對應現行手法編號。
+description_en:
+  "One of the 22 scripts from the NTHU team: Stolen or Impersonated LINE Account
+  Fraud. Stages describe, in order, how the fraudster makes contact, operates, and takes property,
+  and map those steps to current technique IDs."
+stages:
+  - id: S0014.01
+    title: 盜用通訊帳號發送借款或惡意連結
+    title_en: Hijack a messaging account to send loan requests or malicious links
+    description: 詐騙者使用盜用的通訊帳號廣發借款訊息並要求匯款，或佯稱線上投票並附加惡意連結。
+    description_en:
+      The fraudster uses a hijacked messaging account to send loan requests and
+      demand transfers, or pretends to run an online vote with a malicious link.
+    techniques:
+      - T0009
+      - T0014.003
+      - T0017
+      - T0017.004
+      - T0018.001
+      - T0022
+      - T0033
+      - T0034.002
+      - T0036.003
+  - id: S0014.02
+    title: 誘使輸入帳密與認證碼
+    title_en: Induce entry of credentials and verification codes
+    description: 詐騙者在對方點擊後要求輸入帳號、密碼及認證碼，以取得帳號使用權。
+    description_en:
+      After the link is opened, the fraudster asks for the account, password,
+      and verification code in order to take over the account.
+    techniques:
+      - T0017.004
+      - T0019.001
+      - T0019.002
+      - T0031
+      - T0036.003
+external_references:
+  - source_name: 清華大學團隊
+    description: 22 套詐騙劇本
+    description_en: Twenty-two fraud scripts

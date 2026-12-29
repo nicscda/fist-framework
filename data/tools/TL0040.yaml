@@ -2,8 +2,12 @@
 type: tool
 id: TL0040
 name: Zeek Network Security Monitor
+name_en: "Zeek Network Security Monitor"
 description: |
   Zeek 是一個開源的網路安全監控平台，具備強大的流量分析和異常檢測功能，可用於設置流量閾值警示，例如每秒大量 HTTP GET 請求的檢測。
+
+description_en: |
+  Zeek is an open-source network security monitoring platform with strong traffic analysis and anomaly detection functions, and can be used to set traffic threshold alerts, for example detecting a large number of HTTP GET requests per second.
 
 platforms: []
 tool_types: []

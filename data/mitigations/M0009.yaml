@@ -2,6 +2,7 @@
 type: mitigation
 id: M0009
 name: 申請退款
+name_en: "Request a Refund"
 description: |
   若遇社群平台一頁式廣告詐騙，可依物流方式向物流業者或超商申請退款，以保障消費權益。
 
@@ -36,6 +37,41 @@ description: |
        - [跨境包裹疑似詐騙處理流程](https://www.okmart.com.tw/okGo_payment?ID=84)
        - [線上客服](https://www.okmart.com.tw/information_contactUsForm_ec)
        - [客服專線(03)263-1082](tel:+886-3-263-1082)
+
+description_en: |
+  If you encounter one-page advertisement fraud on social platforms, you can apply for a refund from the logistics provider or convenience store according to the logistics method, in order to protect consumer rights.
+
+  1. Home delivery by a logistics provider
+
+     Contact the logistics provider directly and apply for a refund according to its refund mechanism.
+
+  2. Convenience store pickup and payment
+
+     Use the complaint channels provided by the convenience store and request assistance with the refund.
+
+     - 7-Eleven
+     
+        - [Delivery Convenience (交貨便) service details](https://www.7-11.com.tw/service/accept.aspx)
+        - [Peace-of-Mind Pickup (安心取) complaint platform](https://help.shopmore.com.tw)
+        - [Customer service hotline (02)6636-6637](tel:+886-2-6636-6637)
+     
+     - FamilyMart
+
+       - [FamilyMart Fun Pickup (Fun心取) disputed parcel return application platform](https://returns.com.tw)
+       - [Online customer service](https://www.family.com.tw/Marketing/ContactUs)
+       - [Customer service hotline (03)255-0119](tel:+886-3-255-0119)
+
+     - Hi-Life
+
+       - [Handling process for suspected fraud involving cross-border parcels](https://www.hilife.com.tw/HI_Shipping/hilife/01_home.aspx)
+       - [Fraud case complaint platform](https://www.hilife.com.tw/echelp/HomePage.aspx)
+       - [Customer service hotline (03)2866-020](tel:+886-3-2866-020)
+     
+     - OK mart
+
+       - [Handling process for suspected fraud involving cross-border parcels](https://www.okmart.com.tw/okGo_payment?ID=84)
+       - [Online customer service](https://www.okmart.com.tw/information_contactUsForm_ec)
+       - [Customer service hotline (03)263-1082](tel:+886-3-263-1082)
 
 external_references:
   - source_name: 一頁式廣告詐騙申請退款流程說明

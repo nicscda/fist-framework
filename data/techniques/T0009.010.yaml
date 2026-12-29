@@ -2,16 +2,25 @@
 type: technique
 id: T0009.010
 name: 製作假技術支援文本
+name_en: "Create Fake Technical Support Scripts"
 tactic_id: TA0002
 description: |
   這類手法通常假冒技術支援的文案，通常警告受害者的設備或帳戶出現問題，要求他們立即採取行動或支付服務費。
 
   這項技術利用假冒的技術支援訊息來欺騙受害者，通常會聲稱受害者的設備或帳戶出現了問題，需要立即提供機敏個人資料（例如：身分證號碼、銀行帳戶資料或存簿金融卡等）或支付費用等。透過這種方式，詐騙者可以誘騙受害者提供機敏資訊，甚至可能進一步妥協使用詐騙者的系統，其中帶有惡意程式。
 
+description_en: |
+  This type of technique usually impersonates technical support copy, usually warning victims that their device or account has a problem, and requiring them to take immediate action or pay a service fee.
+
+  This technique uses impersonated technical support messages to deceive victims, usually claiming that the victim's device or account has a problem and that sensitive personal data (for example: national identity card numbers, bank account information, or passbooks and ATM cards) must be provided immediately or fees must be paid, and so on. In this way, fraudsters can induce victims to provide sensitive information, and may even further compromise the victim into using the fraudster's system, which contains malware.
+
 permissions: []
 platforms: []
 tools: []
-mitigations: []
+mitigations:
+  - id: M0001
+    description: "假技術支援文本可透過查證來源識破。"
+    description_en: "Fake technical-support scripts can be exposed by checking the source."
 detection:
   description:
   components: []

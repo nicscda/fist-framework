@@ -20,6 +20,7 @@
 type: source # Fixed, immutable field
 id: "changeme" # Recommended to match the file name
 name: "changeme" # Human-readable, no wrap
+name_en: "changeme" # English name, optional, no wrap
 
 # Supplementary Information (Optional)
 # Additional context for documentation purposes.
@@ -27,6 +28,8 @@ name: "changeme" # Human-readable, no wrap
 # Note:
 # Please remove unused fields and use `[]` for empty arrays.
 description: |
+  changeme
+description_en: |
   changeme
 
 collection_layers:

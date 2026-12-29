@@ -2,6 +2,7 @@
 type: tactic
 id: TA0003
 name: 詐騙訊息傳遞
+name_en: "Delivery"
 phase_id: P0002
 description: |
   詐騙訊息傳遞是詐騙活動中的橋樑階段，詐騙者將收集的資訊、製作的詐騙內容，透過各種傳遞管道觸及群體。
@@ -21,5 +22,24 @@ description: |
     例如：寄送實體郵件、舉辦活動或實地拜訪。
 
   本階段的目的是以最少的成本接觸最多的目標，這些手段能迅速、大量觸及潛在受害者，並為後續的引誘與操縱奠定基礎。核心目標是確保詐騙訊息能夠突破目標的資訊過濾機制，並在最短時間內與潛在受害者建立連結。
+
+description_en: |
+  Delivery is the bridging phase in a fraud operation. Fraudsters use various delivery channels to reach groups with the information they have collected and the fraud content they have produced.
+
+  The purpose of this phase is to increase opportunities to contact potential victims. Fraudsters use online and physical channels, and adopt different delivery strategies for different target groups. The main methods include:
+
+  - Deliver over Online Networks
+
+    For example: Place Social Media Advertisements, Send Mass Emails, Use Instant Messaging Apps to spread advertisements, or publish attractive social media posts.
+
+  - Deliver with Communication Devices
+
+    For example: Perform Random Dialing or Perform SMS Bombing.
+
+  - Make Physical Contact
+
+    For example: Send Physical Mail, host events, or Visit Victims in Person.
+
+  The purpose of this phase is to contact the most targets at the lowest cost. These means can reach potential victims quickly and in large numbers, and lay the foundation for subsequent Lure and Manipulation. The core goal is to ensure that fraud messages can break through the target's information-filtering mechanisms and establish a connection with potential victims in the shortest time.
 
 external_references: []

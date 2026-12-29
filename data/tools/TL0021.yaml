@@ -2,8 +2,12 @@
 type: tool
 id: TL0021
 name: spaCy
+name_en: "spaCy"
 description: |
   spaCy 是一款開源的 NLP 庫，提供先進的依存句法分析功能，可用於分析語法結構，檢測介詞與動詞搭配等異常。
+
+description_en: |
+  spaCy is an open-source NLP library that provides advanced dependency parsing functions, and can be used to analyze grammatical structure and detect anomalies such as preposition-verb collocations.
 
 platforms: []
 tool_types: []

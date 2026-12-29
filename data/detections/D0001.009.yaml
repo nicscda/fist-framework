@@ -1,6 +1,7 @@
 type: component
 id: D0001.009
 name: 偽變造聲音
+name_en: "Forged or Altered Audio"
 description: |
   透過音訊編輯技術改變聲音內容或語調，以營造不實的語音證據。例如：改編名人影片中的語音內容、修改客戶服務錄音以植入誤導性資訊。
 
@@ -13,6 +14,19 @@ description: |
   - 語速與音調統計分析
 
     例如：比對原始語者的基準線。
+
+description_en: |
+  Change voice content or intonation through audio editing techniques to create false voice evidence. For example: adapting the spoken content in celebrity videos, modifying customer service recordings to insert misleading information.
+
+  Detection methods:
+
+  - Background noise consistency detection
+
+    For example: sudden silence or switching of ambient sound.
+
+  - Statistical analysis of speech rate and pitch
+
+    For example: comparison with the original speaker's baseline.
 
 external_references:
   - source_name: FIST

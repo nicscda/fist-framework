@@ -2,6 +2,7 @@
 type: technique
 id: T0026
 name: 邀約對話
+name_en: "Invite Victims to Converse"
 tactic_id: TA0005
 description: |
   詐騙者主動邀約受害者進行語音或電話對話，常見以偽裝客服人員、銀行機構或政府機關等，目的是取得受害者的信任，並誘導透漏機敏資訊或提交金錢等。此類邀約的話術，常見有交易訂單異常、帳戶安全問題或其他緊急事件等，營造出必須即時通話以解決問題的情境。
@@ -16,9 +17,24 @@ description: |
 
     詐騙者假扮銀行機構，邀請受害者進行電話驗證或身分確認，並於對話中要求提供機敏個人資料、信用卡資訊或驗證碼等。
 
+description_en: |
+  Fraudsters proactively invite victims to conduct voice or telephone conversations, commonly disguising themselves as customer service personnel, banking institutions, or government agencies, with the purpose of obtaining victims' trust and inducing them to disclose sensitive information or submit money. Scripts for such invitations commonly include abnormal transaction orders, account security problems, or other emergencies, creating a situation in which a call must be made immediately to resolve the problem.
+
+  Scripts and scenarios for inviting conversation include:
+
+  - Fake customer service notice
+
+    Fraudsters impersonate merchant customer service, proactively call or use SMS or app messages to request "calling back the customer service hotline" to handle abnormal transaction orders, payment failure, or account security alerts, claiming that losses will occur if not handled immediately.
+
+  - Fake banking institution
+
+    Fraudsters pretend to be a banking institution, invite victims to conduct telephone verification or identity confirmation, and during the conversation request sensitive personal data, credit card information, or verification codes.
+
 permissions: []
 platforms: []
-tools: []
+tools:
+  - id: TL0041
+    description: "電話邀約對話時，可用來電辨識查詢可疑號碼。"
 mitigations: []
 detection:
   description:

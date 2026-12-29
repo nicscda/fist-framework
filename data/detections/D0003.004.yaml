@@ -1,6 +1,7 @@
 type: component
 id: D0003.004
 name: 高頻短時通話
+name_en: "High-Frequency Short Calls"
 description: |
   詐騙者透過「一響即掛」（Wangiri Scam）的方式，試探是否可撥通、受害者是否會接聽、回撥等。
 
@@ -13,6 +14,19 @@ description: |
   - 比對已知 Wangiri 號碼
 
     整合 Whoscall、FCC、ScamCall、AbuseIPDB 等資料庫，偵測是否為已知詐騙號碼。
+
+description_en: |
+  Fraudsters use a "one ring and hang up" (Wangiri Scam) approach to test whether a call can connect, whether the victim will answer, call back, and so on.
+
+  Detection methods:
+
+  - Short-duration call frequency analysis
+
+    Detect whether there is a large volume of abnormal call frequency, for example: the same number dialing a thousand calls a day with call duration less than 5 seconds.
+
+  - Match known Wangiri numbers
+
+    Integrate databases such as Whoscall, FCC, ScamCall, and AbuseIPDB to detect whether a number is a known fraud number.
 
 external_references:
   - source_name: FIST

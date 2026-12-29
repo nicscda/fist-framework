@@ -6,7 +6,7 @@ layout: page
   <div class="d-flex justify-content-between">
     <p>{{- "current version" | translate | titleize -}}: <b>{{- page.source.version | escape -}}</b></p>
     <a href="{{- page.base_dir | append: 'bundle.json' | relative_url -}}" download>
-      <button><kbd>{{- "Download SIX bundle" | translate -}}</kbd></button>
+      <button><kbd>{{- "Download STIX bundle" | translate -}}</kbd></button>
     </a>
   </div>
 {%- endif -%}
@@ -26,7 +26,7 @@ layout: page
             {%- for phase in page.source.phases -%}
               <th scope="colgroup" colspan="{{- phase.tactics.size -}}">
                 <a title="{{- phase.id -}}" href="{{- page.dir | append: 'phases/' | append: phase.id | relative_url -}}">
-                  {{- phase.name -}}
+                  {{- phase | display_name -}}
                 </a>
               </th>
             {%- endfor -%}
@@ -36,7 +36,7 @@ layout: page
               {%- for tactic in phase.tactics -%}
                 <th scope="col" width="1%">
                   <a title="{{- tactic.id -}}" href="{{- page.dir | append: 'tactics/' | append: tactic.id | relative_url -}}">
-                    {{- tactic.id -}}:<br>{{- tactic.name -}}
+                    {{- tactic.id -}}:<br>{{- tactic | display_name -}}
                   </a>
                 </th>
               {%- endfor -%}
@@ -55,14 +55,14 @@ layout: page
                         <details>
                           <summary>
                             <a title="{{- technique.id -}}" href="{{- page.dir | append: 'techniques/' | append: technique.id | relative_url -}}">
-                              {{- technique.id -}}:<br>{{- technique.name -}}
+                              {{- technique.id -}}:<br>{{- technique | display_name -}}
                             </a>
                           </summary>
                           <div>
                             {%- for sub_technique in technique.sub_techniques -%}
                               <div>
                                 <a title="{{- sub_technique.id -}}" href="{{- page.dir | append: 'techniques/' | append: sub_technique.id | relative_url -}}">
-                                  {{- sub_technique.id -}}:<br>{{- sub_technique.name -}}
+                                  {{- sub_technique.id -}}:<br>{{- sub_technique | display_name -}}
                                 </a>
                               </div>
                             {%- endfor -%}
@@ -70,7 +70,7 @@ layout: page
                         </details>
                       {%- else -%}
                         <a title="{{- technique.id -}}" href="{{- page.dir | append: 'techniques/' | append: technique.id | relative_url -}}">
-                          {{- technique.id -}}:<br>{{- technique.name -}}
+                          {{- technique.id -}}:<br>{{- technique | display_name -}}
                         </a>
                       {%- endif -%}
                     {%- endif -%}

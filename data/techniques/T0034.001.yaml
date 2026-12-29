@@ -2,16 +2,28 @@
 type: technique
 id: T0034.001
 name: 有交易行為
+name_en: "Transaction-Based Payment"
 tactic_id: TA0006
 description: |
   詐騙者設計看似合法的交易過程，以誤導或欺騙受害者，藉以騙取金錢。這些假交易可能涉及偽造的購物網站、假交易契約等。
 
+description_en: |
+  Fraudsters design a transaction process that appears legitimate, in order to mislead or deceive victims and thereby obtain money by fraud. These fake transactions may involve forged shopping websites, fake transaction contracts, and so on.
+
 permissions: []
 platforms: []
-tools: []
-mitigations: []
+tools:
+  - id: TL0048
+    description: "有交易行為若經電子支付完成，可用支付風險資料檢視異常交易。"
+mitigations:
+  - id: M0004
+    description: "確認交易對象前避免提前匯款並使用有保障的交易平台，可降低假交易損失。"
+    description_en: "Avoiding advance payment and using a protected platform before confirming the counterparty reduces fake-trade losses."
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0004.004
+      description: "有交易行為的付款可透過交易管道與支付方式監控。"
 
 external_references: []

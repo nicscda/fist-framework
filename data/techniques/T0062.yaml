@@ -2,18 +2,35 @@
 type: technique
 id: T0062
 name: 製作虛擬人設
+name_en: "Create Fictitious Personas"
 tactic_id: TA0002
 description: |
   詐騙者會建構一套虛構的人物身份（虛擬人設），在社群平台、交友軟體、通訊軟體或論壇中塑造可信的背景與形象，藉此取得受害者信任並引導其配合後續行動，例如提供個資、點擊連結、移轉資金、協助代收代付或加入特定群組等。
 
   詐騙者通常會為人設準備可被驗證的「外觀證據」，包含頭像與生活照、工作/學歷/經歷敘事、固定的說話語氣與作息、跨平台一致的帳號足跡，並透過長期互動、養號與多帳號互相背書來提高可信度；亦可能搭配自動化或生成式內容降低成本，使人設更難以被快速識破與追查。
 
+description_en: |
+  Fraudsters construct a fictional personal identity (fictitious persona), shaping a credible background and image on social platforms, dating apps, messaging apps, or forums, thereby obtaining victims' trust and guiding them to cooperate with subsequent actions, for example providing personal data, clicking links, transferring funds, assisting in collecting and paying on behalf of others, or joining specific groups.
+
+  Fraudsters usually prepare "appearance evidence" for the persona that can be verified, including profile pictures and lifestyle photos, narratives of work, education, and experience, a consistent speaking tone and daily routine, and consistent account footprints across platforms, and increase credibility through long-term interaction, account aging, and mutual endorsement among multiple accounts; they may also combine automation or generative content to reduce cost, making the persona harder to quickly detect and trace.
+
 permissions: []
 platforms: []
-tools: []
+tools:
+  - id: TL0003
+    description: "可用於以圖搜圖，追溯照片來源並識別盜用。"
+  - id: TL0004
+    description: "可用於反向圖片搜尋，識別照片是否被盜用。"
+  - id: TL0005
+    description: "可用於比對人設照片是否與既有圖片重複或僅有細微改動。"
 mitigations: []
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0001.002
+      description: "比對圖片來源，可發現盜用他人照片建立的假身分。"
+    - id: D0002.001
+      description: "分析帳號註冊時間與資料一致性，可辨識可疑帳號。"
 
 external_references: []

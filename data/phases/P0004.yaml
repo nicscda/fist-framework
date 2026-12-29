@@ -2,6 +2,7 @@
 type: phase
 id: P0004
 name: 收尾
+name_en: "Closure"
 description: |
   在詐騙活動的收尾階段，詐騙者的主要目標是消除作案痕跡，並確保詐騙所得的安全轉移到內部其他成員（俗稱分贓）。這個階段對於詐騙活動的整體成功至關重要，也是大多偵查作為的起點。
 
@@ -14,5 +15,18 @@ description: |
   - 詐騙成果的內部移轉
 
     詐騙者會將非法所得分散至內部成員，以維持犯罪組織的運行，可能採用現金交付、虛擬或公司帳戶、或加密貨幣等方式進行轉移。分贓的模式可能根據分工、底薪與績效獎勵等方式分配資金，以穩定內部結構，並激勵成員持續參與犯罪。
+
+description_en: |
+  In the Closure phase of a fraud operation, the fraudster's main goals are to eliminate traces of the crime and to ensure that the proceeds of fraud are safely transferred to other internal members (commonly known as proceeds sharing). This phase is crucial to the overall success of the fraud operation and is also the starting point of most investigative work.
+
+  Fraudsters usually take the following actions to achieve the goals of the Closure phase:
+
+  - Concealment and removal of people flows and ICT flows
+
+    Fraudsters use multiple means to cover their own or accomplices' whereabouts, including communication traces, for example Use Another Person's Identity, Use Fictitious Identities, or operating through proxies to shift suspicion; they use technical means such as encrypted messaging apps, proxy servers, and jump-host networks to conceal ICT traces and increase the difficulty of tracking by law enforcement; fraudsters also delete related accounts or destroy physical evidence to ensure that criminal traces cannot be restored.
+
+  - Proceeds Transfer
+
+    Fraudsters distribute illegal proceeds to internal members to keep the criminal organization running, and may transfer them by Hand Over Cash, virtual or corporate accounts, or cryptocurrency. The proceeds-sharing model may allocate funds according to division of labor, base salary, and performance rewards, in order to stabilize the internal structure and motivate members to continue participating in crime.
 
 external_references: []

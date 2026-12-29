@@ -2,18 +2,32 @@
 type: technique
 id: T0012.001
 name: 註冊網域名稱
+name_en: "Register Domain Names"
 tactic_id: TA0002
 description: |
   詐騙者通過註冊與政府機關、銀行或知名品牌等迷惑性極強的域名，快速搭建詐騙網站或釣魚平台。
 
-  詐騙者會選擇極其接近真實的域名拼寫，僅通過細微的字母替換或增刪，製造視覺欺騙的效果（例如：gov-tw.com 模仿 .gov.tw 官方域名）。這種技術的目的是誘導使用者誤以為是真實網站並點擊連結，進而洩露個人資訊或受到金錢損失等。
+  詐騙者會選擇極其接近真實的域名拼寫，僅通過細微的字母替換或增刪，製造視覺欺騙的效果（例如：gov-tw.com 模仿 .gov.tw 官方域名）。這種技術的目的是把網址寫成接近真實網站的樣子並誘導點擊連結，進而導致使用者洩露個人資訊或遭受金錢損失等。
+
+description_en: |
+  Fraudsters register highly confusing domain names related to government agencies, banks, or well-known brands, and quickly set up fraudulent websites or phishing platforms.
+
+  Fraudsters choose domain spellings that are extremely close to the genuine ones, creating a visual deception effect merely through slight letter substitution or addition or deletion (for example: gov-tw.com imitating the official .gov.tw domain). The purpose of this technique is to present the domain as a genuine website and induce users to click the link, causing users to leak personal information or suffer monetary loss, and so on.
 
 permissions: []
 platforms: []
-tools: []
-mitigations: []
+tools:
+  - id: TL0037
+    description: "可用於分析網域註冊資訊。"
+mitigations:
+  - id: M0002
+    description: "檢查網址結構、相似域名與網站註冊資訊，可辨識詐騙或釣魚網站。"
+    description_en: "Checking URL structure, lookalike domains, and site registration can identify scam or phishing sites."
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0003.001
+      description: "分析網域註冊資訊與是否涉及已知惡意活動。"
 
 external_references: []

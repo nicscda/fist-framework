@@ -2,8 +2,12 @@
 type: tool
 id: TL0039
 name: The Tor Project
+name_en: "The Tor Project"
 description: |
   The Tor Project 提供有關 Tor 流量特徵的詳細資訊，這些特徵可用於辨識來自代理伺服器或匿名網路的流量。
+
+description_en: |
+  The Tor Project provides detailed information on Tor traffic characteristics, which can be used to identify traffic from proxy servers or anonymous networks.
 
 platforms: []
 tool_types: []

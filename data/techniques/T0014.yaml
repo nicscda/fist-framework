@@ -2,9 +2,13 @@
 type: technique
 id: T0014
 name: 使用線上網路傳遞
+name_en: "Deliver over Online Networks"
 tactic_id: TA0003
 description: |
   詐騙者透過網路平台、社群媒體、交友軟體或即時通訊服務，將詐騙訊息或惡意連結傳遞給受害者，藉此達成誘騙或竊取機感資訊的目的。這項技術充分利用網路的即時性、匿名性以及其廣泛的連接性，使詐騙者能夠迅速將偽造的訊息或文件傳播給大量受害者，並誘使其按照詐騙者的預期行動。這些平台也可用於詐騙宣傳，進一步擴大觸及範圍，並加強詐騙活動的影響力。
+
+description_en: |
+  Fraudsters deliver fraud messages or malicious links to victims through online platforms, social media, dating apps, or instant messaging services, thereby achieving the purpose of deception or theft of sensitive information. This technique fully exploits the real-time nature, anonymity, and wide connectivity of the internet, enabling fraudsters to quickly disseminate forged messages or documents to a large number of victims and induce them to act as the fraudster expects. These platforms can also be used for fraud promotion, further expanding reach and strengthening the influence of the fraud operation.
 
 permissions: []
 platforms: []

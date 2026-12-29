@@ -2,8 +2,12 @@
 type: tool
 id: TL0018
 name: pyAudioAnalysis
+name_en: "pyAudioAnalysis"
 description: |
   pyAudioAnalysis 是一款開源 Python 庫，提供音訊特徵提取與分析工具，可用於檢測背景噪音中的異常變化。
+
+description_en: |
+  pyAudioAnalysis is an open-source Python library that provides audio feature extraction and analysis tools, and can be used to detect anomalous changes in background noise.
 
 platforms: []
 tool_types: []

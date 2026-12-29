@@ -2,8 +2,12 @@
 type: tool
 id: TL0035
 name: Google Maps Street View
+name_en: "Google Maps Street View"
 description: |
   Google Maps Street View 提供全球街景全景圖像，能協助使用者通過視覺比對，驗證商家地址的真實性。
+
+description_en: |
+  Google Maps Street View provides panoramic street-level imagery worldwide, and can help users verify the authenticity of merchant addresses through visual comparison.
 
 platforms: []
 tool_types: []

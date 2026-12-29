@@ -2,6 +2,7 @@
 type: technique
 id: T0049.007
 name: 使用代理伺服器/跳板
+name_en: "Use Proxy Servers or Jump Hosts"
 tactic_id: TA0008
 description: |
   透過代理伺服器定期變更 IP 地址，以避免被追蹤到真實位置。
@@ -34,12 +35,48 @@ description: |
 
   這樣的操作方式也可以繞過某些地區性封鎖和反詐騙措施，使詐騙活動能夠跨國進行，對受害者和追蹤者帶來更高的安全威脅和調查難度。
 
+description_en: |
+  Periodically change IP addresses through proxy servers, in order to avoid being traced to the true location.
+
+  Fraudsters periodically change their IP addresses through proxy servers, thereby hiding their true location and reducing the risk of being tracked. This technique routes network traffic to different proxy servers, so that the source IP appears as different geographic locations. Proxy servers may be commercial proxies, VPN services, or other servers that have been compromised, providing frequently switched fake IPs.
+
+  Methods of execution:
+
+  - Proxy service providers
+
+    Use commercial VPN or proxy services to randomly switch IPs, ensuring that each connection shows a different location, increasing the camouflage effect.
+
+  - Automated scripts
+
+    Use scripts to automatically switch proxy servers at timed intervals, so that network traffic comes from IPs in multiple locations, making tracing complex.
+
+  - Multi-layer proxy chains
+
+    Pass traffic through multiple proxy servers, increasing difficulty, so that a single tracking path is hard to trace back to the fraudster's true location.
+
+  Characteristics or indicators:
+
+  - Traffic sources of the same account or device show multiple IPs, and these IPs are distributed in different countries or regions.
+  - Network traffic using proxy servers has the characteristic of frequent IP changes, and comes from different network segments within a short time.
+  - Some IP addresses belong to known VPN or proxy service providers, and appear multiple times in fraud-related operations.
+
+  Possible harm:
+
+  Using proxy servers to change location makes it difficult for security analysis and law enforcement units to accurately track fraudsters' true location.
+
+  This mode of operation can also bypass certain regional blocks and anti-fraud measures, enabling fraud operations to be carried out across borders, bringing higher security threats and investigation difficulty to victims and trackers.
+
 permissions: []
 platforms: []
 tools: []
 mitigations: []
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0003.002
+      description: "分析詐騙活動使用的 IP 位址與信譽。"
+    - id: D0003.003
+      description: "分析異常或匿名的網路流量。"
 
 external_references: []

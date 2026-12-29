@@ -2,6 +2,7 @@
 type: mitigation
 id: M0003
 name: 檢查商品價格與市場行情的差異度
+name_en: "Compare Product Price with Market Price"
 description: |
   檢查商品價格是否與市場行情相符，若價格異常低廉，可能涉及詐騙或仿冒品，需進一步查證。
 
@@ -9,6 +10,14 @@ description: |
   2. 搜尋商品型號、品牌官網，確認是否有同款或相近規格的正常售價  
   3. 若賣家要求私下匯款或使用不明金流管道，更需提高警覺  
   4. 保留所有對話與交易記錄，必要時可向消費者保護機構或警方報案
+
+description_en: |
+  Check whether the product price is consistent with market prices. If the price is abnormally low, it may involve fraud or counterfeit goods and requires further verification.
+
+  1. Use official e-commerce platforms or price comparison websites to compare prices and reviews  
+  2. Search for the product model and the brand's official website to confirm the normal selling price of the same or similar specifications  
+  3. If the seller asks for a private remittance or uses an unknown money-flow channel, be even more vigilant  
+  4. Keep all conversation and transaction records, and if necessary report to a consumer protection agency or the police
 
 external_references:
   - source_name: 預防詐騙方法

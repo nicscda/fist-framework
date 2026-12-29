@@ -2,18 +2,34 @@
 type: technique
 id: T0012
 name: 製作詐騙網站
+name_en: "Create Fraudulent Websites"
 tactic_id: TA0002
 description: |
   詐騙者創建與合法網站極為相似的假冒網站，誘使受害者提供機敏資訊（例如：身分證號碼或銀行帳戶資料等），達到詐騙或竊取資料等目的。
 
-  假冒網站通常會仿製目標網站的外觀、域名、商標等元素，以降低受害者的戒心，並且可能以優惠活動、帳號異常提醒或幫忙投票等方式吸引受害者點擊並輸入資訊。詐騙者可以使用工具生成相似的域名，並利用社群媒體、釣魚郵件或假廣告推廣這些網站。受害者一旦輸入資料，便可能面臨財務損失、個資外洩或進一步的詐騙活動。
+  假冒網站通常會仿製目標網站的外觀、域名、商標等元素，使網站看起來像原站，並且可能以優惠活動、帳號異常提醒或幫忙投票等方式吸引受害者點擊並輸入資訊。詐騙者可以使用工具生成相似的域名，並利用社群媒體、釣魚郵件或假廣告推廣這些網站。受害者一旦輸入資料，便可能面臨財務損失、個資外洩或進一步的詐騙活動。
+
+description_en: |
+  Fraudsters create counterfeit websites that closely resemble legitimate websites, inducing victims to provide sensitive information (for example: national identity card numbers or bank account information), in order to achieve purposes such as fraud or data theft.
+
+  Counterfeit websites usually imitate elements of the target website such as appearance, domain name, and trademarks, so that the site looks like the original, and may use promotional offers, account anomaly alerts, or requests to help vote to attract victims to click and enter information. Fraudsters can use tools to generate similar domain names, and use social media, phishing emails, or fake advertisements to promote these websites. Once victims enter data, they may face financial loss, personal data leakage, or further fraud operations.
 
 permissions: []
 platforms: []
-tools: []
-mitigations: []
+tools:
+  - id: TL0032
+    description: "可用於查詢連結是否為已知釣魚網站。"
+  - id: TL0037
+    description: "可用於分析網域註冊資訊。"
+mitigations:
+  - id: M0002
+    description: "檢查網址結構、相似域名與網站註冊資訊，可辨識詐騙或釣魚網站。"
+    description_en: "Checking URL structure, lookalike domains, and site registration can identify scam or phishing sites."
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0003.001
+      description: "分析網域註冊資訊與是否涉及已知惡意活動。"
 
 external_references: []

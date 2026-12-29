@@ -2,12 +2,20 @@
 type: mitigation
 id: M0010
 name: 攔截廣告
+name_en: "Block Advertisements"
 description: |
   使用廣告攔截工具過濾網頁中的詐騙廣告，避免誤點進入詐騙網站或不安全連結。
 
   1. 安裝並使用可信賴的廣告攔截軟體或瀏覽器擴充套件，並確保其定期更新以防範最新詐騙手法。
   2. 定期檢查瀏覽器安全設定，防止自動跳轉至不明廣告連結。
   3. 當網頁出現不明廣告或彈出視窗時，請立即關閉瀏覽器，避免點擊任何連結。
+
+description_en: |
+  Use advertisement-blocking tools to filter fraudulent advertisements on web pages, and avoid mistakenly clicking into fraudulent websites or unsafe links.
+
+  1. Install and use trustworthy advertisement-blocking software or browser extensions, and ensure they are updated regularly to guard against the latest fraud methods.
+  2. Regularly check browser security settings to prevent automatic redirects to unknown advertisement links.
+  3. When unknown advertisements or pop-up windows appear on a web page, close the browser immediately and avoid clicking any links.
 
 external_references:
   - source_name: 新加坡科技局發布「攔截廣告、攔截威脅–廣告攔截如何保護網路安全」

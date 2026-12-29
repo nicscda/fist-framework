@@ -1,0 +1,121 @@
+type: category
+id: THREAT_AND_EXTORTION
+name: 威脅勒索
+name_en: Threat and extortion
+description: 詐騙者以傷害、揭露私密內容或其他威脅，迫使被害人付款。
+description_en:
+  The fraudster compels payment by threatening harm, exposure of private content,
+  or another injury.
+inclusion: 假綁架、擄鴿勒贖、私密影像勒索、不以公務身分出現的恐嚇索款。
+inclusion_en:
+  Fake kidnapping, pigeon or vehicle ransom, intimate-image extortion, and threatening
+  demands that do not use an official identity.
+exclusion: 假檢警以刑案恐嚇，主分類為 IMPERSONATION。只有親友出事要借錢、沒有威脅，不歸此類。
+exclusion_en:
+  A fake prosecutor threatening a criminal case is IMPERSONATION. A request to
+  borrow money after a claimed family emergency, without a threat, is not this category.
+judgment_order:
+  "依序檢查，第一個成立的類別為主分類。後面仍成立的類別，最多再取一個作為次分類。
+
+  1. IMPERSONATION：詐騙者自稱公務機關、警察、檢察、法院、銀行、電商或物流客服、平台驗證人員、公司主管、親友本人，或盜用親友或熟人帳號，並以此身分要求配合。假檢警即使要求交出提款卡、SIM
+  卡或接受監管，主分類仍是 IMPERSONATION；若同時交出帳戶工具，次分類為 MONEY_MULES；若以刑案恐嚇，次分類可為 THREAT_AND_EXTORTION。假客服、假平台驗證、解除分期、消費異常，只要摘要寫出客服、認證或驗證人員，主分類用
+  IMPERSONATION。只自稱「貸款專員」「補助專員」「某機構專員」或公司人員，沒有自稱銀行、政府、客服或平台驗證的，不算本條。
+
+  2. MONEY_MULES：在沒有第 1 條的冒充之下，詐騙者要求被害人提供、出售或出借帳戶、金融卡、存摺、網銀帳密、SIM 卡或門號，供他人使用；或要求被害人代收款項再轉出、提領、購買虛擬貨幣後交付。求職、貸款、補助若最後落到交卡、交帳密或代收轉帳，主分類是
+  MONEY_MULES。只提供一次驗證碼、但沒有交出帳戶工具或代轉款項的，不因驗證碼單獨成立本條。
+
+  3. THREAT_AND_EXTORTION：付款或交付的直接理由是威脅將發生的傷害、揭露私密影像、綁架、傷害親友、毀損財物，且沒有第 1 條的冒充。只有借款、沒有威脅的，不歸此類。
+
+  4. INVESTMENT：被害人被引導把錢投入自稱可獲利的標的、平台、彩券明牌、付費內線、博弈、打榜回利、儲值賺佣金或互助會，並以出金、獲利或中獎後領回為由繼續付款。以交友、應召或慈善開場、最後要求投資或加入獲利方案的，主分類是
+  INVESTMENT。
+
+  5. ROMANCE：以交友、婚姻、約會、色情應召或見面為名，要求付款、購買點數或交付財物，且沒有投資或回利標的。
+
+  6. JOBS_AND_EMPLOYMENT：以求職、兼職、家庭代工或任務佣金為名接觸，且沒有第 2 條的交帳戶或代收轉帳。
+
+  7. CHARITY：以捐款、急難救助或公益勸募為名收取金錢，且被害人不是在購買商品，也沒有被要求交出帳戶工具。
+
+  8. UNEXPECTED_MONEY：以中獎、發票兌獎、退稅、補助、遺產、意外退款、免費點數或誤匯需退回為名，要求先付款、提供帳戶資料或驗證碼。若同時有第 1 條的冒充客服或機關，主分類用
+  IMPERSONATION，次分類用 UNEXPECTED_MONEY。單純中獎通知後進入假網站填卡號，主分類用 UNEXPECTED_MONEY。
+
+  9. PRODUCT_AND_SERVICE：以買賣商品、預付型消費、遊戲點數、貸款代辦、算命改運、匯兌或其他有償服務為名，收取金錢或誘導不利操作，且沒有第 1 條的冒充。到店試戴後掉包商品，也歸此類。
+
+  10. OTHER：以上皆不成立。包含：摘要只寫帳戶遭盜刷或帳號被盜、沒有可歸類的接觸劇本；資料不足；熟人本人借款後不還、且沒有冒充或威脅。
+
+  補充：只看詐騙者做了什麼、用什麼理由取得財物或帳號控制權。摘要與 165 類型衝突時以摘要為準。165 類型「假慈善機關」若摘要寫的是補助、交卡或投資，依摘要分類。同一案件不要因為出現兩個主題就給兩個主分類。"
+judgment_order_en:
+  "Check in order. The first matching category is the primary category. A
+  later matching category may be recorded as at most one secondary category.
+
+
+  1. IMPERSONATION: the fraudster claims to be a government agency, police, prosecutor, court,
+  bank, e-commerce or logistics customer service, platform verifier, company supervisor, or
+  an acquaintance, or hijacks an acquaintance's account, and uses that identity to demand
+  compliance. Fake police or prosecutors remain IMPERSONATION even if they demand a bank card,
+  SIM card, or account supervision; if account tools are also handed over, the secondary category
+  is MONEY_MULES; if a criminal case is used as a threat, the secondary category may be THREAT_AND_EXTORTION.
+  Fake customer service, fake platform verification, installment cancellation, or abnormal
+  consumption use IMPERSONATION whenever the summary names customer service, authentication,
+  or a verifier. Claiming only to be a loan officer, subsidy officer, agency officer, or company
+  staff, without claiming to be a bank, government, customer service, or platform verifier,
+  does not match this rule.
+
+
+  2. MONEY_MULES: without the impersonation in rule 1, the fraudster asks the victim to provide,
+  sell, or lend an account, bank card, passbook, online-banking credentials, SIM card, or
+  phone number for others to use, or asks the victim to receive funds and then transfer, withdraw,
+  or buy cryptocurrency and hand them over. A job, loan, or subsidy that ends in handing over
+  a card, credentials, or receiving and forwarding funds is MONEY_MULES. Providing a verification
+  code once, without handing over account tools or forwarding funds, does not by itself match
+  this rule.
+
+
+  3. THREAT_AND_EXTORTION: the direct reason for payment or handover is a threat of harm,
+  exposure of private images, kidnapping, harm to relatives, or property damage, without the
+  impersonation in rule 1. A loan request without a threat does not belong here.
+
+
+  4. INVESTMENT: the victim is led to put money into a claimed profitable target, platform,
+  lottery tip, paid inside information, gambling, ranking rebate, stored-value commission,
+  or mutual-aid society, and continues paying on the pretext of withdrawal, profit, or collecting
+  a prize. A case that opens with romance, sexual services, or charity and ends by demanding
+  investment or a profit scheme is INVESTMENT.
+
+
+  5. ROMANCE: dating, marriage, a date, sexual services, or a meeting is used to demand payment,
+  point cards, or property, without an investment or rebate target.
+
+
+  6. JOBS_AND_EMPLOYMENT: contact is made in the name of a job, side work, home assembly,
+  or task commission, without the account handover or fund forwarding in rule 2.
+
+
+  7. CHARITY: money is collected in the name of donations, emergency relief, or charitable
+  fundraising, and the victim is not buying goods and is not asked to hand over account tools.
+
+
+  8. UNEXPECTED_MONEY: a prize, invoice prize, tax refund, subsidy, inheritance, unexpected
+  refund, free points, or a mistaken transfer that must be returned is used to demand advance
+  payment, account details, or a verification code. If rule 1 impersonation of customer service
+  or an agency is also present, the primary category is IMPERSONATION and the secondary category
+  is UNEXPECTED_MONEY. A prize notice followed only by entering card details on a fake site
+  is UNEXPECTED_MONEY.
+
+
+  9. PRODUCT_AND_SERVICE: goods, prepaid consumption, game points, loan brokerage, fortune-telling
+  or luck changing, currency exchange, or another paid service is used to take money or induce
+  a harmful operation, without the impersonation in rule 1. Switching goods after an in-store
+  try-on also belongs here.
+
+
+  10. OTHER: none of the above applies. This includes summaries that only describe card fraud
+  or a stolen account with no classifiable contact script, insufficient data, and an acquaintance
+  who borrows money and does not repay, without impersonation or threats.
+
+
+  Notes: use only what the fraudster did and the reason given for obtaining property or account
+  control. If the summary conflicts with the 165 case type, follow the summary. If the 165
+  type is fake charity but the summary describes a subsidy, card handover, or investment,
+  classify from the summary. Do not assign two primary categories merely because two themes
+  appear."
+external_references: []

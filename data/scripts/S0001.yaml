@@ -1,0 +1,75 @@
+type: script
+id: S0001
+name: 網路購物詐騙
+name_en: Online Shopping Fraud
+family_id: transaction_fraud
+family_name: 交易欺詐類
+family_name_en: Transaction fraud
+category_id: PRODUCT_AND_SERVICE
+category_secondary: null
+case_types:
+  - 網路購物詐騙
+case_types_en:
+  - Online shopping fraud
+description: 清華大學團隊的 22 套劇本之一：網路購物詐騙。階段依序描述詐騙者的接觸、操作與取財步驟，並對應現行手法編號。
+description_en:
+  "One of the 22 scripts from the NTHU team: Online Shopping Fraud. Stages describe,
+  in order, how the fraudster makes contact, operates, and takes property, and map those steps
+  to current technique IDs."
+stages:
+  - id: S0001.01
+    title: 刊登假商品廣告並製造熱絡假象
+    title_en: Post fake goods ads and fake engagement
+    description: 詐騙者在社群刊登商品廣告，並用假帳號留言，營造商品品質佳、詢問踴躍的假象。
+    description_en:
+      The fraudster posts goods advertisements on social media and uses fake accounts
+      to comment, creating the appearance of good quality and heavy demand.
+    techniques:
+      - T0009.011
+      - T0062.001
+      - T0014.001
+      - T0014.004
+      - T0017.004
+      - T0047.002
+  - id: S0001.02
+    title: 指定貨到付款物流
+    title_en: Require cash on delivery
+    description: 詐騙者要求以指定物流貨到付款，並聲稱這樣比較安全。
+    description_en:
+      The fraudster requires cash on delivery through a named courier and claims
+      that this is safer.
+    techniques:
+      - T0017.004
+      - T0020.004
+      - T0034.001
+  - id: S0001.03
+    title: 以未完成驗證要求開通無卡提款
+    title_en: Demand cardless withdrawal under a verification pretext
+    description: 詐騙者以未完成驗證為由，要求開通無卡提款，並多次要求轉傳 QR Code 供所謂客服審核。
+    description_en:
+      The fraudster claims verification is incomplete, demands cardless withdrawal,
+      and repeatedly asks for QR codes to be forwarded for supposed customer-service review.
+    techniques:
+      - T0009.010
+      - T0018.001
+      - T0018.002
+      - T0019
+      - T0030
+      - T0035.003
+  - id: S0001.04
+    title: 轉出款項後中斷聯繫
+    title_en: Move funds and stop contact
+    description: 詐騙者在款項被轉出後中斷聯繫。
+    description_en: The fraudster stops contact after the funds have been moved.
+    techniques:
+      - T0034.002
+      - T0047
+      - T0048
+      - T0048.004
+      - T0049
+      - T0050
+      - T0050.005
+external_references:
+  - source_name: 清華大學團隊
+    description: 22 套詐騙劇本
+    description_en: Twenty-two fraud scripts

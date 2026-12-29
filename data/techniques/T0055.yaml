@@ -2,16 +2,23 @@
 type: technique
 id: T0055
 name: 使用公司或國外帳戶
+name_en: "Use Corporate or Overseas Accounts"
 tactic_id: TA0009
 description: |
   詐騙者利用公司帳戶或國外銀行帳戶進行資金操作，以規避當地監管和追查。此行為使資金流動更加隱匿，特別是在跨國犯罪活動中。
+
+description_en: |
+  Fraudsters use corporate accounts or overseas bank accounts to operate funds, in order to evade local regulation and investigation. This behavior makes fund flows more concealed, especially in transnational criminal activity.
 
 permissions: []
 platforms: []
 tools: []
 mitigations: []
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0004.003
+      description: "以交易圖譜分析異常資金流向。"
 
 external_references: []

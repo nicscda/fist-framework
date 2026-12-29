@@ -2,6 +2,7 @@
 type: tactic
 id: TA0006
 name: 執行詐騙活動
+name_en: "Execution"
 phase_id: P0003
 description: |
   執行詐騙活動是詐騙者已經部分實現其獲利的核心階段，包括成功騙取資產、金融工具、獲取機敏資訊或實施其他非法行為。
@@ -23,5 +24,26 @@ description: |
   - 其他非法行為
 
     例如：人口販運，迫使受害者從事詐騙活動、性交易或摘除器官等。
+
+description_en: |
+  Execution is the core phase in which fraudsters have already partially realized their gains, including successfully obtaining assets, financial instruments, or sensitive information by fraud, or carrying out other illegal acts.
+
+  Common operations in fraud activities include:
+
+  - Obtain assets by fraud
+
+    For example: induce the victim to transfer assets.
+
+  - Obtain Financial Instruments by Fraud
+
+    For example: obtain passbooks, bank cards, or online banking access.
+
+  - Obtain Sensitive Information by Fraud
+
+    For example: identity documents, personal data, or device access.
+
+  - Other illegal acts
+
+    For example: Human Trafficking, forcing victims to engage in fraud activities, sex trafficking, or organ removal.
 
 external_references: []

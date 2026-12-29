@@ -2,6 +2,7 @@
 type: mitigation
 id: M0002
 name: 網站真實性驗證
+name_en: "Verify Website Authenticity"
 description: |
   檢查網站的網址資訊、平台可信度、交易安全，並留意拼寫錯誤、不尋常的網址結構。
 
@@ -24,6 +25,29 @@ description: |
   5. 交易安全評估
 
      檢視付款機制的安全性與確認退款（爭議處理）政策
+
+description_en: |
+  Check the website's URL information, platform credibility, and transaction security, and watch for spelling errors and unusual URL structures.
+
+  1. URL structure analysis
+
+     Check whether similar domain names are used to cause confusion, and check the website's registration information
+
+  2. SSL certificate check
+
+     Confirm whether the website has a valid security certificate
+
+  3. Platform credibility assessment
+
+     Verify business registration information and user feedback
+
+  4. Contact information verification
+
+     Confirm whether a physical address and customer service channels exist
+
+  5. Transaction security assessment
+
+     Review the security of the payment mechanism and confirm the refund (dispute handling) policy
 
 external_references:
   - source_name: 預防詐騙方法

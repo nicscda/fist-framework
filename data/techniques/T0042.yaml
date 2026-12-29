@@ -2,9 +2,13 @@
 type: technique
 id: T0042
 name: 升級詐騙技術手法
+name_en: "Upgrade Fraud Techniques"
 tactic_id: TA0007
 description: |
   不斷更新與改進詐騙技術和工具，以緊跟時事並應對新的防範手段，從而提高詐騙成功率。
+
+description_en: |
+  Continuously update and improve fraud techniques and tools, in order to keep pace with current events and respond to new preventive measures, thereby increasing the fraud success rate.
 
 permissions: []
 platforms: []

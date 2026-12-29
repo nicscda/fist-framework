@@ -1,10 +1,14 @@
 ---
 type: technique
 id: T0020.006
-name: 利用善心捐款
+name: 假借公益勸募
+name_en: "Solicit Fake Charitable Donations"
 tactic_id: TA0004
 description: |
   詐騙者冒充慈善機構或發起假募款活動，並結合時事，聲稱資金將用於救助災民、病患、戰亂或貧困人民，誘導受害者捐款。
+
+description_en: |
+  Fraudsters impersonate charitable organizations or launch fake fundraising campaigns, and combine current events, claiming that funds will be used to help disaster victims, patients, people affected by war, or people in poverty, inducing victims to donate.
 
 permissions: []
 platforms: []

@@ -1,6 +1,7 @@
 type: component
 id: D0002.003
 name: 群組成員
+name_en: "Group Members"
 description: |
   監控特定社群群組中的成員結構，辨識可疑或詐騙組織的存在，例如：短時間內湧入大量帳號、核心帳號控制特定話題等。
 
@@ -17,6 +18,23 @@ description: |
   - 互動模式分析
 
     檢查某些帳號是否有異常高頻率的點讚、回覆、標註等行為，這可能是內部組織成員。
+
+description_en: |
+  Monitor the member structure of specific social groups to identify the presence of suspicious or fraud organizations, for example: a large number of accounts flooding in within a short time, core accounts controlling specific topics, and so on.
+
+  Detection methods:
+
+  - Member join rate monitoring
+
+    For example: 10 accounts added per second.
+
+  - Topic dominance analysis
+
+    Count each member's number of statements and topic coverage; if the posting volume of a few accounts far exceeds the average, they may be the leaders.
+
+  - Interaction pattern analysis
+
+    Check whether certain accounts have abnormally high-frequency likes, replies, mentions, and similar behaviors; these may be internal organization members.
 
 external_references:
   - source_name: FIST

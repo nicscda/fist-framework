@@ -2,8 +2,12 @@
 type: tool
 id: TL0017
 name: Sentence Transformers Coherence Analysis Example
+name_en: "Sentence Transformers Coherence Analysis Example"
 description: |
   此開源專案利用 Sentence Transformers 從轉錄文本中計算句子嵌入，通過相鄰句子相似度評估上下文語意連貫性，可檢測語意中的突兀轉折。
+
+description_en: |
+  This open-source project uses Sentence Transformers to compute sentence embeddings from transcribed text, evaluates contextual semantic coherence through adjacent sentence similarity, and can detect abrupt shifts in meaning.
 
 platforms: []
 tool_types: []

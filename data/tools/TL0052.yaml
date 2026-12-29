@@ -2,8 +2,12 @@
 type: tool
 id: TL0052
 name: Experian Fraud Solutions
+name_en: "Experian Fraud Solutions"
 description: |
   Experian Fraud Solutions 提供帳戶與身分監控服務，能夠對帳戶壽命週期和關聯性進行監控，協助辨識利用多個帳戶進行資金轉移的詐騙行為。
+
+description_en: |
+  Experian Fraud Solutions provides account and identity monitoring services, and can monitor account lifecycles and correlations, helping to identify fraud that uses multiple accounts to transfer funds.
 
 platforms: []
 tool_types: []

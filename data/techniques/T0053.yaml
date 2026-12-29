@@ -2,6 +2,7 @@
 type: technique
 id: T0053
 name: 現金交付
+name_en: "Hand Over Cash"
 tactic_id: TA0009
 description: |
   詐騙者偏好使用現金進行資金交付，以降低電子交易被追蹤的風險。
@@ -12,12 +13,24 @@ description: |
   - 利用快遞或中間人進行現金轉移。
   - 藏匿在某處，再告知藏匿地點，俗稱埋包。
 
+description_en: |
+  Fraudsters prefer to use cash for fund delivery, in order to reduce the risk that electronic transactions are tracked.
+
+  Methods of handing over cash include:
+
+  - Face-to-face transactions.
+  - Using couriers or intermediaries to transfer cash.
+  - Hiding it in a location and then informing of the hiding place, commonly known as a dead drop.
+
 permissions: []
 platforms: []
 tools: []
 mitigations: []
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0004.004
+      description: "監控資金進出管道與支付方式。"
 
 external_references: []

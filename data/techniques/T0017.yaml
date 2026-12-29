@@ -2,18 +2,32 @@
 type: technique
 id: T0017
 name: 操控心理認知偏差
+name_en: "Manipulate Cognitive Biases"
 tactic_id: TA0004
 description: |
-  利用人性中的弱點或常見心理反應，例如：恐懼、貪念或同情等，干擾受害者的理性判斷與警覺機制，因而達成騙取個資、財物或誘使其執行特定行為等目的。
+  詐騙者以利誘、情感經營、冒充可信身分、製造急迫或恐嚇等方式，誘導受害者提供個資、財物或執行特定行為。
 
-  此類手法會根據受害者的不同特質、情境與需求，選擇合適的心理操控策略，例如：貪婪、情感脆弱、生理需求、對權威或知名度的信任、緊張壓力，以及恐懼等面向。詐騙者會設計各種情境與話術，並配合假冒身分、虛假證明、緊急時限或情感經營等手段，使受害者陷入「無法細想」或「失去判斷」的心理狀態。隨著科技演進，這些心理操控策略也逐漸進化，例如：AI 語音模擬、深偽影像、仿冒官網與自動聊天機器人等技術，使詐騙情境更具可信度，大幅提升成功率。
+  此類手法包括以高報酬利誘、建立情感依附、以性或健康相關誘因引誘、騙取信任、製造時間壓力，以及恐嚇施壓。詐騙者會設計各種情境與話術，並配合假冒身分、虛假證明、緊急時限或情感經營等手段，要求受害者在查證前先行動。隨著科技演進，這些心理操控策略也逐漸進化，例如：AI 語音模擬、深偽影像、仿冒官網與自動聊天機器人等技術，使詐騙情境更具可信度，大幅提升成功率。
+
+description_en: |
+  Fraudsters use high-return lures, emotional cultivation, sexual or health-related offers, deceptive trust-building, urgency, or intimidation to induce victims to provide personal data or property, or to perform specific actions.
+
+  This type of technique includes luring with high returns, cultivating emotional attachment, luring with sexual or health-related offers, gaining trust by deception, creating urgency, and intimidating. Fraudsters design various scenarios and scripts, and combine means such as impersonated identities, false proof, urgent deadlines, or emotional cultivation, so that victims are pressed to act before checking. As technology evolves, these psychological manipulation strategies are also gradually evolving, for example techniques such as AI voice simulation, deepfake images, impersonated official websites, and automated chatbots, making fraud scenarios more credible and greatly increasing the success rate.
 
 permissions: []
 platforms: []
-tools: []
-mitigations: []
+tools:
+  - id: TL0024
+    description: "可用於辨識詐騙文本中的操縱意圖。"
+mitigations:
+  - id: M0006
+    description: "防詐教育可提升對常見詐騙話術與風險操作的辨識能力。"
+    description_en: "Anti-fraud education improves recognition of common scam scripts and risky operations."
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0001.012
+      description: "比對常見的心理操縱話術模式。"
 
 external_references: []

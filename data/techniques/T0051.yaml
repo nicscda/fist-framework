@@ -2,9 +2,13 @@
 type: technique
 id: T0051
 name: 指導脫罪
+name_en: "Coach on Evading Criminal Liability"
 tactic_id: TA0008
 description: |
   詐騙者可能聘請律師或製作教戰守則，為內部成員提供指導，幫助他們在被執法機關調查時掩飾犯罪行為或推脫責任。
+
+description_en: |
+  Fraudsters may hire lawyers or produce playbooks, providing guidance to internal members to help them conceal criminal acts or shift responsibility when investigated by law enforcement agencies.
 
 permissions: []
 platforms: []

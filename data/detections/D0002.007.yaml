@@ -1,6 +1,7 @@
 type: component
 id: D0002.007
 name: 大量重複相似
+name_en: "Mass Repetition of Similar Content"
 description: |
   詐騙者可能透過不同帳號在貼文下方留言大量重複相似內容，例如：「+1」、「好棒」，營造假人氣或推廣詐騙活動。
 
@@ -8,6 +9,14 @@ description: |
 
   - 偵測留言內容是否大量重複或相似
   - 檢測短時間內是否有大量帳號進行相似操作（例如：按讚、分享）
+
+description_en: |
+  Fraudsters may use different accounts to leave large volumes of repetitive similar comments under posts, for example: "+1", "great", to create fake popularity or promote fraud activity.
+
+  Detection methods:
+
+  - Detect whether comment content is largely repetitive or similar
+  - Detect whether a large number of accounts perform similar operations within a short time (for example: likes, shares)
 
 external_references:
   - source_name: FIST

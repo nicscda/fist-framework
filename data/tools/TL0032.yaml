@@ -2,8 +2,12 @@
 type: tool
 id: TL0032
 name: PhishTank
+name_en: "PhishTank"
 description: |
   PhishTank 提供了一個由社群維護的釣魚網站資料庫，該資料庫可用於評估外部連結（例如：URL 或 QR Code）的風險。
+
+description_en: |
+  PhishTank provides a community-maintained phishing website database that can be used to assess the risk of external links (for example: URLs or QR Codes).
 
 platforms: []
 tool_types: []

@@ -2,8 +2,12 @@
 type: tool
 id: TL0008
 name: Deepware
+name_en: "Deepware"
 description: |
   Deepware 提供深偽影片檢測服務，能辨識影片中的深度偽造痕跡。
+
+description_en: |
+  Deepware provides a deepfake video detection service that can identify deepfake traces in videos.
 
 platforms: []
 tool_types: []

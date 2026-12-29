@@ -2,9 +2,13 @@
 type: technique
 id: T0048.001
 name: 變更身分
+name_en: "Change Identity"
 tactic_id: TA0008
 description: |
   詐騙者可能通過偽造護照或申請新的身分證，將其過去的行動痕跡與新身分完全隔絕，進一步增加追查的難度。
+
+description_en: |
+  Fraudsters may, by forging passports or applying for new identity cards, completely isolate traces of their past actions from the new identity, further increasing the difficulty of investigation.
 
 permissions: []
 platforms: []

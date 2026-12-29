@@ -2,18 +2,27 @@
 type: technique
 id: T0016.001
 name: 寄送實體郵件
+name_en: "Send Physical Mail"
 tactic_id: TA0003
 description: |
   透過寄送實體郵件，使詐騙訊息更具真實性和可信度，以增加受害者的信任。
 
-  詐騙者會利用實體郵件來發送看似官方或可信的信件，以偽裝成合法機構，例如銀行、政府機關或慈善機構等，進一步誘導受害者提供個人機敏資訊或金錢。這些信件可能包含偽造的商標、簽名甚至假造的通訊地址，以增加真實性和可信度，使受害者更容易受騙。詐騙者可能會要求受害者回傳特定文件、電話號碼或登入假網站等，從而進一步進行詐騙活動。
+  詐騙者會利用實體郵件來發送看似官方或可信的信件，以偽裝成合法機構，例如銀行、政府機關或慈善機構等，進一步誘導受害者提供個人機敏資訊或金錢。這些信件可能包含偽造的商標、簽名甚至假造的通訊地址，以增加真實性和可信度，使信件看起來更像正式通知。詐騙者可能會要求受害者回傳特定文件、電話號碼或登入假網站等，從而進一步進行詐騙活動。
+
+description_en: |
+  By sending physical mail, make fraud messages more authentic and credible, in order to increase victims' trust.
+
+  Fraudsters use physical mail to send letters that appear official or credible, disguising themselves as legitimate institutions, for example banks, government agencies, or charitable organizations, and further inducing victims to provide sensitive personal information or money. These letters may contain forged logos, signatures, and even fabricated mailing addresses, in order to increase authenticity and credibility and make the letter look more like a formal notice. Fraudsters may require victims to return specific documents, telephone numbers, or log in to a fake website, and thereby further carry out fraud operations.
 
 permissions: []
 platforms: []
 tools: []
 mitigations: []
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0002.009
+      description: "以志工或慈善名義接觸時，可查核現實實體是否真實。"
 
 external_references: []

@@ -1,19 +1,28 @@
 ---
 type: technique
 id: T0039
-name: 利用被害者人際網路
+name: 誘導受害者引介親友
+name_en: "Induce Victims to Recruit Contacts"
 tactic_id: TA0007
 description: |
   透過鼓勵現有受害者推薦親友參與詐騙活動，藉以擴大受眾範圍，實現多層次的擴散效果。
 
   這種方式通常出現在老鼠會（多層次傳銷）或龐氏騙局中，透過營造快速致富的假象來吸引更多參與者。受害者在不知情的情況下成為騙局的「推廣者」，將詐騙進一步擴散至他們的交友圈。
 
+description_en: |
+  By encouraging existing victims to recommend relatives and friends to participate in fraud operations, expand the audience and achieve a multi-level diffusion effect.
+
+  This method usually appears in pyramid schemes (multi-level marketing) or Ponzi schemes, attracting more participants by creating the illusion of getting rich quickly. Victims unknowingly become "promoters" of the scheme, further spreading the fraud into their social circles.
+
 permissions: []
 platforms: []
 tools: []
 mitigations: []
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0002.002
+      description: "分析帳號之間的關聯，可發現詐騙組織網路。"
 
 external_references: []

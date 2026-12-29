@@ -2,6 +2,7 @@
 type: technique
 id: T0050.003
 name: 更改網頁內容
+name_en: "Alter Webpage Content"
 tactic_id: TA0008
 description: |
   詐騙者在完成行動後，通過刪除或修改詐騙網站的內容，清除任何能夠指向其犯罪行為的痕跡。
@@ -11,6 +12,15 @@ description: |
   - 將詐騙網站重定向到合法網站。
   - 修改網站上的聯絡資訊或交易記錄。
   - 刪除伺服器內的數據或詐騙活動痕跡。
+
+description_en: |
+  After completing an operation, fraudsters delete or modify the content of fraudulent websites, clearing any traces that could point to their criminal acts.
+
+  Common methods include:
+
+  - Redirecting the fraudulent website to a legitimate website.
+  - Modifying contact information or transaction records on the website.
+  - Deleting data or traces of fraud operations on the server.
 
 permissions: []
 platforms: []

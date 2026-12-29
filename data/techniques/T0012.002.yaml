@@ -2,18 +2,30 @@
 type: technique
 id: T0012.002
 name: 租借雲端主機
+name_en: "Rent Cloud Servers"
 tactic_id: TA0002
 description: |
   詐騙者利用雲端主機服務來隱藏其來源，以進行後續的詐騙活動。雲端主機提供匿名性及容易擴展的特性，使詐騙者能夠快速部署和管理多個伺服器，以進行各種詐騙活動（例如：架設詐騙網站）。
 
   詐騙者會租用不同的雲端服務提供商（例如：AWS、Google Cloud、Azure 等）的主機，隱匿其詐騙活動，並藉此規避追查及溯源。由於雲端平台提供的資源非常靈活，詐騙者可以輕鬆地部署虛擬機器、設立伺服器，並使用動態 IP 地址來隱匿真實位置。
 
+description_en: |
+  Fraudsters use cloud server services to hide their origin in order to carry out subsequent fraud operations. Cloud servers provide anonymity and easy scalability, enabling fraudsters to quickly deploy and manage multiple servers to carry out various fraud operations (for example: setting up fraudulent websites).
+
+  Fraudsters rent servers from different cloud service providers (for example: AWS, Google Cloud, Azure, and so on), conceal their fraud operations, and thereby evade investigation and tracing. Because the resources provided by cloud platforms are highly flexible, fraudsters can easily deploy virtual machines, set up servers, and use dynamic IP addresses to conceal their true location.
+
 permissions: []
-platforms: []
-tools: []
+platforms:
+  - IaaS
+tools:
+  - id: TL0038
+    description: "可用於查詢 IP 位址信譽。"
 mitigations: []
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0003.002
+      description: "分析詐騙活動使用的 IP 位址與信譽。"
 
 external_references: []

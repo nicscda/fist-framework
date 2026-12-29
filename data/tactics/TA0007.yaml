@@ -2,6 +2,7 @@
 type: tactic
 id: TA0007
 name: 強化與擴大詐騙活動
+name_en: "Reinforcement and Expansion"
 phase_id: P0003
 description: |
   詐騙者利用已成功騙取到的成果或資源，進一步擴大影響範圍或增加詐騙的深度與複雜性，並可以回到前階段，建立一個詐騙活動的循環。
@@ -9,11 +10,24 @@ description: |
   強化與擴大詐騙活動主要包括：
 
   - 持續與受害者互動，以騙取更多成果。
-  - 利用受害者的人際網路，擴展新的受害者群體。
+  - 誘導現有受害者引介親友，擴展新的接觸對象。
   - 擴展到不同平台或實體地理範圍，例如：從 Facebook 擴展到 LINE、車手到別的縣市提領現金等。
   - 升級技術手法或流程自動化，以提高詐騙效率。
   - 利用或強迫受害者加入詐騙活動，甚至提升到器官販賣、性交易等其他犯罪類型。
 
   此階段目的是最大化詐騙利益，並延長詐騙活動的持續時間，甚至進行更嚴重的犯罪。
+
+description_en: |
+  Fraudsters use the proceeds or resources they have already successfully obtained by fraud to further expand the scope of influence or increase the depth and complexity of the fraud, and can return to earlier phases, establishing a cycle of fraud activity.
+
+  Reinforcement and Expansion mainly includes:
+
+  - Maintain Ongoing Interaction with the victim to obtain more proceeds by fraud.
+  - Induce existing victims to introduce relatives and friends, expanding new contacts.
+  - Expand to different platforms or physical geographic scope, for example expanding from Facebook to LINE, or money mules withdrawing cash in other counties or cities.
+  - Upgrade Fraud Techniques or Automate Processes to improve fraud efficiency.
+  - Use or coerce victims to join fraud operations, or even escalate to other crime types such as organ trafficking and sex trafficking.
+
+  The purpose of this phase is to maximize fraud gains, prolong the duration of fraud activity, and even carry out more serious crimes.
 
 external_references: []

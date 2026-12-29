@@ -1,0 +1,37 @@
+---
+# Topic: Script Template
+# Author: NICS
+
+# yaml-language-server: $schema=
+
+type: script
+id: "S0001"
+name: "changeme"
+name_en: "changeme"
+family_id: "transaction_fraud"
+family_name: "changeme"
+family_name_en: "changeme"
+category_id: "PRODUCT_AND_SERVICE"
+category_secondary:
+case_types: []
+case_types_en: []
+description: |
+  changeme
+description_en: |
+  changeme
+stages:
+  - id: "S0001.01"
+    title: "changeme"
+    title_en: "changeme"
+    description: |
+      changeme
+    description_en: |
+      changeme
+    techniques: []
+external_references:
+  - source_name: "NTHU team"
+    description: |
+      Twenty-two fraud scripts
+    description_en: |
+      Twenty-two fraud scripts
+contributors: []

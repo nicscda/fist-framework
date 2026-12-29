@@ -2,16 +2,23 @@
 type: technique
 id: T0035.001
 name: 取得存摺印章
+name_en: "Obtain Passbooks and Seals"
 tactic_id: TA0006
 description: |
   詐騙者會以各種理由誘導受害者交出存摺與印章。一旦取得，詐騙者即可冒用受害者名義辦理資金移轉、開設銀行帳戶或用於洗錢活動。
+
+description_en: |
+  Fraudsters induce victims to hand over passbooks and seals for various reasons. Once obtained, fraudsters can impersonate the victim to handle fund transfers, open bank accounts, or use them for money laundering.
 
 permissions: []
 platforms: []
 tools: []
 mitigations: []
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0004.007
+      description: "偵測涉及詐騙的銀行或支付帳戶。"
 
 external_references: []

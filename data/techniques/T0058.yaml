@@ -2,6 +2,7 @@
 type: technique
 id: T0058
 name: 黑吃黑
+name_en: "Double-Cross Fellow Fraudsters"
 tactic_id: TA0009
 description: |
   詐騙者之間可能發生內部掠奪行為，目標包括資金或資源，此行為反映了詐騙集團內部的不穩定性，可能提供執法機關更多的調查線索。
@@ -10,6 +11,14 @@ description: |
 
   - 竊取同伴的詐騙收益。例如：車手領取款項之後，並未分給其他成員。
   - 暴露對方的身分、地點或線索，以減少競爭。
+
+description_en: |
+  Internal predation may occur among fraudsters, targeting funds or resources. This behavior reflects instability within fraud groups and may provide law enforcement agencies with more investigative clues.
+
+  Double-crossing fellow fraudsters usually occurs between different layers of a fraud network, and may include:
+
+  - Stealing companions' fraud proceeds. For example: a money mule collects funds and does not share them with other members.
+  - Exposing the other party's identity, location, or clues, in order to reduce competition.
 
 permissions: []
 platforms: []

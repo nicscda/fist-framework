@@ -2,14 +2,23 @@
 type: technique
 id: T0020.002
 name: 冒名非政府機構或代表
+name_en: "Impersonate Non-Governmental Organizations or Representatives"
 tactic_id: TA0004
 description: |
   詐騙者假扮非政府機關或其代表，例如：銀行、NGO 組織或慈善機構等，誘使受害者捐款或提供機敏資料，並進行詐騙活動。
 
+description_en: |
+  Fraudsters pretend to be non-governmental agencies or their representatives, for example: banks, NGO organizations, or charitable organizations, inducing victims to donate money or provide sensitive data, and carrying out fraud operations.
+
 permissions: []
 platforms: []
-tools: []
-mitigations: []
+tools:
+  - id: TL0036
+    description: "可用於查詢企業登記資訊，核實公司資料。"
+mitigations:
+  - id: M0001
+    description: "查證發送者身分可識破冒用權威或知名人士的訊息。"
+    description_en: "Checking the sender identity can expose messages that impersonate authorities or celebrities."
 detection:
   description:
   components: []

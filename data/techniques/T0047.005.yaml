@@ -2,6 +2,7 @@
 type: technique
 id: T0047.005
 name: 利用代理人進行活動
+name_en: "Operate Through Proxies"
 tactic_id: TA0008
 description: |
   詐騙者招募或威脅代理人，讓他們充當行動的執行者，從而將自己的風險降到最低並分散法律追究的目標。
@@ -10,6 +11,14 @@ description: |
 
   - 代理人可能是無意中被捲入的普通人，也可能是受到金錢利誘的共犯，甚至是受害者。主要角色包括協助註冊帳戶、進行資金轉移、或直接聯絡受害者。
   - 詐騙者選擇代理人的標準通常包括容易操控或難以追查的特徵，例如：經濟困難人士或外國移民。
+
+description_en: |
+  Fraudsters recruit or threaten proxies, having them act as executors of operations, thereby minimizing their own risk and dispersing the targets of legal accountability.
+
+  Characteristics or indicators:
+
+  - Proxies may be ordinary people drawn in unknowingly, accomplices induced by money, or even victims. Main roles include assisting in registering accounts, carrying out fund transfers, or directly contacting victims.
+  - Fraudsters' criteria for selecting proxies usually include characteristics that are easy to manipulate or hard to trace, for example: people in economic difficulty or foreign migrants.
 
 permissions: []
 platforms: []

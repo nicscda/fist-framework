@@ -15,12 +15,34 @@ module Jekyll
     'detections' => 5,
     'tools' => 6,
     'notes' => 7,
-    'contributors' => 8
+    'contributors' => 8,
+    'categories' => 9,
+    'scripts' => 10
   }.freeze
   private_constant :SCOPE_ORDER
 
   def self.translate(site, lang, message, fallback = nil)
     site.locales&.dig(lang || site.config['lang'], message) || fallback || message
+  end
+
+  def self.display_name(site, lang, source)
+    lang_name = (lang || site.config['lang']).to_s
+    english_name = source.is_a?(Hash) ? source['name_en'] : nil
+    if lang_name.downcase.start_with?('en') && english_name && !english_name.to_s.strip.empty?
+      english_name
+    else
+      source.is_a?(Hash) ? source['name'] : source
+    end
+  end
+
+  def self.display_description(site, lang, source)
+    lang_name = (lang || site.config['lang']).to_s
+    english_description = source.is_a?(Hash) ? source['description_en'] : nil
+    if lang_name.downcase.start_with?('en') && english_description && !english_description.to_s.strip.empty?
+      english_description
+    else
+      source.is_a?(Hash) ? source['description'] : source
+    end
   end
 
   # Generates multilingual pages from data files
@@ -78,7 +100,15 @@ module Jekyll
         next if lang && lang == site.config['lang']
 
         generate_index_pages(site, lang, site.data['pages'])
+        generate_evidence_page(site, lang)
       end
+    end
+
+    def generate_evidence_page(site, lang)
+      evidence = site.data.dig('pages', 'evidence')
+      return unless evidence.is_a?(Hash)
+
+      site.pages << LocaleEvidencePage.new(site, lang, evidence) unless page_exists?('evidence')
     end
 
     def generate_index_pages(site, lang, data, *parts)
@@ -90,16 +120,26 @@ module Jekyll
 
     def generate_table_pages(site, lang, data, *parts)
       data.each do |key, value|
-        case value
-        when Array
-          active_records = generate_record_pages(site, lang, value, *parts, key)
-          next if active_records.empty?
+        next if skip_page_key?(key)
 
-          site.pages << LocaleTablePage.new(site, lang, active_records, *parts, key) unless page_exists?(*parts, key)
-        when Hash
-          generate_index_pages(site, lang, value, key, *parts)
-        end
+        generate_scope_pages(site, lang, value, key, *parts)
       end
+    end
+
+    def generate_scope_pages(site, lang, value, key, *parts)
+      case value
+      when Array
+        active_records = generate_record_pages(site, lang, value, *parts, key)
+        return if active_records.empty?
+
+        site.pages << LocaleTablePage.new(site, lang, active_records, *parts, key) unless page_exists?(*parts, key)
+      when Hash
+        generate_index_pages(site, lang, value, key, *parts)
+      end
+    end
+
+    def skip_page_key?(key)
+      %w[evidence version].include?(key)
     end
 
     def generate_record_pages(site, lang, records, *parts)
@@ -201,6 +241,17 @@ module Jekyll
     end
   end
 
+  # Evidence and methods page
+  class LocaleEvidencePage < LocalePage
+    def initialize(site, lang, source)
+      super(site, lang, 'evidence')
+      @data['layout'] = 'evidence'
+      @data['title'] = Jekyll.translate(site, lang, 'evidence')&.capitalize
+      @data['source'] = source
+      @data['order'] = 11
+    end
+  end
+
   # Category listing page with filtered items
   class LocaleTablePage < LocalePage
     def initialize(site, lang, source, *parts, scope)
@@ -219,8 +270,9 @@ module Jekyll
       @id = source['id']
       super(site, lang, *parts, name: "#{@id}.html")
       @data['layout'] = 'record'
-      @data['title'] = source['name']&.to_s if %w[individual organization].include?(source['type'])
-      @data['title'] ||= "#{Jekyll.translate(@site, @lang, source['type'])&.capitalize}: #{source['name']}"
+      display_name = Jekyll.display_name(@site, @lang, source)
+      @data['title'] = display_name&.to_s if %w[individual organization].include?(source['type'])
+      @data['title'] ||= "#{Jekyll.translate(@site, @lang, source['type'])&.capitalize}: #{display_name}"
       @data['source'] = source
     end
   end
@@ -238,7 +290,7 @@ module Jekyll
     private
 
     def strip_or_nil(value)
-      value&.to_s&.strip.then { _1&.empty? ? nil : _1 }
+      value&.to_s&.strip.then { _1.nil? || _1.empty? ? nil : _1 }
     end
 
     def load_locales(site)
@@ -292,7 +344,7 @@ module Jekyll
 
     ASSET_HANDLERS = {
       ENV.fetch('FIST_ARTIFACT', 'bundle.json') => lambda { |data, basename|
-        data['version'] ||= data&.dig(basename, 'objects')&.filter_map { _1['x_fist_version'] }&.first
+        data['version'] = plain_version(data['version'])
         data.delete(basename)
       }
     }.freeze
@@ -306,6 +358,10 @@ module Jekyll
     end
 
     private
+
+    def plain_version(value)
+      value.is_a?(Hash) ? value['version'] : value
+    end
 
     def sanitize_assets(data, site, *parts)
       return unless data.is_a?(Hash)
@@ -339,19 +395,24 @@ module Jekyll
     def sanitize_scopes(data)
       return unless data.is_a?(Hash)
 
-      if (data.keys & SCOPE_ORDER.keys).any?
+      if scope_bucket?(data)
         scopes = SCOPE_ORDER.each_key.to_h { [_1, data[_1] || []] }
+        scopes['evidence'] = data['evidence'] if data['evidence'].is_a?(Hash)
         hydrate_scopes(scopes, lookups(scopes))
-        data.merge!(scopes.except(*SCOPE_ORDER.keys))
+        data.merge!(scopes.except(*SCOPE_ORDER.keys, 'evidence'))
       end
 
       data.each_value { sanitize_scopes(_1) }
     end
 
+    def scope_bucket?(data)
+      SCOPE_ORDER.keys.any? { |key| data[key].is_a?(Array) }
+    end
+
     def lookups(data)
-      data.keys.to_h do |scope|
+      SCOPE_ORDER.keys.to_h do |scope|
         records = data[scope]&.reject { _1['revoked'] }&.to_h do |record|
-          lookup = record.slice('id', 'name', 'description')
+          lookup = record.slice('id', 'name', 'name_en', 'description', 'description_en')
           lookup.merge!(embed_ids(record)) if scope == 'techniques'
           [record['id'], lookup]
         end
@@ -368,6 +429,12 @@ module Jekyll
     end
 
     def hydrate_scopes(data, lookups)
+      hydrate_framework_scopes(data, lookups)
+      hydrate_taxonomy(data, lookups)
+      data['max_techniques_index'] = data['tactics']&.map { _1['techniques']&.size }&.max&.-(1) || 0
+    end
+
+    def hydrate_framework_scopes(data, lookups)
       hydrate_phases(data)
       hydrate_tactics(data, lookups)
       hydrate_techniques(data, lookups)
@@ -376,7 +443,12 @@ module Jekyll
       hydrate_tools(data, lookups)
       hydrate_notes(data, lookups)
       hydrate_contributors(data)
-      data['max_techniques_index'] = data['tactics']&.map { _1['techniques']&.size }&.max&.-(1) || 0
+    end
+
+    def hydrate_taxonomy(data, lookups)
+      hydrate_categories(data, lookups)
+      hydrate_scripts(data, lookups)
+      hydrate_technique_evidence(data)
     end
 
     def hydrate_phases(data)
@@ -400,9 +472,17 @@ module Jekyll
         technique['tactic'] = lookups['tactics'][technique['tactic_id']]
         technique['parent'] = lookups['techniques'][technique['parent_id']]
         technique['sub_techniques'] = sub_techniques_by_parent[technique['id']] || []
-        technique['mitigations'].each { _1.merge!(lookups['mitigations'][_1['id']]) { |_, old, _| old } }
-        technique['tools'].each { _1.merge!(lookups['tools'][_1['id']]) { |_, old, _| old } }
-        technique['detection']['components'].each { _1.merge!(lookups['detections'][_1['id']]) { |_, old, _| old } }
+        technique['mitigations'].each { merge_lookup(_1, lookups['mitigations'][_1['id']]) }
+        technique['tools'].each { merge_lookup(_1, lookups['tools'][_1['id']]) }
+        technique['detection']['components'].each { merge_lookup(_1, lookups['detections'][_1['id']]) }
+      end
+    end
+
+    def merge_lookup(item, lookup)
+      return item unless lookup
+
+      item.merge!(lookup) do |_, old, new_value|
+        old.nil? || (old.respond_to?(:empty?) && old.empty?) ? new_value : old
       end
     end
 
@@ -449,6 +529,74 @@ module Jekyll
       data['contributors'].each do |contributor|
         contributor['headshot'] ||= "https://ui-avatars.com/api/?name=#{CGI.escape(contributor['id']&.to_s)}&size=128"
       end
+    end
+
+    def hydrate_categories(data, _lookups)
+      scripts_by_category = (data['scripts'] || []).group_by { _1['category_id'] }
+      (data['categories'] || []).each do |category|
+        category['scripts'] = scripts_by_category[category['id']] || []
+        hydrate_category_evidence(category, data['evidence'] || {})
+      end
+    end
+
+    def hydrate_category_evidence(category, evidence)
+      category_id = category['id']
+      category['lookup_share'] = evidence.dig('category_lookup', category_id)
+      category['model_share'] = evidence.dig('category_model', category_id)
+      category['lookup_cases'] = evidence.dig('category_lookup_cases', category_id)
+      category['model_cases'] = evidence.dig('category_model_cases', category_id)
+    end
+
+    def hydrate_scripts(data, lookups)
+      (data['scripts'] || []).each { |script| hydrate_script(script, data, lookups) }
+    end
+
+    def hydrate_script(script, data, lookups)
+      script['category'] = lookups['categories'][script['category_id']]
+      script['secondary_category'] = lookups['categories'][script['category_secondary']]
+      hydrate_script_evidence(script, data.dig('evidence', 'scripts', script['id']) || {}, lookups)
+    end
+
+    def hydrate_script_evidence(script, script_evidence, lookups)
+      script['subset_cases'] = script_evidence['subset_cases']
+      rates = script_evidence['stages'] || {}
+      script['stages']&.each { |stage| hydrate_script_stage(stage, rates, lookups) }
+    end
+
+    def hydrate_script_stage(stage, rates, lookups)
+      stage['name'] = stage['title']
+      stage['name_en'] = stage['title_en']
+      stage['techniques'] = (stage['techniques'] || []).map do |technique_id|
+        lookup = lookups['techniques'][technique_id] || { 'id' => technique_id, 'name' => technique_id }
+        lookup.merge('appearance_rate' => rates.dig(stage['id'], technique_id))
+      end
+    end
+
+    def hydrate_technique_evidence(data)
+      evidence = data['evidence'] || {}
+      scripts_by_technique = scripts_by_technique_id(data['scripts'])
+      (data['techniques'] || []).each do |technique|
+        technique['scripts'] = scripts_by_technique[technique['id']]
+        technique['evidence'] = evidence.dig('techniques', technique['id'])
+      end
+    end
+
+    def scripts_by_technique_id(scripts)
+      mapping = Hash.new { |hash, key| hash[key] = [] }
+      (scripts || []).each do |script|
+        script_technique_ids(script).each do |technique_id|
+          mapping[technique_id] << script.slice('id', 'name', 'name_en')
+        end
+      end
+      mapping
+    end
+
+    def script_technique_ids(script)
+      (script['stages'] || []).flat_map { |stage| stage_technique_ids(stage) }.uniq
+    end
+
+    def stage_technique_ids(stage)
+      (stage['techniques'] || []).map { |item| item.is_a?(Hash) ? item['id'] : item }
     end
   end
 
@@ -547,6 +695,18 @@ module Jekyll
       return nil if input.nil? || input.to_s.empty?
 
       translate("_reliability_#{input.to_s.upcase}", input.to_s.upcase)
+    end
+
+    def display_name(input)
+      site = @context.registers[:site]
+      page = @context.registers[:page]
+      Jekyll.display_name(site, page['lang'] || site.config['lang'], input)
+    end
+
+    def display_description(input)
+      site = @context.registers[:site]
+      page = @context.registers[:page]
+      Jekyll.display_description(site, page['lang'] || site.config['lang'], input)
     end
   end
 end

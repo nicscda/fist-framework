@@ -2,6 +2,7 @@
 type: technique
 id: T0033
 name: 要求資金轉移
+name_en: "Request Fund Transfers"
 tactic_id: TA0005
 description: |
   透過多種手段引導受害者將資金轉入指定帳戶，以達成詐騙的目的。
@@ -10,12 +11,31 @@ description: |
 
   資金轉移的方式多樣，例如：現金、轉帳、點數卡、第三方支付或加密貨幣等。其中轉移的過程通常會刻意隱藏，使得資金的流向難以追蹤，增加詐騙者追查與資金的追回難度。
 
+  詐騙者也會要求提供付款碼或 QR Code、誘導開通或操作無卡提款，或在出金受阻時以稅金、保證金、解凍費等名義要求追加繳費。
+
+description_en: |
+  Guide victims through various means to transfer funds into a designated account, in order to achieve the purpose of fraud.
+
+  In order to hide the true source or destination of funds, fraudsters may use mule accounts, cryptocurrency, or have others collect cash (commonly known as money mules) to transfer funds, and then further transfer the funds to other accomplices of the fraud group.
+
+  Methods of fund transfer are diverse, for example: cash, transfer, prepaid point cards, third-party payment, or cryptocurrency. The transfer process is usually deliberately hidden, making the flow of funds difficult to trace and increasing the difficulty of investigating fraudsters and recovering funds.
+
+  Fraudsters also demand a payment code or QR code, induce cardless withdrawal, or, after blocking a withdrawal, demand extra payment as tax, a deposit, or an unfreeze fee.
+
 permissions: []
 platforms: []
 tools: []
-mitigations: []
+mitigations:
+  - id: M0004
+    description: "避免以押金、保證金等名義提前付款，可阻擋誘導轉帳或購買通貨商品的要求。"
+    description_en: "Refusing advance payment under deposit or bond pretexts can block demands to transfer funds or buy cash-equivalent goods."
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0004.002
+      description: "檢測異常的交易金額。"
+    - id: D0004.004
+      description: "要求資金轉移時，可用交易管道與支付方式監控異常付款。"
 
 external_references: []

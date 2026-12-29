@@ -2,11 +2,17 @@
 type: technique
 id: T0009.005
 name: 製作假工作招聘文本
+name_en: "Create Fake Job Recruitment Scripts"
 tactic_id: TA0002
 description: |
   這類手法通常通常承諾高薪或在家工作機會，以吸引被害者主動應徵。
 
   詐騙者先刊登人才招募的訊息引誘受害者，在應徵過程中，受害者可能會被要求支付課程報名費、提供機敏個人資料（例如：身分證號碼、銀行帳戶資料或存簿金融卡等）等。這些資料可能被詐騙者進行身分盜用、或直接造成金錢損失，甚至被利用至參與詐騙活動中，例如：無意間幫詐騙者洗錢。
+
+description_en: |
+  This type of technique usually usually promises high salaries or work-from-home opportunities to attract victims to apply of their own accord.
+
+  Fraudsters first post talent recruitment messages to lure victims. During the application process, victims may be required to pay course registration fees, provide sensitive personal data (for example: national identity card numbers, bank account information, or passbooks and ATM cards), and so on. This data may be used by fraudsters for identity theft, or may directly cause monetary loss, and may even be used to involve the victim in fraud operations, for example: unknowingly helping fraudsters launder money.
 
 permissions: []
 platforms: []

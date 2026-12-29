@@ -2,8 +2,12 @@
 type: tool
 id: TL0022
 name: NLTK
+name_en: "NLTK"
 description: |
   NLTK 是一個常用的 Python 自然語言處理庫，包含建立 N-gram 模型的工具，可計算詞彙共現概率以辨識語氣中的矛盾。
+
+description_en: |
+  NLTK is a commonly used Python natural language processing library that includes tools for building N-gram models, and can calculate lexical co-occurrence probabilities to identify contradictions in tone.
 
 platforms: []
 tool_types: []

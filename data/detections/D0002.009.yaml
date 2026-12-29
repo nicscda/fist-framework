@@ -1,6 +1,7 @@
 type: component
 id: D0002.009
 name: 現實實體
+name_en: "Real-World Entities"
 description: |
   詐騙者本人以假的身分、公司行號、商家地址（如與已知詐騙地址重複）、偽造營業登記證號碼等手法，與受害者實體接觸。
 
@@ -13,6 +14,19 @@ description: |
   - 統一編號資料庫查核
 
     例如：經濟部商工登記公示系統。
+
+description_en: |
+  The fraudster personally makes physical contact with the victim using methods such as a fake identity, company or business, merchant address (for example, duplicating a known fraud address), or a forged business registration certificate number.
+
+  Detection methods:
+
+  - Address authenticity verification
+
+    For example: Google Maps Street View comparison.
+
+  - Uniform business number (統一編號) database checks
+
+    For example: MOEA Business Registration Public Search System.
 
 external_references:
   - source_name: FIST

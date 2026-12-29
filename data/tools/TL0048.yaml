@@ -2,8 +2,12 @@
 type: tool
 id: TL0048
 name: PayPal Risk Insights
+name_en: "PayPal Risk Insights"
 description: |
   PayPal Risk Insights 提供針對電子支付交易的風險管理功能，監控異常交易模式。
+
+description_en: |
+  PayPal Risk Insights provides risk management functions for electronic payment transactions and monitors abnormal transaction patterns.
 
 platforms: []
 tool_types: []

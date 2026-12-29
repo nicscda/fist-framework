@@ -2,18 +2,33 @@
 type: technique
 id: T0062.001
 name: 製作假帳號
+name_en: "Create Fake Accounts"
 tactic_id: TA0002
 description: |
   詐騙者會建立、取得或操控社群媒體、通訊軟體、論壇或交易平台帳號，作為虛擬人設的載體或訊息投放管道，藉由與受害者互動建立關係，再進一步引導其進行匯款、提供驗證碼、交付敏感資訊或加入外部聯絡渠道等。
 
   假帳號可能透過一次性資料註冊、批量自動化建立、購買/盜用既有帳號或長期養號來提高帳號年齡與可信度，並以多帳號互動製造社交證據（如互粉、留言、按讚）以降低被懷疑的機率；同時也可用於分散風控風險、繞過封鎖名單，讓詐騙活動更具持續性。
 
+description_en: |
+  Fraudsters establish, obtain, or control accounts on social media, messaging apps, forums, or trading platforms, as carriers of fictitious personas or channels for delivering messages, establish relationships by interacting with victims, and then further guide them to remit money, provide verification codes, hand over sensitive information, or join external contact channels.
+
+  Fake accounts may be registered with disposable data, created in bulk by automation, purchased or stolen existing accounts, or aged over a long period to increase account age and credibility, and use multi-account interaction to create social proof (such as mutual follows, comments, and likes) to reduce the probability of being suspected; they can also be used to disperse risk-control risk and bypass blocklists, making fraud operations more sustainable.
+
 permissions: []
 platforms: []
-tools: []
+tools:
+  - id: TL0026
+    description: "可用於評估社群帳號是否異常。"
+  - id: TL0005
+    description: "可用於比對假帳號照片是否盜用或近似既有圖片。"
 mitigations: []
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0002.001
+      description: "分析帳號註冊時間與資料一致性，可辨識可疑帳號。"
+    - id: D0002.002
+      description: "分析帳號之間的關聯，可發現詐騙組織網路。"
 
 external_references: []

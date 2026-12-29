@@ -2,16 +2,28 @@
 type: technique
 id: T0056
 name: 使用加密貨幣
+name_en: "Use Cryptocurrency"
 tactic_id: TA0009
 description: |
   詐騙者利用加密貨幣的匿名性進行資金轉移，進一步增加追查的難度。手法可能使用加密貨幣錢包接收贓款，並迅速將其轉移、多層混淆或在境外兌換成法定貨幣。
 
+description_en: |
+  Fraudsters use the anonymity of cryptocurrency to transfer funds, further increasing the difficulty of investigation. Techniques may use cryptocurrency wallets to receive illicit proceeds, and quickly transfer them, mix them through multiple layers, or convert them into fiat currency overseas.
+
 permissions: []
 platforms: []
-tools: []
-mitigations: []
+tools:
+  - id: TL0047
+    description: "可用於追蹤虛擬貨幣資金流向。"
+mitigations:
+  - id: M0005
+    description: "涉及加密貨幣時，確認對方是否為合法金融服務可降低受騙風險。"
+    description_en: "When cryptocurrency is involved, confirming that the other party is a lawful financial service reduces risk."
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0004.008
+      description: "追蹤虛擬貨幣的資金流向。"
 
 external_references: []

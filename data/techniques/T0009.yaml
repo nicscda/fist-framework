@@ -2,18 +2,40 @@
 type: technique
 id: T0009
 name: 製作詐騙文本
+name_en: "Create Fraudulent Scripts"
 tactic_id: TA0002
 description: |
   這類手法是由詐騙者編寫具有吸引力或聳動性的文本內容，並利用精心設計的話術來誘騙受害者，其中可能結合社會熱門議題，誘使受害者在虛構的情境中透露機敏資訊或支付金錢等。製作詐騙文本往往採用模板化方式製作，再藉由各種技術工具快速產出變化版本，以觸及更潛在的受害者。
 
   詐騙者會依據不同目標族群打造專屬內容，手法包括：假愛情交友、高額報酬的投資機會、營造緊急或威脅狀況，或是編造令人同情的故事情節。透過多樣化的劇本，詐騙集團得以在各種情境下進行詐騙。
 
+  詐騙者也會以互助會招攬會員、收取會款，再以得標或周轉為由持續收款，最後停止出會或失聯。
+
+description_en: |
+  This type of technique consists of fraudsters writing attractive or sensational textual content, and using carefully designed scripts to deceive victims, which may combine trending social issues, inducing victims to disclose sensitive information or pay money in a fictional scenario. Creating fraudulent scripts often uses a templated production method, and then uses various technical tools to quickly produce variant versions, in order to reach more potential victims.
+
+  Fraudsters create dedicated content according to different target groups. Techniques include: fake romance and dating, investment opportunities with high returns, creating urgent or threatening situations, or fabricating pitiful storylines. Through diversified scripts, fraud groups are able to carry out fraud in various scenarios.
+
+  Fraudsters also recruit members into a mutual-aid society, collect dues, continue collecting on the pretext of a winning bid or cash flow, and then stop payouts or disappear.
+
 permissions: []
 platforms: []
-tools: []
-mitigations: []
+tools:
+  - id: TL0024
+    description: "可用於辨識詐騙文本中的操縱意圖。"
+mitigations:
+  - id: M0001
+    description: "查證訊息發送者身分與內容來源，可辨識偽造的詐騙訊息。"
+    description_en: "Checking the sender identity and content source can identify forged scam messages."
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0001.010
+      description: "比對常見詐騙關鍵字，例如保證獲利、限時優惠。"
+    - id: D0001.011
+      description: "分析語言結構異常，可辨識詐騙腳本的痕跡。"
+    - id: D0001.012
+      description: "比對常見的心理操縱話術模式。"
 
 external_references: []

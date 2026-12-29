@@ -2,19 +2,20 @@
 type: tactic
 id: TA0004
 name: 詐騙訊息引誘與操縱
+name_en: "Lure and Manipulation"
 phase_id: P0002
 description: |
-  此階段是詐騙者利用受害者的心理、行為、技術或環境的弱點，結合心理學、社交工程及資訊技術等技巧，引誘受害者根據詐騙訊息操作，引導受害者信任並執行目標行為，進一步提供機敏資訊或資產。
+  此階段是詐騙者結合話術、社交工程及資訊技術，引誘受害者依詐騙訊息操作、提供機敏資訊或資產。
 
   詐騙訊息引誘與操縱的策略包括：
 
   - 操控心理認知偏差
 
-    利用貪婪、感情脆弱、恐懼等情緒引發受害者的反應。
+    以高報酬、情感依附或恐嚇等話術推動後續行動。
 
-  - 利用被害人行為習慣
+  - 利用慣常行為模式
 
-    利用安全疲勞或日常行為模式，降低受害者的防範意識。
+    利用雙方掌握資訊的落差、日常活動或習慣性操作、假借權威，或誘使略過安全步驟。
 
   - 運用技術手段
 
@@ -24,6 +25,29 @@ description: |
 
     例如：冒名政府機構或知名人物，強化欺騙的合法外觀。
 
-  詐騙者通過這些方法操縱受害者行動，使其陷入下一階段而受騙、進而損失。
+  詐騙者通過這些方法引導受害者進入下一階段，並要求其提供資訊或資產。
+
+description_en: |
+  This phase is when fraudsters combine scripts, social engineering, and information technology to lure victims into acting on the fraud message and providing sensitive information or assets.
+
+  Lure and Manipulation strategies include:
+
+  - Manipulate Cognitive Biases
+
+    Use scripts such as high-return offers, emotional attachment, or intimidation to drive subsequent actions.
+
+  - Exploit Routine Behavior Patterns
+
+    Use information asymmetry, everyday activities or habitual operations, invoked authority, or inducements to skip security steps.
+
+  - Use Technical Means
+
+    For example: Impersonate Appearance or Voice to imitate people the victim trusts.
+
+  - Exploit Social Context or Norms
+
+    For example: Impersonate Government Agencies or Representatives or Impersonate Public Figures, to strengthen the legitimate appearance of the deception.
+
+  Through these methods, fraudsters guide victims into the next phase and require them to provide information or assets.
 
 external_references: []

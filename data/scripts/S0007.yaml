@@ -1,0 +1,79 @@
+type: script
+id: S0007
+name: 假中獎通知詐騙
+name_en: Fake Prize Notification Fraud
+family_id: benefit_inducement
+family_name: 利益誘導類
+family_name_en: Benefit inducement
+category_id: UNEXPECTED_MONEY
+category_secondary: null
+case_types:
+  - 中獎通知詐騙
+case_types_en:
+  - Prize notification fraud
+description: 清華大學團隊的 22 套劇本之一：假中獎通知詐騙。階段依序描述詐騙者的接觸、操作與取財步驟，並對應現行手法編號。
+description_en:
+  "One of the 22 scripts from the NTHU team: Fake Prize Notification Fraud.
+  Stages describe, in order, how the fraudster makes contact, operates, and takes property,
+  and map those steps to current technique IDs."
+stages:
+  - id: S0007.01
+    title: 張貼假抽獎訊息
+    title_en: Post a fake giveaway
+    description: 詐騙者在社群張貼抽獎訊息，吸引留言並擴大傳播。
+    description_en:
+      The fraudster posts a giveaway on social media to attract comments and spread
+      the message.
+    techniques:
+      - T0009
+      - T0014
+      - T0014.004
+      - T0017.001
+  - id: S0007.02
+    title: 通知中獎並索取寄件資料
+    title_en: Announce a prize and collect shipping data
+    description: 詐騙者通知中獎，並要求提供個人資料與寄件資訊。
+    description_en:
+      The fraudster announces a prize and asks for personal data and shipping
+      details.
+    techniques:
+      - T0009.003
+      - T0014
+      - T0017
+      - T0017.001
+      - T0030
+      - T0031
+      - T0036.002
+  - id: S0007.03
+    title: 以帳戶驗證為由要求轉帳押金
+    title_en: Demand a deposit to verify an account
+    description: 詐騙者偽稱新帳戶需要驗證，要求登入指定網頁並轉帳押金。
+    description_en:
+      The fraudster claims a new account must be verified and demands a login
+      on a designated page plus a deposit transfer.
+    techniques:
+      - T0012
+      - T0017
+      - T0017.004
+      - T0017.005
+      - T0022
+      - T0029
+      - T0030
+      - T0033
+      - T0034.002
+  - id: S0007.04
+    title: 收款後中斷聯繫
+    title_en: Collect the deposit and stop contact
+    description: 詐騙者收到押金後中斷聯繫。
+    description_en: The fraudster stops contact after receiving the deposit.
+    techniques:
+      - T0034
+      - T0034.002
+      - T0047
+      - T0048
+      - T0049
+      - T0050
+external_references:
+  - source_name: 清華大學團隊
+    description: 22 套詐騙劇本
+    description_en: Twenty-two fraud scripts

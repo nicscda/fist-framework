@@ -1,0 +1,69 @@
+type: script
+id: S0002
+name: 假投資詐騙
+name_en: Fake Investment Fraud
+family_id: benefit_inducement
+family_name: 利益誘導類
+family_name_en: Benefit inducement
+category_id: INVESTMENT
+category_secondary: null
+case_types:
+  - 假投資詐騙
+case_types_en:
+  - Fake investment fraud
+description: 清華大學團隊的 22 套劇本之一：假投資詐騙。階段依序描述詐騙者的接觸、操作與取財步驟，並對應現行手法編號。
+description_en:
+  "One of the 22 scripts from the NTHU team: Fake Investment Fraud.
+  Stages describe, in order, how the fraudster makes contact, operates, and takes
+  property, and map those steps to current technique IDs."
+stages:
+  - id: S0002.01
+    title: 以投資獲利接觸
+    title_en: Approach with an investment profit claim
+    description: 詐騙者製作假投資文本，以高報酬、低風險或內線機會接觸被害人，並引導至網站、廣告或通訊軟體。
+    description_en:
+      The fraudster creates fake investment scripts, approaches the victim
+      with high returns, low risk, or inside opportunities, and steers the victim to
+      a website, advertisement, or messaging app.
+    techniques:
+      - T0009.002
+      - T0017.001
+      - T0014.001
+      - T0022
+  - id: S0002.02
+    title: 誘導註冊並投入資金
+    title_en: Induce registration and deposits
+    description: 詐騙者邀請被害人加入群組、開設帳號，並要求將資金轉入指定帳戶或平台。
+    description_en:
+      The fraudster invites the victim into a group, asks the victim to
+      open an account, and demands that funds be transferred to a designated account
+      or platform.
+    techniques:
+      - T0024
+      - T0029
+      - T0023
+      - T0033
+      - T0034.002
+  - id: S0002.03
+    title: 以出金受阻要求追加繳費
+    title_en: Demand extra fees after blocking withdrawal
+    description: 詐騙者在被害人要求出金時，以稅金、保證金或解凍費為由要求繼續付款，隨後停止出金。
+    description_en:
+      When the victim asks to withdraw, the fraudster demands tax, a deposit,
+      or an unfreeze fee, then stops the withdrawal.
+    techniques:
+      - T0009.002
+      - T0033
+      - T0034.002
+external_references:
+  - source_name: 清華大學團隊
+    description: 22 套詐騙劇本
+    description_en: Twenty-two fraud scripts
+revision_note: 依 165 案件數據修訂
+revision_note_en: Revised from 165 case data
+revision_summary: 原劇本第一階段是貴金屬買賣，並引用製作假商品買賣文本；該手法在假投資類型未見出現。改以假投資文本、高報酬利誘、網站與群組接觸為開場，後段保留出金受阻與追加繳費。
+revision_summary_en:
+  The source script opened with precious-metal sales and cited
+  fake goods-trading scripts, which did not appear in the fake-investment type. The
+  opening now uses fake investment scripts, high-return lures, and website or group
+  contact. Later stages keep blocked withdrawals and extra fees.

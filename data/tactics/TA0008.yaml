@@ -2,6 +2,7 @@
 type: tactic
 id: TA0008
 name: 詐騙活動隱藏與移除
+name_en: "Concealment and Removal"
 phase_id: P0004
 description: |
   詐騙活動隱藏與移除是詐騙者在行動完成後，通過技術與行動手段掩蓋其身份與行為的階段，清理痕跡以避免追蹤溯源的，降低被識別和追查的風險，以「人流」與「資通流」面向分析。
@@ -13,5 +14,16 @@ description: |
   - 聘請法律從業人員指導集團成員脫罪，例如：利用法律漏洞或教戰守則。
 
   本階段旨在確保詐騙者能安全脫身，並為詐騙活動提供掩護，或是追求在法律訴訟中全身而退。
+
+description_en: |
+  Concealment and Removal is the phase in which, after completing the operation, fraudsters use technical and operational means to cover their identity and behavior, clean up traces to avoid tracking and tracing, and reduce the risk of being identified and investigated, analyzed from the aspects of "people flows" and "ICT flows".
+
+  Fraudsters' concealment methods include:
+
+  - Use Fictitious Identities or impersonate others to evade investigation.
+  - Remove ICT Flow Traces, for example deleting domain names or Erase Digital Footprints (Digital Footprint).
+  - Hire legal professionals to Coach on Evading Criminal Liability for group members, for example by using legal loopholes or playbooks.
+
+  This phase aims to ensure that fraudsters can get away safely, provide cover for fraud activity, or seek to walk away unscathed in legal proceedings.
 
 external_references: []

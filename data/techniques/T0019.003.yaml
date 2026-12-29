@@ -2,16 +2,34 @@
 type: technique
 id: T0019.003
 name: 偽冒外表/聲音
+name_en: "Impersonate Appearance or Voice"
 tactic_id: TA0004
 description: |
   利用技術手段偽造或模仿他人的外貌或聲音（例如：Deepfake），以欺騙受害者或進一步達成詐騙目的。
 
+description_en: |
+  Use technical means to forge or imitate another person's appearance or voice (for example: Deepfake), in order to deceive victims or further achieve a fraud purpose.
+
 permissions: []
 platforms: []
-tools: []
-mitigations: []
+tools:
+  - id: TL0008
+    description: "可用於檢測影片中的深度偽造痕跡。"
+  - id: TL0019
+    description: "可用於比對語者語音的一致性。"
+mitigations:
+  - id: M0001
+    description: "交叉比對可靠來源並利用查核平台，可驗證偽造的影音內容。"
+    description_en: "Cross-checking reliable sources and using verification platforms can validate forged audio or video."
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0001.004
+      description: "偵測深度偽造影片的痕跡。"
+    - id: D0001.007
+      description: "偵測人工智慧合成語音的痕跡。"
+    - id: D0001.009
+      description: "檢查聲音是否經過編輯變造。"
 
 external_references: []

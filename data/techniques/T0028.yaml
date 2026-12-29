@@ -2,16 +2,26 @@
 type: technique
 id: T0028
 name: 要求保密
+name_en: "Request Secrecy"
 tactic_id: TA0005
 description: |
   詐騙者以「機密性」為由要求受害者不得向第三者透露內容，通常聲稱涉及高度機密或有危險等等，藉此降低受害者徵詢專業意見或驗證的可能性。常見的話術，例如：「此為偵查不公開」、「你若跟其他人說將失去這個機會」等等。
 
+description_en: |
+  Fraudsters, citing "confidentiality", require victims not to disclose the content to a third party, usually claiming that it involves a high degree of secrecy or danger, thereby reducing the possibility that victims will seek professional advice or verification. Common scripts include: "this investigation is not public", "if you tell anyone else you will lose this opportunity", and so on.
+
 permissions: []
 platforms: []
 tools: []
-mitigations: []
+mitigations:
+  - id: M0008
+    description: "遇到可疑要求時撥打反詐騙專線諮詢，可在交付前取得專業判斷。"
+    description_en: "When a request looks suspicious, calling the anti-fraud hotline can provide professional judgment before handing anything over."
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0003.005
+      description: "假檢警常以電話指示操作，可用網路電話與異常 SIP 呼叫偵測。"
 
 external_references: []

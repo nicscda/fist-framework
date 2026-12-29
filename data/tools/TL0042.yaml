@@ -2,8 +2,12 @@
 type: tool
 id: TL0042
 name: Twilio
+name_en: "Twilio"
 description: |
   Twilio 提供雲端通訊與 SIP 服務，其平台資料可用於比對與辨識短期租用的 VoIP 號碼。
+
+description_en: |
+  Twilio provides cloud communications and SIP services; its platform data can be used to match and identify short-term rented VoIP numbers.
 
 platforms: []
 tool_types: []

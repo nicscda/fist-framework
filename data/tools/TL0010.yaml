@@ -2,8 +2,12 @@
 type: tool
 id: TL0010
 name: Face X-Ray
+name_en: "Face X-Ray"
 description: |
   Face X-Ray 是一款開源深偽影片檢測工具，專注於分析臉部特徵以辨識出偽造內容。
+
+description_en: |
+  Face X-Ray is an open-source deepfake video detection tool that focuses on analyzing facial features to identify forged content.
 
 platforms: []
 tool_types: []

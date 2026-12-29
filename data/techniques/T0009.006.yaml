@@ -2,11 +2,17 @@
 type: technique
 id: T0009.006
 name: 製作假政府通知文本
+name_en: "Create Fake Government Notice Scripts"
 tactic_id: TA0002
 description: |
-  這類手法通常假冒政府機關名義發布，聲稱需要提供個人資料、支付罰款或受監管財產，以免觸法等恐嚇性用語，讓受害者感受到壓迫性並服從指令，因而受騙上當。
+  這類手法通常假冒政府機關名義發布，聲稱需要提供個人資料、支付罰款或受監管財產，並以免觸法等恐嚇性用語要求受害者服從指令。
 
-  假政府通知文案通常以電子郵件、簡訊或社群媒體訊息等形式傳播，也可能要求受害者到便利商店列印公文書。這些訊息通常帶有官方標誌或稱謂，讓受害者誤以為是真正的政府通知，例如：公文書、罰單。詐騙者會利用這些假通知來誘騙受害者提供機敏個人資料（例如：身分證號碼、銀行帳戶資料或存簿金融卡等）或直接支付金錢。這類技術利用了民眾對政府機構的信任以及對違法後果的恐懼，使受害者判斷錯誤。
+  假政府通知文案通常以電子郵件、簡訊或社群媒體訊息等形式傳播，也可能要求受害者到便利商店列印公文書。這些訊息通常帶有官方標誌或稱謂，把訊息寫成政府通知的樣子，例如：公文書、罰單。詐騙者會利用這些假通知來誘騙受害者提供機敏個人資料（例如：身分證號碼、銀行帳戶資料或存簿金融卡等）或直接支付金錢。
+
+description_en: |
+  This type of technique is usually issued in the name of a government agency, claims that personal data must be provided, fines must be paid, or assets must be placed under supervision, uses intimidating language such as threats of legal consequences, and requires victims to obey instructions.
+
+  Fake government notice copy is usually disseminated in forms such as email, SMS, or social media messages, and may also require victims to print official documents at a convenience store. These messages usually carry official logos or titles, presenting the messages as genuine government notices, for example: official documents or tickets. Fraudsters use these fake notices to induce victims to provide sensitive personal data (for example: national identity card numbers, bank account information, or passbooks and ATM cards) or to pay money directly.
 
 permissions: []
 platforms: []

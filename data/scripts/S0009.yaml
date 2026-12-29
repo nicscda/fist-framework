@@ -1,0 +1,63 @@
+type: script
+id: S0009
+name: 假求職詐騙
+name_en: Fake Job Offer Fraud
+family_id: benefit_inducement
+family_name: 利益誘導類
+family_name_en: Benefit inducement
+category_id: JOBS_AND_EMPLOYMENT
+category_secondary: null
+case_types:
+  - 假求職詐騙
+case_types_en:
+  - Fake job fraud
+description: 清華大學團隊的 22 套劇本之一：假求職詐騙。階段依序描述詐騙者的接觸、操作與取財步驟，並對應現行手法編號。
+description_en:
+  "One of the 22 scripts from the NTHU team: Fake Job Offer Fraud. Stages describe,
+  in order, how the fraudster makes contact, operates, and takes property, and map those steps
+  to current technique IDs."
+stages:
+  - id: S0009.01
+    title: 刊登假兼職並拉入群組
+    title_en: Post a fake side job and move to a group
+    description: 詐騙者在社群刊登兼職工作，誘使被害人加入群組。
+    description_en:
+      The fraudster posts a side job on social media and induces the victim to
+      join a group.
+    techniques:
+      - T0009.005
+      - T0014
+      - T0014.004
+      - T0024
+  - id: S0009.02
+    title: 要求刷卡購物並交付現金
+    title_en: Demand card purchases and cash handover
+    description: 詐騙者要求刷卡購物後換取現金並交給他人，先支付小額報酬以取信。
+    description_en:
+      The fraudster demands card purchases, conversion to cash, and handover to
+      another person, and first pays a small reward to gain trust.
+    techniques:
+      - T0017.001
+      - T0017.004
+      - T0030
+      - T0033
+      - T0034.001
+      - T0053
+      - T0061
+  - id: S0009.03
+    title: 額度用盡後失聯
+    title_en: Stop contact after the credit is used up
+    description: 詐騙者在得手數次、可用額度用盡後失聯。
+    description_en:
+      The fraudster stops contact after several successful rounds and after the
+      available credit is used up.
+    techniques:
+      - T0047
+      - T0048
+      - T0048.004
+      - T0049
+      - T0050
+external_references:
+  - source_name: 清華大學團隊
+    description: 22 套詐騙劇本
+    description_en: Twenty-two fraud scripts

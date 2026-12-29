@@ -1,0 +1,23 @@
+id,name,name_en,subset_cases,cases_with_any_cited_technique,coverage
+S0001,網路購物詐騙,Online Shopping Fraud,300,293,0.9767
+S0002,假投資詐騙,Fake Investment Fraud,300,297,0.99
+S0003,假交友(投資詐財)詐騙,Romance then Investment Fraud,300,297,0.99
+S0004,釣魚連結詐騙,Phishing Link Fraud,300,300,1.0
+S0005,假借銀行貸款詐騙,Fake Bank Loan Fraud,300,296,0.9867
+S0006,假檢警詐騙,Fake Police and Prosecutor Fraud,300,299,0.9967
+S0007,假中獎通知詐騙,Fake Prize Notification Fraud,300,298,0.9933
+S0008,假買家騙賣家詐騙,Fake Buyer Fraud,300,281,0.9367
+S0009,假求職詐騙,Fake Job Offer Fraud,300,297,0.99
+S0010,假交友(徵婚詐財)詐騙,Romance Marriage Fraud,300,294,0.98
+S0011,假廣告詐騙,Fake Advertisement Fraud,300,296,0.9867
+S0012,騙取金融帳戶(卡片)詐騙,Financial Account or Card Theft Fraud,300,278,0.9267
+S0013,色情應召詐財詐騙,Sexual Escort Fraud,300,298,0.9933
+S0014,盜(冒)用 LINE 帳號詐騙,Stolen or Impersonated LINE Account Fraud,161,158,0.9814
+S0015,猜猜我是誰詐騙,Guess Who I Am Fraud,256,250,0.9766
+S0016,虛擬遊戲詐騙,Virtual Game Fraud,300,235,0.7833
+S0017,假慈善機關(急難救助)詐騙,Fake Charity or Emergency Relief Fraud,300,293,0.9767
+S0018,假推銷詐騙,Fake Sales Pitch Fraud,101,87,0.8614
+S0019,六合彩詐騙,Lottery Tip Fraud,54,53,0.9815
+S0020,收購郵銀簿(電信門號)詐騙,Buying Passbooks or Phone Numbers Fraud,74,67,0.9054
+S0021,假快遞詐騙,Fake Courier Fraud,42,42,1.0
+S0022,假預付型消費詐騙,Fake Prepaid Consumption Fraud,300,284,0.9467

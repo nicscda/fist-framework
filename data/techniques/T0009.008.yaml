@@ -2,16 +2,25 @@
 type: technique
 id: T0009.008
 name: 製作假帳戶凍結通知文本
+name_en: "Create Fake Account Freeze Notice Scripts"
 tactic_id: TA0002
 description: |
   這類手法通常聲稱受害者的銀行帳戶或線上帳戶被凍結，要求他們立即提供驗證資訊以恢復正常使用。
 
   詐騙者通常透過電子郵件、簡訊等形式發送假帳戶凍結通知。以政府、合法的公司或銀行商標外觀來增加可信度，並提供一個看似合法的連結或聯絡方式。當受害者點擊連結或聯絡詐騙者時，他們會被要求提供機敏個人資料（例如：身分證號碼、銀行帳戶資料或存簿金融卡等）或支付費用等。
 
+description_en: |
+  This type of technique usually claims that the victim's bank account or online account has been frozen, and requires them to immediately provide verification information in order to restore normal use.
+
+  Fraudsters usually send fake account freeze notices by email, SMS, and similar forms. They use the appearance of government, legitimate company, or bank logos to increase credibility, and provide a link or contact method that appears legitimate. When victims click the link or contact the fraudster, they are required to provide sensitive personal data (for example: national identity card numbers, bank account information, or passbooks and ATM cards) or pay fees, and so on.
+
 permissions: []
 platforms: []
 tools: []
-mitigations: []
+mitigations:
+  - id: M0001
+    description: "假帳戶凍結通知可透過查證發送者與官方管道識破。"
+    description_en: "A fake account-freeze notice can be exposed by checking the sender and official channels."
 detection:
   description:
   components: []

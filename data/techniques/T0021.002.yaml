@@ -2,6 +2,7 @@
 type: technique
 id: T0021.002
 name: 下載社群交友軟體
+name_en: "Social and Dating Apps"
 tactic_id: TA0005
 description: |
   詐騙者利用愛情交友為名，誘導受害者下載特定的交友軟體或自行開發的假交友平台，進一步轉移至其他聊天軟體進行更私密或即時的交流，營造戀愛氛圍，最終目的是誘使受害者資助假情人或引導投資。
@@ -28,10 +29,38 @@ description: |
 
     即使已取得金錢，詐騙者可能繼續維持情感關係，以持續榨取受害者的資源，直到受害者懷疑或資源耗盡為止。
 
+description_en: |
+  Fraudsters, in the name of romance and dating, induce victims to download specific dating apps or fake dating platforms they developed themselves, further move to other chat apps for more private or real-time communication, create a romantic atmosphere, and the ultimate purpose is to induce victims to financially support a fake romantic partner or to guide investment.
+
+  Fraud methods include:
+
+  - Emphasizing interaction opportunities
+
+    Fraudsters claim that the dating app provides easier successful matching or other special interaction functions, for example an exclusive chat system or an accurate matching mechanism, attracting victims to download and participate in more interaction, increasing the chance of fraud success.
+
+  - Fake platform accounts
+
+    Create fake accounts in the app, and use attractive photos and detailed profiles, so that victims believe the other party is a real and attractive potential romantic partner.
+
+  - Establishing an emotional connection
+
+    Fraudsters proactively interact with victims, and through delicate scripts and continuous communication, quickly establish an emotional connection and obtain trust.
+
+  - Inducing financial support or remittance
+
+    Once trust is established, fraudsters, citing reasons such as "hardship in life", "sudden medical problems", "funds needed to meet", or "joint investment", request victims to sponsor money or purchase gifts. In some cases, fraudsters create an urgent situation, forcing victims to act quickly.
+
+  - Long-term fraud strategy
+
+    Even after obtaining money, fraudsters may continue to maintain the emotional relationship in order to continuously extract the victim's resources, until the victim becomes suspicious or resources are exhausted.
+
 permissions: []
 platforms: []
 tools: []
-mitigations: []
+mitigations:
+  - id: M0011
+    description: "誘導下載影音類應用程式時，防毒軟體可協助阻擋惡意程式。"
+    description_en: "When induced to download audio or video apps, antivirus software can help block malware."
 detection:
   description:
   components: []

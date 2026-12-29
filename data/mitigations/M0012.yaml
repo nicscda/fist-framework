@@ -2,6 +2,7 @@
 type: mitigation
 id: M0012
 name: 帳號安全設定
+name_en: "Account Security Settings"
 description: |
   強化通訊軟體與社群帳號的安全設定，降低被盜用或成為詐騙工具的風險。
 
@@ -9,6 +10,14 @@ description: |
   2. 關閉自動加好友與公開個人資料等功能，減少被陌生人隨意加為聯絡人的機會。
   3. 定期更換高強度密碼，避免在不同服務間重複使用相同密碼。
   4. 若發現可疑登入紀錄或被盜用跡象，應立即更改密碼並通知平台客服。
+
+description_en: |
+  Strengthen the security settings of messaging apps and social accounts to reduce the risk of being compromised or becoming a tool of fraud.
+
+  1. Enable multi-factor authentication (MFA/2FA), for example using mobile SMS, an app authenticator, or a hardware key.
+  2. Turn off features such as automatically adding friends and making personal information public, to reduce the chance of being added as a contact by strangers at will.
+  3. Regularly change to high-strength passwords, and avoid reusing the same password across different services.
+  4. If suspicious login records or signs of account compromise are found, immediately change the password and notify platform customer service.
 
 external_references:
   - source_name: 一頁式廣告詐騙申請退款流程說明

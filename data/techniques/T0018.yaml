@@ -1,10 +1,14 @@
 ---
 type: technique
 id: T0018
-name: 利用被害人行為習慣
+name: 利用慣常行為模式
+name_en: "Exploit Routine Behavior Patterns"
 tactic_id: TA0004
 description: |
-  詐騙者針對受害者的日常行為模式、習慣性操作及安全疲勞進行詐騙活動，受害者對此類活動因警覺性較低，更容易受騙。
+  詐騙者利用對方的慣常行為模式進行詐騙，包括利用雙方掌握資訊的落差、把要求放進日常活動或習慣性操作、假借權威要求配合，以及誘使對方略過或關閉安全步驟。
+
+description_en: |
+  Fraudsters exploit the other party's routine behavior patterns. This includes using information asymmetry between the two parties, placing requests inside everyday activities or habitual operations, invoking authority to demand compliance, and inducing the other party to skip or turn off security steps.
 
 permissions: []
 platforms: []

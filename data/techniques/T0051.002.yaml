@@ -2,6 +2,7 @@
 type: technique
 id: T0051.002
 name: 利用法律從業人員
+name_en: "Use Legal Professionals"
 tactic_id: TA0008
 description: |
   詐騙者可能利用律師或法律顧問，為其提供法律掩護或辯護服務。
@@ -14,6 +15,18 @@ description: |
 
   - 提供如何洗錢的建議
   - 協助隱藏非法行為的細節
+
+description_en: |
+  Fraudsters may use lawyers or legal advisors to provide legal cover or defense services.
+
+  This may include:
+
+  - Fabricating reasonable legal explanations
+
+    For example: framing fraud operations as gambling activities
+
+  - Providing advice on how to launder money
+  - Assisting in hiding details of illegal acts
 
 permissions: []
 platforms: []

@@ -2,8 +2,12 @@
 type: tool
 id: TL0020
 name: Hugging Face Transformers - Text Classification Example
+name_en: "Hugging Face Transformers - Text Classification Example"
 description: |
   Hugging Face Transformers 提供使用 BERT 進行文本分類的範例，可作為微調模型以辨識詐騙文本或關鍵字的參考。
+
+description_en: |
+  Hugging Face Transformers provides an example of text classification using BERT, which can serve as a reference for fine-tuning models to identify fraud text or keywords.
 
 platforms: []
 tool_types: []

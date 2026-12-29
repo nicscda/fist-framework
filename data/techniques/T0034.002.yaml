@@ -2,16 +2,32 @@
 type: technique
 id: T0034.002
 name: 單方面資金轉移
+name_en: "Unilateral Fund Transfer"
 tactic_id: TA0006
 description: |
   詐騙者要求受害者直接轉移資金，例如：轉帳、投資，翻拍點數兌換畫面等。
 
+description_en: |
+  Fraudsters require victims to transfer funds directly, for example: bank transfer, investment, photographing a point-redemption screen, and so on.
+
 permissions: []
 platforms: []
-tools: []
-mitigations: []
+tools:
+  - id: TL0046
+    description: "可用於檢測交易金額異常。"
+mitigations:
+  - id: M0004
+    description: "此手法的核心是誘導單方面轉帳，避免提前匯款可直接降低損失。"
+    description_en: "This technique centers on inducing a unilateral transfer; refusing to pay in advance directly reduces loss."
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0004.002
+      description: "檢測異常的交易金額。"
+    - id: D0004.001
+      description: "監測帳戶交易頻率的異常。"
+    - id: D0004.007
+      description: "加權後此手法最常見付款為銀行轉帳匯款，可用涉詐帳戶偵測。"
 
 external_references: []

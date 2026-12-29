@@ -2,18 +2,32 @@
 type: technique
 id: T0016.003
 name: 實地拜訪被害者
+name_en: "Visit Victims in Person"
 tactic_id: TA0003
 description: |
   詐騙者透過實地拜訪受害者，直接進行面對面的接觸，通常假扮成某個合法或可信的身分，例如：政府機構、金融機構、慈善機構或商業代表等。這種方法通常由詐騙者親自到受害者的家裡或工作場所進行，藉此提高詐騙活動的可信度。詐騙者會利用親身接觸來建立信任，通過詳細的詐騙劇本或偽造文件，向受害者提供看似合法的資訊或提案。
 
-  透過面對面的交流，詐騙者能夠根據受害者的反應調整策略，並且利用受害者的信任或情感操控，誘使其提供金錢、個人資訊或簽署合約等。這類技術具有較高的詐騙成功率，因為受害者在實際接觸時往往較難保持警覺，且詐騙者能夠利用肢體語言、表情或語調等進一步降低受害者的防範心理。
+  透過面對面的交流，詐騙者能夠根據受害者的反應調整策略，並誘導受害者提供金錢、個人資訊或簽署合約等。詐騙者並以肢體語言、表情或語調加強當面要求。
+
+description_en: |
+  Fraudsters visit victims in person and make direct face-to-face contact, usually pretending to have a legitimate or credible identity, for example: government agencies, financial institutions, charitable organizations, or commercial representatives. This method is usually carried out by the fraudster personally going to the victim's home or workplace, thereby increasing the credibility of the fraud operation. Fraudsters use in-person contact to establish trust, and through detailed fraud scripts or forged documents provide victims with information or proposals that appear legitimate.
+
+  Through face-to-face communication, fraudsters can adjust strategy according to the victim's reactions, and induce them to provide money, personal information, or sign contracts. Fraudsters also use body language, facial expressions, or tone of voice to reinforce the in-person request.
 
 permissions: []
 platforms: []
-tools: []
-mitigations: []
+tools:
+  - id: TL0035
+    description: "可用於以街景驗證商家地址的真實性。"
+mitigations:
+  - id: M0001
+    description: "以官員或政府代表名義接觸時，應向原機關查證。"
+    description_en: "When contacted in the name of an official or government representative, verify with the original agency."
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0002.009
+      description: "查核公司行號與商家地址的真實性。"
 
 external_references: []

@@ -1,6 +1,7 @@
 type: component
 id: D0003.002
 name: IP
+name_en: "IP Addresses"
 description: |
   偵測詐騙活動所涉及的 IP 地址，分析其地理位置、異常行為及是否涉及詐騙事件。
 
@@ -13,6 +14,19 @@ description: |
   - 建立及監控地理圍欄
 
     即時捕捉異常資訊，例如：頻繁連線至緬甸、柬埔寨、泰國 IP。
+
+description_en: |
+  Detect IP addresses involved in fraud activity, analyzing their geographic location, abnormal behavior, and whether they are involved in fraud incidents.
+
+  Detection methods:
+
+  - IP reputation scoring systems
+
+    For example: AbuseIPDB integrated queries.
+
+  - Establish and monitor geofences
+
+    Capture abnormal information in real time, for example: frequent connections to Myanmar, Cambodia, and Thailand IPs.
 
 external_references:
   - source_name: FIST

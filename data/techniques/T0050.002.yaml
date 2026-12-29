@@ -2,6 +2,7 @@
 type: technique
 id: T0050.002
 name: 刪除網域名稱
+name_en: "Delete Domain Names"
 tactic_id: TA0008
 description: |
   刪除網域名稱，以防止被追蹤到原始來源。
@@ -25,6 +26,29 @@ description: |
   詐騙者通過刪除或隱藏網域名稱，可以有效掩蓋其活動痕跡，增加受害者和執法單位追查的難度，使詐騙行為難以被查出並懲治。
 
   此技術也會削弱平台對詐騙活動的檢測效果，使得詐騙行為更加難以預防，並可能擴大受害範圍。
+
+description_en: |
+  Delete domain names, in order to prevent tracing to the original source.
+
+  Deleting or changing domain names is a technique fraudsters use to conceal traces of fraud operations. When a fraud operation is about to be discovered or investigated, fraudsters quickly delete or change related domain names, in order to prevent law enforcement units or victims from tracing to the fraud source. This technique can prevent exposure and reduce the risk that accounts or websites are shut down, allowing fraud operations to operate more flexibly.
+
+  Methods of execution:
+
+  - Fraudsters use temporary domains or URL shortening services to hide the true domain name, and after the fraud is completed or risk increases, quickly delete or change these domain names.
+  - Use automated tools or scripts to manage multiple domain names, ensuring that domain names can be quickly deleted or newly generated, in order to prevent victims or platforms from tracking their whereabouts.
+  - Change or remove domain names, so that domain names originally pointing to fraudulent websites become invalid, making it difficult for victims to find or report the website.
+
+  Characteristics or indicators:
+
+  - Using URL shortening services or tools that conceal the source, and quickly removing or invalidating domain names after the fraud operation.
+  - Domain names have a short validity period; when victims or platforms discover them, the domain names have already been deleted or point to invalid pages.
+  - Historical activity of the account or webpage has multiple records of changing domain names, and multiple uses of different shortened URLs.
+
+  Possible harm:
+
+  By deleting or hiding domain names, fraudsters can effectively conceal traces of their operations, increase the difficulty of tracing by victims and law enforcement units, and make fraud difficult to detect and punish.
+
+  This technique also weakens platforms' detection of fraud operations, making fraud harder to prevent, and may expand the scope of victimization.
 
 permissions: []
 platforms: []

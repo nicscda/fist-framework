@@ -1,6 +1,7 @@
 type: component
 id: D0004.005
 name: 交易地點
+name_en: "Transaction Locations"
 description: |
   透過地理位置分析，比對帳戶交易的發生地，偵測異常交易。
 
@@ -17,6 +18,23 @@ description: |
   - 偵測交易地點與帳戶持有人不符
 
     若帳戶長期在臺灣交易，但突然在東南亞頻繁交易，可能是帳戶被盜用或人頭帳戶。
+
+description_en: |
+  Through geographic location analysis, compare where account transactions occur to detect abnormal transactions.
+
+  Detection methods:
+
+  - Detect cross-region transactions within a short time
+
+    If the same account transacts in two different countries within 1 hour, the account may have been misappropriated or controlled by a fraud organization.
+
+  - Detect transactions in high-risk regions
+
+    If funds flow to regions known for active fraud (for example: Cambodia, Myanmar, and others), fraud organizations may be using these regions for money laundering.
+
+  - Detect mismatch between transaction location and account holder
+
+    If an account has long transacted in Taiwan but suddenly transacts frequently in Southeast Asia, the account may have been misappropriated or may be a mule account.
 
 external_references:
   - source_name: FIST

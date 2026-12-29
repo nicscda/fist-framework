@@ -1,8 +1,12 @@
 type: source
 id: D0003
 name: 資通流
+name_en: "ICT Flows"
 description: |
   資通流的偵測主要針對詐騙者在詐騙過程中使用的網路、通訊資源，透過監控和分析資通流，可發現潛在的詐欺活動。偵測的組件包含域名、IP、網路流量、通訊模式、通訊號碼等多個面向。
+
+description_en: |
+  Detection of ICT flows mainly targets the network and communication resources used by fraudsters in the fraud process. By monitoring and analyzing ICT flows, potential fraud activity can be discovered. The components detected include multiple aspects such as Domain Names, IP Addresses, network traffic, communication patterns, and communication numbers.
 
 platforms: []
 external_references: []

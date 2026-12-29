@@ -46,6 +46,15 @@ class Base(Item, title=_("basic Information").title()):
             max_length=100,
         ),
     ]
+    name_en: Annotated[
+        str | None,
+        Field(
+            title=_("english name").title(),
+            default=None,
+            min_length=1,
+            max_length=100,
+        ),
+    ]
     external_references: Annotated[
         list[ExternalReference],
         Field(
@@ -125,7 +134,7 @@ class Base(Item, title=_("basic Information").title()):
         super().__pydantic_init_subclass__(**kwargs)
         top, middle, bottom = {}, {}, {}
         for k, v in cls.model_fields.items():
-            if k in ("revoked", "id", "name") or k.endswith("_id"):
+            if k in ("revoked", "id", "name", "name_en") or k.endswith("_id"):
                 top[k] = v
             elif k in ("external_references", "contributors"):
                 bottom[k] = v
@@ -166,7 +175,8 @@ class Base(Item, title=_("basic Information").title()):
             _settings = get_settings()
             for idx, external_reference in enumerate(self.external_references):
                 if self.url.split("//", 1)[-1] in str(external_reference.url or "") or (
-                    _settings.project_name == external_reference.source_name
+                    external_reference.source_name
+                    in {_settings.project_name, _settings.kill_chain_name}
                     and self.id == external_reference.external_id
                 ):
                     raise ValidationError.from_exception_data(
@@ -189,8 +199,9 @@ class Base(Item, title=_("basic Information").title()):
                     self.external_references.insert(
                         0,
                         ExternalReference(
-                            source_name=_settings.project_name,
+                            source_name=_settings.kill_chain_name,
                             description=None,
+                            description_en=None,
                             url=self.url,
                             external_id=self.id,
                         ),
@@ -214,7 +225,8 @@ class Base(Item, title=_("basic Information").title()):
                     if not (
                         self.url == external_reference.url
                         or (
-                            _settings.project_name == external_reference.source_name
+                            external_reference.source_name
+                            in {_settings.project_name, _settings.kill_chain_name}
                             and self.id == external_reference.external_id
                         )
                     )
@@ -277,7 +289,11 @@ class Base(Item, title=_("basic Information").title()):
                     ),
                     section_break_keys=["external_references"],
                     plain_scalar_keys=["url"],
-                    block_scalar_keys=["contact_information", "description"],
+                    block_scalar_keys=[
+                        "contact_information",
+                        "description",
+                        "description_en",
+                    ],
                 )
             )
             + ("\nrevoked: true\n" if getattr(self, "revoked", False) else "\n")

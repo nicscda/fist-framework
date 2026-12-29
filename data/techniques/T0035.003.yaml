@@ -2,16 +2,38 @@
 type: technique
 id: T0035.003
 name: 取得網路銀行存取權
+name_en: "Obtain Online Banking Access"
 tactic_id: TA0006
 description: |
   詐騙者成功取得受害者的網路銀行的登入帳號、密碼、簡訊驗證碼或其他安全管控機制等存取權限。一旦獲取這些存取權限，詐騙者即可遠端操作受害者帳戶，進行未經授權的資金轉移、線上支付或加密貨幣交易等，造成受害者資產損失，甚至成為後續詐騙或洗錢的跳板。
 
+  詐騙者也會騙取付款碼或 QR Code，或誘導開通無卡提款，以便在未持有實體卡片的情況下轉出資金。
+
+description_en: |
+  Fraudsters successfully obtain access rights such as the login account, password, SMS verification code, or other security control mechanisms of the victim's online banking. Once these access rights are obtained, fraudsters can remotely operate the victim's account, carry out unauthorized fund transfers, online payments, or cryptocurrency transactions, causing victims asset loss, and even becoming a springboard for subsequent fraud or money laundering.
+
+  Fraudsters also obtain a payment code or QR code, or induce cardless withdrawal, so that funds can be moved without the physical card.
+
 permissions: []
 platforms: []
-tools: []
-mitigations: []
+tools:
+  - id: TL0050
+    description: "可用於分析交易 IP 的地理位置。"
+  - id: TL0051
+    description: "可用於以設備指紋辨識異常裝置。"
+  - id: TL0053
+    description: "可用於監控網路銀行的金融詐騙行為。"
+mitigations:
+  - id: M0012
+    description: "啟用多重驗證與強化帳號安全設定，可降低帳號被盜用的風險。"
+    description_en: "Enabling multi-factor authentication and stronger account settings reduces account-takeover risk."
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0004.005
+      description: "比對交易地點是否異常。"
+    - id: D0004.006
+      description: "監測交易或登入設備是否異常。"
 
 external_references: []

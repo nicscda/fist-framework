@@ -1,0 +1,67 @@
+type: script
+id: S0003
+name: 假交友(投資詐財)詐騙
+name_en: Romance then Investment Fraud
+family_id: benefit_inducement
+family_name: 利益誘導類
+family_name_en: Benefit inducement
+category_id: INVESTMENT
+category_secondary: ROMANCE
+case_types:
+  - 假交友(投資詐財)詐騙
+case_types_en:
+  - Fake romance (investment fraud)
+description: 清華大學團隊的 22 套劇本之一：假交友(投資詐財)詐騙。階段依序描述詐騙者的接觸、操作與取財步驟，並對應現行手法編號。
+description_en:
+  "One of the 22 scripts from the NTHU team: Romance then Investment Fraud.
+  Stages describe, in order, how the fraudster makes contact, operates, and takes property,
+  and map those steps to current technique IDs."
+stages:
+  - id: S0003.01
+    title: 以交友接觸並邀約投資
+    title_en: Approach through romance and invite investment
+    description: 詐騙者在現實或線上結識被害人，以交往為名邀約投資海外電商等標的，並聲稱獲利有保證。
+    description_en:
+      The fraudster meets the victim in person or online, uses a relationship
+      as cover, and invites investment in overseas e-commerce or similar targets while claiming
+      guaranteed profit.
+    techniques:
+      - T0005
+      - T0005.003
+      - T0009.002
+      - T0016
+      - T0017
+      - T0017.001
+      - T0017.004
+      - T0025
+      - T0026
+      - T0038
+  - id: S0003.02
+    title: 偽稱項目出事並由他人追討
+    title_en: Claim the project failed and send collectors
+    description: 詐騙者在被害人投入資金後偽稱項目出事、遭詐或被追債，再由另一組人馬要求代償欠款。
+    description_en:
+      After the victim puts in funds, the fraudster claims the project failed,
+      was itself scammed, or faces debt collection, and another group demands repayment.
+    techniques:
+      - T0017.006
+      - T0033
+      - T0034
+      - T0034.002
+  - id: S0003.03
+    title: 持續索款後取走資金
+    title_en: Keep collecting and take the funds
+    description: 詐騙者持續以投資損失或代償為由索款，取走資金後結束聯繫。
+    description_en:
+      The fraudster keeps demanding payment over supposed investment losses or
+      debt repayment, then takes the funds and ends contact.
+    techniques:
+      - T0005
+      - T0008
+      - T0009
+      - T0017
+      - T0034
+external_references:
+  - source_name: 清華大學團隊
+    description: 22 套詐騙劇本
+    description_en: Twenty-two fraud scripts

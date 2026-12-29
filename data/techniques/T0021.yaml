@@ -2,6 +2,7 @@
 type: technique
 id: T0021
 name: 下載應用程式
+name_en: "Induce App Downloads"
 tactic_id: TA0005
 description: |
   在詐騙活動中，下載應用程式是詐騙者誘導受害者進入更深層詐騙環境的關鍵技術。此技術手段除了可能是惡意的應用程式，也可能是一場精心設計的社交工程手法。
@@ -10,10 +11,22 @@ description: |
 
   應用程式本身可能具有多功能的詐騙目的。例如：表面上看似正常運作，但實際上可能嵌入惡意程式碼，用於竊取個人資訊、追蹤使用者行為；甚至要求過度的權限，例如：存取通訊錄、相簿、開啟相機、錄音或定位功能等，為後續詐騙活動做準備；或直接進行金融詐騙，例如：受害者投入金錢，但其應用程式上的金額僅是虛假數字，無法兌換成金錢（俗稱出金）。
 
+description_en: |
+  In fraud operations, inducing app downloads is a key technique by which fraudsters induce victims to enter a deeper fraud environment. This technical means may be a malicious application, or it may be a carefully designed social engineering technique.
+
+  Fraudsters carefully produce an application that appears legitimate and has attractive functions, and induce the target to download it through various channels. These applications often disguise themselves as investment platforms, cryptocurrency wallets, wealth-management tools, or social apps, in order to cater to the interests and needs of the target group, and may even set up fake app stores or share forged download links to further increase credibility. Methods of inducing downloads include promising generous returns, unique functions, or cultivation of an intimate relationship, created urgency, and so on.
+
+  The application itself may have multi-functional fraud purposes. For example: it appears to operate normally on the surface, but may in fact embed malicious code used to steal personal information and track user behavior; it may even request excessive permissions, for example: accessing contacts, photo albums, turning on the camera, recording audio, or location functions, in preparation for subsequent fraud operations; or it may directly carry out financial fraud, for example: the victim puts in money, but the amount on the application is only a false figure that cannot be converted into money (commonly known as withdrawal).
+
 permissions: []
-platforms: []
+platforms:
+  - android
+  - iOS
 tools: []
-mitigations: []
+mitigations:
+  - id: M0011
+    description: "防毒軟體可偵測並阻擋惡意程式與網路釣魚攻擊。"
+    description_en: "Antivirus software can detect and block malware and phishing attacks."
 detection:
   description:
   components: []

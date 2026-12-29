@@ -1,0 +1,108 @@
+---
+layout: page
+---
+
+{%- assign source = page.source -%}
+{%- assign lang = page.lang | default: site.lang -%}
+
+<article class="container">
+  {%- if lang == "en-US" or lang == "en" -%}
+    {{- source.methods_en | markdownify -}}
+  {%- else -%}
+    {{- source.methods_zh | markdownify -}}
+  {%- endif -%}
+
+  <h2>{{- "technique evidence" | translate | capitalize -}}</h2>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>{{- "id" | translate | upcase -}}</th>
+        <th>{{- "subset cases" | translate | capitalize -}}</th>
+        <th>{{- "weighted estimate" | translate | capitalize -}}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {%- for item in source.technique_rows -%}
+      <tr>
+        <td><a href="{{- page.base_dir | append: 'techniques/' | append: item.id | relative_url -}}">{{ item.id }}</a></td>
+        <td>{{ item.cases }}</td>
+        <td>{{ item.weighted }}</td>
+      </tr>
+      {%- endfor -%}
+    </tbody>
+  </table>
+
+  <h2>{{- "category distribution" | translate | capitalize -}}</h2>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>{{- "id" | translate | upcase -}}</th>
+        <th>{{- "lookup subset cases" | translate | capitalize -}}</th>
+        <th>{{- "lookup weighted cases" | translate | capitalize -}}</th>
+        <th>{{- "lookup share" | translate | capitalize -}}</th>
+        <th>{{- "model subset cases" | translate | capitalize -}}</th>
+        <th>{{- "model weighted cases" | translate | capitalize -}}</th>
+        <th>{{- "model share" | translate | capitalize -}}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {%- for item in source.category_rows -%}
+      <tr>
+        <td>{{ item.id }}</td>
+        <td>{{ item.lookup_cases }}</td>
+        <td>{{ item.lookup_weighted }}</td>
+        <td>{{ item.lookup }}</td>
+        <td>{{ item.model_cases }}</td>
+        <td>{{ item.model_weighted }}</td>
+        <td>{{ item.model }}</td>
+      </tr>
+      {%- endfor -%}
+    </tbody>
+  </table>
+  <p>{{- "estimated share note" | translate -}}</p>
+
+  <h2>{{- "family category" | translate | capitalize -}}</h2>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>{{- "family" | translate | capitalize -}}</th>
+        <th>{{- "category" | translate | capitalize -}}</th>
+        <th>{{- "subset cases" | translate | capitalize -}}</th>
+        <th>{{- "weighted estimate" | translate | capitalize -}}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {%- for item in source.family_rows -%}
+      <tr>
+        <td>{%- if lang == "en-US" or lang == "en" -%}{{ item.family_name_en | default: item.family }}{%- else -%}{{ item.family_name | default: item.family }}{%- endif -%}</td>
+        <td>{{ item.category }}</td>
+        <td>{{ item.cases }}</td>
+        <td>{{ item.weighted }}</td>
+      </tr>
+      {%- endfor -%}
+    </tbody>
+  </table>
+
+  <h2>{{- "script coverage" | translate | capitalize -}}</h2>
+  <p>{{- "coverage denominator note" | translate -}}</p>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>{{- "id" | translate | upcase -}}</th>
+        <th>{{- "name" | translate | capitalize -}}</th>
+        <th>{{- "subset cases" | translate | capitalize -}}</th>
+        <th>{{- "coverage" | translate | capitalize -}}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {%- for item in source.script_rows -%}
+      <tr>
+        <td><a href="{{- page.base_dir | append: 'scripts/' | append: item.id | relative_url -}}">{{ item.id }}</a></td>
+        <td>{%- if lang == "en-US" or lang == "en" -%}{{ item.name_en | default: item.name }}{%- else -%}{{ item.name }}{%- endif -%}</td>
+        <td>{{ item.subset_cases }}</td>
+        <td>{{ item.coverage }}</td>
+      </tr>
+      {%- endfor -%}
+    </tbody>
+  </table>
+</article>

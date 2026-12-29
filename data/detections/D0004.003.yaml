@@ -1,6 +1,7 @@
 type: component
 id: D0004.003
 name: 資金流向
+name_en: "Fund Flow Direction"
 description: |
   透過交易圖譜分析，構建帳戶之間的交易關係，偵測異常資金流動模式。
 
@@ -13,6 +14,19 @@ description: |
   - 偵測資金逆向回流
 
     若資金經過多層帳戶轉移後回到原始帳戶，可能是詐騙集團透過內部帳戶清洗資金。
+
+description_en: |
+  Through transaction graph analysis, construct transaction relationships between accounts and detect abnormal fund flow patterns.
+
+  Detection methods:
+
+  - Detect fan-out fund dispersal patterns
+
+    If a large transaction is quickly split across multiple accounts, it may be "layering" money laundering (Layering) behavior.
+
+  - Detect reverse fund return flows
+
+    If funds return to the original account after transfers through multiple layers of accounts, the fraud group may be laundering funds through internal accounts.
 
 external_references:
   - source_name: FIST

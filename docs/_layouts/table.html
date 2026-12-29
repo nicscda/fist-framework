@@ -65,8 +65,10 @@ layout: page
         <a href="{{- page.dir | append: item.id | relative_url -}}">{{- item.id -}}</a>
       </th>
       {%- endif -%}
-      <td>{{- item.name -}}</td>
-      <td>{{- item.description | split: newline | first | markdownify -}}</td>
+      <td>
+        {{- item | display_name -}}
+      </td>
+      <td>{{- item | display_description | split: newline | first | markdownify -}}</td>
     </tr>
     {%- endfor -%}
   </tbody>

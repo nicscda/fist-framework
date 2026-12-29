@@ -2,9 +2,13 @@
 type: technique
 id: T0049.003
 name: 使用加密通訊軟體
+name_en: "Use Encrypted Messaging Apps"
 tactic_id: TA0008
 description: |
   使用加密通訊軟體（例如：Telegram、Signal）保護通訊內容，防止訊息被攔截或洩露，同時增加追蹤的難度。
+
+description_en: |
+  Use encrypted messaging apps (for example: Telegram, Signal) to protect communication content, prevent messages from being intercepted or leaked, and at the same time increase the difficulty of tracking.
 
 permissions: []
 platforms: []

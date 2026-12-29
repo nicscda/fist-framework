@@ -1,0 +1,69 @@
+type: script
+id: S0006
+name: 假檢警詐騙
+name_en: Fake Police and Prosecutor Fraud
+family_id: identity_manipulation
+family_name: 身分操控類
+family_name_en: Identity manipulation
+category_id: IMPERSONATION
+category_secondary: THREAT_AND_EXTORTION
+case_types:
+  - 假檢警詐騙
+case_types_en:
+  - Fake police and prosecutor fraud
+description: 清華大學團隊的 22 套劇本之一：假檢警詐騙。階段依序描述詐騙者的接觸、操作與取財步驟，並對應現行手法編號。
+description_en:
+  "One of the 22 scripts from the NTHU team: Fake Police and Prosecutor
+  Fraud. Stages describe, in order, how the fraudster makes contact, operates, and
+  takes property, and map those steps to current technique IDs."
+stages:
+  - id: S0006.01
+    title: 冒充檢警並告知涉及刑案
+    title_en: Impersonate police or prosecutors and allege a criminal case
+    description: 詐騙者冒充警察、檢察官或法院人員，以電話或通訊軟體告知被害人涉及刑案，並要求配合調查。
+    description_en:
+      The fraudster impersonates police, a prosecutor, or court staff,
+      contacts the victim by phone or messaging app, alleges involvement in a criminal
+      case, and demands cooperation.
+    techniques:
+      - T0020.001
+      - T0015
+      - T0020.004
+      - T0017.006
+  - id: S0006.02
+    title: 要求監管帳戶或交出金融工具
+    title_en: Demand a supervised account or financial instruments
+    description: 詐騙者假借資金監管、清查帳戶或保證金等法律義務，要求被害人轉帳、交出金融卡或提供帳戶資料。
+    description_en:
+      The fraudster invokes a supposed duty to supervise funds, inspect
+      accounts, or pay a bond, and demands a transfer, a bank card, or account details.
+    techniques:
+      - T0020.004
+      - T0033
+      - T0034.002
+      - T0035.002
+      - T0030
+  - id: S0006.03
+    title: 切斷查證並完成取款
+    title_en: Block verification and complete the taking of funds
+    description: 詐騙者要求被害人改用其他通訊軟體、勿告知他人，並在款項轉出後中斷聯繫。
+    description_en:
+      The fraudster tells the victim to switch messaging apps, not to
+      tell others, and stops contact after the funds move.
+    techniques:
+      - T0023
+      - T0026
+      - T0034.002
+external_references:
+  - source_name: 清華大學團隊
+    description: 22 套詐騙劇本
+    description_en: Twenty-two fraud scripts
+revision_note: 依 165 案件數據修訂
+revision_note_en: Revised from 165 case data
+revision_summary: 原劇本寫美國律師協助取回被害款與跨境追贓，屬二次詐騙追款。165 假檢警類型常見的是冒充檢警、以刑案與法律義務施壓、使用通訊設備，並要求轉帳或交出金融卡。階段改寫為監管帳戶路徑。
+revision_summary_en:
+  The source script described a lawyer recovering stolen funds,
+  which is a recovery scam. In 165 fake-prosecutor cases the common path is impersonating
+  police or prosecutors, invoking a criminal case and legal duty, using communication
+  devices, and demanding a transfer or bank card. Stages now follow the supervised-account
+  path.

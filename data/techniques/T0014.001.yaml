@@ -2,18 +2,33 @@
 type: technique
 id: T0014.001
 name: 投放社群媒體廣告
+name_en: "Place Social Media Advertisements"
 tactic_id: TA0003
 description: |
   詐騙者利用社群媒體平台上的廣告，透過精準投放，並迅速、大量觸及潛在受害者。
 
   詐騙者可以精準鎖定預定的目標，例如：年齡層、地域、興趣等條件，投放具有高引誘性的廣告，吸引受害者點擊。這些廣告可能會引導受害者加入詐騙者的通訊軟體或群組，或引導至惡意網站，執行進一步詐騙活動。詐騙者透過這種方式能夠廣泛地觸及並影響大量潛在受害者。
 
+description_en: |
+  Fraudsters use advertisements on social media platforms, through precise targeting, to reach potential victims quickly and in large numbers.
+
+  Fraudsters can precisely lock onto intended targets, for example conditions such as age group, region, and interests, and place highly enticing advertisements to attract victims to click. These advertisements may guide victims to join the fraudster's messaging app or group, or guide them to a malicious website, to carry out further fraud operations. In this way, fraudsters are able to reach and influence a large number of potential victims widely.
+
 permissions: []
 platforms: []
 tools: []
-mitigations: []
+mitigations:
+  - id: M0009
+    description: "一頁式廣告購物受騙後，可依物流方式向物流業者或超商申請退款。"
+    description_en: "After a one-page ad shopping scam, a refund can be requested from the logistics provider or convenience store according to the delivery method."
+  - id: M0010
+    description: "廣告攔截工具可過濾詐騙廣告，避免誤入詐騙網站。"
+    description_en: "Ad blockers can filter scam ads and reduce visits to fraudulent sites."
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0001.010
+      description: "社群媒體廣告常出現保證獲利、限時優惠等關鍵字。"
 
 external_references: []

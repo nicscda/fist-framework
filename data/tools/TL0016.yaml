@@ -2,8 +2,12 @@
 type: tool
 id: TL0016
 name: Audacity
+name_en: "Audacity"
 description: |
   Audacity 是一款開源的音訊編輯軟體，具有頻譜視覺化工具，可用於檢測音訊波形中的拼接點及不連續性等異常。
+
+description_en: |
+  Audacity is open-source audio editing software with spectrum visualization tools that can be used to detect anomalies such as splice points and discontinuities in audio waveforms.
 
 platforms: []
 tool_types: []

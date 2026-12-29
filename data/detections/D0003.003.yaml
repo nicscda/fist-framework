@@ -1,6 +1,7 @@
 type: component
 id: D0003.003
 name: 流量
+name_en: "Traffic"
 description: |
   分析網路流量，辨識異常的訪問模式，例如：短時間內來自相同 IP 的大量請求。
 
@@ -13,6 +14,19 @@ description: |
   - 行為模式閾值警示
 
     例如：偵測同一裝置或 IP 在一小時內發起多筆不同帳號的登入、驗證、OTP 請求等操作，超過正常使用的範圍。
+
+description_en: |
+  Analyze network traffic to identify abnormal access patterns, for example: a large number of requests from the same IP within a short time.
+
+  Detection methods:
+
+  - Traffic fingerprint analysis
+
+    For example: identify traffic features from suspicious sources that use anonymous proxies (Tor/Proxy/VPN) and similar.
+
+  - Behavior pattern threshold alerts
+
+    For example: detect the same device or IP initiating multiple login, verification, OTP request, and similar operations for different accounts within one hour, exceeding the range of normal use.
 
 external_references:
   - source_name: FIST

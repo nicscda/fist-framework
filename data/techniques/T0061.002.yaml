@@ -2,19 +2,28 @@
 type: technique
 id: T0061.002
 name: 要求購買殯葬相關商品
+name_en: "Request Purchase of Funeral-Related Goods"
 tactic_id: TA0005
 description: |
   詐騙者誘導被害者購買靈骨塔位、生基位或塔位等殯葬相關商品。他們通常偽裝成仲介，聲稱購買這些塔位可作為投資，未來可高價轉售以賺取價差。詐騙者可能會以低價購買、高獲利為誘餌，或以加購套裝組合、節稅等名義，誘騙被害者支付高額款項。一旦被害者付款，詐騙者便迅速消失，導致被害者無法追回款項，蒙受重大財務損失。
 
-  為避免落入此類詐騙陷阱，建議民眾在購買塔位時，應確認對方是否具有合格登記，收款流程是否合理，合約內容與產權是否合法等。同時，對於聲稱可透過購買塔位進行投資並獲取高額利潤的說法，應保持高度警惕，避免因貪圖高利而遭受詐騙。
+  為避免落入此類詐騙陷阱，建議民眾在購買塔位時，應確認對方是否具有合格登記，收款流程是否合理，合約內容與產權是否合法等。同時，對於聲稱可透過購買塔位進行投資並獲取高額利潤的說法，應保持高度警惕，並先查證對方登記與收款方式。
+
+description_en: |
+  Fraudsters induce victims to purchase funeral-related goods such as columbarium niches, shengji plots, or niches. They usually disguise themselves as brokers, claiming that purchasing these niches can serve as an investment and that they can later be resold at a high price to earn the price difference. Fraudsters may use low purchase price and high profit as bait, or induce victims to pay large sums in the name of purchasing package combinations, tax savings, and so on. Once victims pay, fraudsters quickly disappear, causing victims to be unable to recover the funds and to suffer major financial loss.
+
+  To avoid falling into this type of fraud trap, it is recommended that when purchasing niches, the public confirm whether the other party has qualified registration, whether the collection process is reasonable, and whether the contract content and property rights are lawful. At the same time, claims that one can invest by purchasing niches and obtain high profits should be treated with a high degree of vigilance, and the other party's registration and collection method should be verified first.
 
 permissions: []
 platforms: []
 tools: []
 mitigations: []
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0004.004
+      description: "要求購買其他通貨商品時，可用交易管道與支付方式監控。"
 
 external_references:
   - source_name: 靈骨塔詐騙手法

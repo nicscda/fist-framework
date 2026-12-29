@@ -2,16 +2,25 @@
 type: technique
 id: T0011.004
 name: 製作假合約
+name_en: "Create Fake Contracts"
 tactic_id: TA0002
 description: |
-  詐騙者偽造看似正式且具法律效力的合約文件，用於營造交易或合作關係已成立的假象，藉此降低受害者戒心並推動後續行動，例如要求支付訂金/保證金、提供身分資料、交付財物或配合簽署其他文件等。
+  詐騙者偽造看似正式且具法律效力的合約文件，用於營造交易或合作關係已成立的假象，並以此推動後續行動，例如要求支付訂金/保證金、提供身分資料、交付財物或配合簽署其他文件等。
 
-  詐騙者通常會仿照真實合約的格式與要素，例如公司抬頭與聯絡資訊、條款結構、印章/簽名、日期與編號、附件與收付款資訊等，並可能搭配偽造對方公司資料或引用既有範本拼貼，以提高仿真度。此類假合約常見於租賃、買賣、投資、承攬、雇用等情境，亦可與其他偽造資料/文件或社交工程手法結合，增加受害者誤信與受損風險。
+  詐騙者通常會仿照真實合約的格式與要素，例如公司抬頭與聯絡資訊、條款結構、印章/簽名、日期與編號、附件與收付款資訊等，並可能搭配偽造對方公司資料或引用既有範本拼貼，以提高仿真度。此類假合約常見於租賃、買賣、投資、承攬、雇用等情境，亦可與其他偽造資料/文件或社交工程手法結合，使合約看起來像正式文件。
+
+description_en: |
+  Fraudsters forge contract documents that appear formal and legally effective, used to create the false impression that a transaction or cooperative relationship has been established, and thereby advance subsequent actions, for example requiring payment of a deposit or security deposit, providing identity data, handing over property, or cooperating in signing other documents.
+
+  Fraudsters usually imitate the format and elements of genuine contracts, for example company letterhead and contact information, clause structure, seals or signatures, dates and numbers, attachments, and payment and collection information, and may pair this with forged counterparty company data or cite existing templates for collage, in order to increase the degree of resemblance. Such fake contracts are commonly seen in scenarios such as leasing, sales, investment, contracting, and employment, and may also be combined with other forged data or documents or social engineering techniques, so that the contract looks like a formal document.
 
 permissions: []
 platforms: []
 tools: []
-mitigations: []
+mitigations:
+  - id: M0001
+    description: "向原發文機關或機構查證，可辨識偽造的文件。"
+    description_en: "Checking with the original issuing agency can identify forged documents."
 detection:
   description:
   components: []

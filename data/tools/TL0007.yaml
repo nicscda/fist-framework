@@ -2,8 +2,12 @@
 type: tool
 id: TL0007
 name: ExifTool
+name_en: "ExifTool"
 description: |
   ExifTool 是一款元數據提取與分析工具，可用來檢測圖片中的 EXIF 資訊，識別元數據與圖片內容間的潛在矛盾，用來發現圖片是否被篡改。
+
+description_en: |
+  ExifTool is a metadata extraction and analysis tool that can be used to inspect EXIF information in images, identify potential contradictions between metadata and image content, and discover whether an image has been tampered with.
 
 platforms: []
 tool_types: []

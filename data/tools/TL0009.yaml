@@ -2,8 +2,12 @@
 type: tool
 id: TL0009
 name: FaceForensics
+name_en: "FaceForensics"
 description: |
   FaceForensics 是一款開源工具，可用於檢測影片中經過深度偽造處理的異常特徵。
+
+description_en: |
+  FaceForensics is an open-source tool that can be used to detect anomalous features in videos that have undergone deepfake processing.
 
 platforms: []
 tool_types: []

@@ -2,18 +2,32 @@
 type: technique
 id: T0011.001
 name: 製作假證件
+name_en: "Create Fake Identity Documents"
 tactic_id: TA0002
 description: |
   詐騙者會仿造官方或合法組織頒發的文件，以欺騙受害者或相關機構。這些假證件可能包括身分證、護照、駕照、公司證書、學歷證書或銀行對帳單等，並通常用於身分盜竊或詐騙活動。
 
   詐騙者在製作過程中會精心模擬真實證件的每個細節，例如官方標誌、水印、防偽線條、條碼及特殊字體等，以提高仿真度，使其難以用肉眼辨認真假，甚至能夠通過初步的驗證機制。他們可能使用專業的影像處理軟體、印刷設備，甚至高級的生成式人工智慧技術，進一步降低被識破的可能性。
 
+description_en: |
+  Fraudsters imitate documents issued by official or legitimate organizations in order to deceive victims or related institutions. These fake identity documents may include national identity cards, passports, driver's licenses, company certificates, academic certificates, or bank statements, and are usually used for identity theft or fraud operations.
+
+  In the production process, fraudsters carefully simulate every detail of genuine documents, for example official logos, watermarks, security lines, barcodes, and special fonts, in order to increase the degree of resemblance, making it difficult to distinguish genuine from fake with the naked eye, and even able to pass preliminary verification mechanisms. They may use professional image processing software, printing equipment, and even advanced generative artificial intelligence technology to further reduce the possibility of being detected.
+
 permissions: []
 platforms: []
-tools: []
-mitigations: []
+tools:
+  - id: TL0006
+    description: "可用於影像取證，檢測圖片的操縱痕跡。"
+mitigations:
+  - id: M0001
+    description: "向原發文機關或機構查證，可辨識偽造的文件。"
+    description_en: "Checking with the original issuing agency can identify forged documents."
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0001.003
+      description: "檢查影像是否經過拼接或變造，可發現偽造的圖片與文件影像。"
 
 external_references: []

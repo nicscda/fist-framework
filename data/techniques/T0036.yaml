@@ -2,9 +2,13 @@
 type: technique
 id: T0036
 name: 騙取機敏資訊
+name_en: "Obtain Sensitive Information by Fraud"
 tactic_id: TA0006
 description: |
   詐騙者透過各種技術或社交工程手段，非法騙取受害者的機敏資訊，可能包括個人資料（例如：姓名、地址、身分證號碼等）、財務資料（例如：銀行帳號、信用卡資料等）、商業機密或其他具有價值的資訊。
+
+description_en: |
+  Fraudsters, through various technical or social engineering means, illegally obtain victims' sensitive information by fraud, which may include personal data (for example: name, address, national identity card number), financial data (for example: bank account numbers, credit card data), trade secrets, or other valuable information.
 
 permissions: []
 platforms: []

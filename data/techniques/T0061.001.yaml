@@ -2,6 +2,7 @@
 type: technique
 id: T0061.001
 name: 要求購買點數卡
+name_en: "Request Purchase of Prepaid Point Cards"
 tactic_id: TA0005
 description: |
   詐騙者誘導被害者購買點數卡，以點數卡作為交易媒介，進行詐騙活動。
@@ -10,13 +11,26 @@ description: |
 
   由於點數卡不像傳統銀行轉帳那樣留下明顯痕跡，一旦詐騙者完成轉換，追討起來相當困難。因此，在網路交友過程中，如果對方要求以購買點數卡作為約會、解鎖訊息或保證金等必要步驟，務必提高警覺，多方查證，甚至直接拒絕此類交易，以免落入詐騙陷阱。
 
+description_en: |
+  Fraudsters induce victims to purchase prepaid point cards, using point cards as a transaction medium to carry out fraud operations.
+
+  This technique often appears in romance fraud. Fraudsters usually use revealing photos and suggestive text on social platforms or dating apps to attract victims. After victims take the bait, fraudsters further invite a meeting, and citing "before meeting, prepaid point cards must first be purchased as a security deposit", require victims to go to a convenience store to purchase prepaid point cards of a specific amount, and photograph and send the card serial numbers and passwords to the other party. Once victims complete the transaction, fraudsters quickly use these point cards for cash-out or transfer, causing victims financial loss. Subsequently, fraudsters may for various reasons require victims to continue purchasing points, further controlling victims.
+
+  Because prepaid point cards do not leave obvious traces like traditional bank transfers, once fraudsters complete conversion, recovery is quite difficult. Therefore, in online dating, if the other party requires purchasing prepaid point cards as a necessary step for a date, unlocking messages, or a security deposit, one must raise alertness, verify through multiple sources, and even directly refuse such transactions, so as not to fall into a fraud trap.
+
 permissions: []
 platforms: []
 tools: []
-mitigations: []
+mitigations:
+  - id: M0004
+    description: "避免以押金、保證金等名義提前付款，可阻擋誘導轉帳或購買通貨商品的要求。"
+    description_en: "Refusing advance payment under deposit or bond pretexts can block demands to transfer funds or buy cash-equivalent goods."
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0004.004
+      description: "監控資金進出管道與支付方式。"
 
 external_references:
   - source_name: 聯合新聞網

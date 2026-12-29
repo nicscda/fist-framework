@@ -2,9 +2,13 @@
 type: technique
 id: T0020
 name: 利用社會環境或規範
+name_en: "Exploit Social Context or Norms"
 tactic_id: TA0004
 description: |
-  詐騙者利用社會文化、環境、政策或法規對受害者的影響力，誘使受害者相信詐騙訊息，並錯誤判斷進行不當操作。
+  詐騙者假借社會文化、環境、政策或法規，要求受害者依詐騙訊息操作。
+
+description_en: |
+  Fraudsters invoke social culture, environment, policies, or regulations, and require victims to act on the fraud message.
 
 permissions: []
 platforms: []

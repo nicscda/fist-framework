@@ -2,8 +2,12 @@
 type: tool
 id: TL0019
 name: Praat
+name_en: "Praat"
 description: |
   Praat 是一款開源語音分析軟體，可對語速、音調等語音參數進行統計分析，協助比對語者語音的一致性。
+
+description_en: |
+  Praat is open-source speech analysis software that can perform statistical analysis of speech parameters such as speech rate and pitch, helping to compare consistency of a speaker's voice.
 
 platforms: []
 tool_types: []

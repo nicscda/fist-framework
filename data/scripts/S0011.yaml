@@ -1,0 +1,65 @@
+type: script
+id: S0011
+name: 假廣告詐騙
+name_en: Fake Advertisement Fraud
+family_id: transaction_fraud
+family_name: 交易欺詐類
+family_name_en: Transaction fraud
+category_id: PRODUCT_AND_SERVICE
+category_secondary: CHARITY
+case_types:
+  - 假廣告詐騙
+case_types_en:
+  - Fake advertisement fraud
+description: 清華大學團隊的 22 套劇本之一：假廣告詐騙。階段依序描述詐騙者的接觸、操作與取財步驟，並對應現行手法編號。
+description_en:
+  "One of the 22 scripts from the NTHU team: Fake Advertisement Fraud.
+  Stages describe, in order, how the fraudster makes contact, operates, and takes
+  property, and map those steps to current technique IDs."
+stages:
+  - id: S0011.01
+    title: 刊登假廣告
+    title_en: Place a fake advertisement
+    description: 詐騙者製作假商品買賣文本，並在社群媒體投放廣告或發布文章。
+    description_en:
+      The fraudster creates fake goods-trading scripts and places advertisements
+      or posts on social media.
+    techniques:
+      - T0009.011
+      - T0014.001
+      - T0014.004
+  - id: S0011.02
+    title: 引導下單付款
+    title_en: Steer the victim to order and pay
+    description: 詐騙者邀請被害人瀏覽網站或改用其他通訊軟體，並以交易為由要求付款。
+    description_en:
+      The fraudster invites the victim to browse a website or switch messaging
+      apps, and demands payment as part of a supposed transaction.
+    techniques:
+      - T0022
+      - T0023
+      - T0033
+      - T0034.001
+  - id: S0011.03
+    title: 收款後停止履約
+    title_en: Take payment and stop performing
+    description: 詐騙者在收款後不再出貨或提供服務，並可能再以其他費用要求轉帳。
+    description_en:
+      After receiving payment, the fraudster does not ship goods or provide
+      the service, and may demand another transfer for extra fees.
+    techniques:
+      - T0034.002
+      - T0033
+external_references:
+  - source_name: 清華大學團隊
+    description: 22 套詐騙劇本
+    description_en: Twenty-two fraud scripts
+revision_note: 依 165 案件數據修訂
+revision_note_en: Revised from 165 case data
+revision_summary: 原劇本寫宗教改運服務。165 假廣告類型常見的是假商品買賣文本、社群廣告、有交易行為的付款，以及後續單方面轉帳。階段改寫為廣告導購路徑；宗教改運仍可由產品服務分類涵蓋，但不作為本劇本主軸。
+revision_summary_en:
+  The source script described religious luck-changing services.
+  In 165 fake-advertisement cases the common path is fake goods-trading scripts, social-media
+  ads, transaction payments, and later unilateral transfers. Stages now follow the
+  advertised-sale path. Religious luck-changing remains under products and services,
+  but is not the spine of this script.

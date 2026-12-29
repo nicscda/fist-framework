@@ -2,9 +2,13 @@
 type: technique
 id: T0048.003
 name: 更改社交媒體帳號
+name_en: "Change Social Media Accounts"
 tactic_id: TA0008
 description: |
   詐騙者可能通過更改社群媒體的個人資料或變更假名，減少身分對應，或自己的真實身分被發現的可能性。
+
+description_en: |
+  Fraudsters may, by changing social media profile information or changing fake names, reduce identity correspondence, or the possibility that their true identity is discovered.
 
 permissions: []
 platforms: []

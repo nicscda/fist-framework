@@ -2,6 +2,7 @@
 type: tactic
 id: TA0009
 name: 詐騙成果的內部移轉
+name_en: "Proceeds Transfer"
 phase_id: P0004
 description: |
   詐騙者如何將詐騙的成果轉移給內部其他成員，俗稱分贓。詐騙成果的內部移轉是詐騙者分配和轉移所獲利潤的階段，包括金錢、資產和具有價值的機敏資訊等資源。
@@ -14,5 +15,17 @@ description: |
   - 轉移的過程中，資源可能遭同夥私吞，俗稱黑吃黑。
 
   本階段強調資源的有效分配，以維持集團團體運作，同時盡可能降低暴露風險。
+
+description_en: |
+  How fraudsters transfer the proceeds of fraud to other internal members, commonly known as proceeds sharing. Proceeds Transfer is the phase in which fraudsters allocate and transfer the profits obtained, including resources such as money, assets, and valuable sensitive information.
+
+  The fraudster's main operations include:
+
+  - Use Mule or Virtual Accounts to transfer funds.
+  - Use Cryptocurrency to increase the anonymity of fund transfers.
+  - Build Victim Databases or Update Fraud Knowledge Bases to raise the success rate of future fraud operations.
+  - During the transfer process, resources may be privately taken by accomplices, commonly known as Double-Cross Fellow Fraudsters.
+
+  This phase emphasizes effective allocation of resources to keep the group operating, while reducing exposure risk as much as possible.
 
 external_references: []

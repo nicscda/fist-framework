@@ -2,6 +2,7 @@
 type: phase
 id: P0001
 name: 準備
+name_en: "Preparation"
 description: |
   開始詐騙活動前，詐騙者會先進行資訊收集與偵查，並創造以假亂真的內容，以提高詐騙的成功率。
 
@@ -14,5 +15,18 @@ description: |
   - 設計仿造的網站、偽造的官方文件、或模仿某公司的電子郵件模板。
 
   詐騙者通過層層包裝，得以呈現一個“真實”的騙局環境，以增加受害者的信任，並推動詐騙行為順利進行。
+
+description_en: |
+  Before starting a fraud operation, fraudsters first conduct Reconnaissance and create content that is difficult to distinguish from the genuine, in order to increase the success rate of the fraud.
+
+  Fraudsters use technical means such as social engineering, Search Closed Sources, or compromising systems to gradually obtain the target's personal information, activity preferences, social networks, and financial situation. At the same time, they combine trending topics to build a scam that better fits the present moment, and use the information obtained to formulate fraud strategies so that victims find it difficult to detect.
+
+  In addition to intelligence collection, fraudsters also need to produce content used for fraud:
+
+  - Use artificial intelligence tools to help generate realistic images, videos, and audio that imitate people, things, and matters familiar to the victim.
+  - Draft fraud scripts, for example on themes such as fake romance, fake investment, or fake police and prosecutors.
+  - Design counterfeit websites, forged official documents, or email templates that imitate a company.
+
+  Through layer upon layer of packaging, fraudsters are able to present a "real" scam environment, increase the victim's trust, and drive the fraud forward smoothly.
 
 external_references: []

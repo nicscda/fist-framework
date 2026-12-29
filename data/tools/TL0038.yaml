@@ -2,8 +2,12 @@
 type: tool
 id: TL0038
 name: AbuseIPDB
+name_en: "AbuseIPDB"
 description: |
   AbuseIPDB 提供 IP 地址信譽查詢服務，可用於評估 IP 是否涉及惡意活動或詐騙相關的異常行為。
+
+description_en: |
+  AbuseIPDB provides an IP address reputation lookup service that can be used to assess whether an IP is involved in malicious activity or abnormal behavior related to fraud.
 
 platforms: []
 tool_types: []

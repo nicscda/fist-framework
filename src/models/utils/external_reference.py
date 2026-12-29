@@ -46,6 +46,14 @@ class ExternalReference(BaseModel):
             json_schema_extra={"multiline": True},
         ),
     ]
+    description_en: Annotated[
+        str | None,
+        Field(
+            title=_("english description").title(),
+            default=None,
+            json_schema_extra={"multiline": True},
+        ),
+    ]
     url: Annotated[
         HttpUrl | None,
         Field(
@@ -92,7 +100,13 @@ class ExternalReference(BaseModel):
             )
             and isinstance(url := values.get("url"), str)
             and url.startswith("/")
-            and (_settings := get_settings()).project_name == values.get("source_name")
+            and (
+                values.get("source_name")
+                in {
+                    (_settings := get_settings()).project_name,
+                    _settings.kill_chain_name,
+                }
+            )
         ):
             if not url.endswith(str(values.get("external_id") or "")):
                 raise ValidationError.from_exception_data(
@@ -124,7 +138,11 @@ class ExternalReference(BaseModel):
             isinstance(rendered := handler(url, info), str)  # type: ignore[arg-type]
             and isinstance(info.context, dict)
             and info.context.get("as_relative_url")
-            and (_settings := get_settings()).project_name == self.source_name
+            and self.source_name
+            in {
+                (_settings := get_settings()).project_name,
+                _settings.kill_chain_name,
+            }
             and rendered.startswith(base_url := str(_settings.base_url))
         ):
             return "/" + rendered.removeprefix(base_url).strip("/")

@@ -30,7 +30,7 @@ from pydantic_settings import (
     YamlConfigSettingsSource,
 )
 
-from .functions import get_display_path, sanitize_path, to_snake_case
+from .functions import get_display_path, sanitize_path, to_kebab_case, to_snake_case
 
 
 def _get_package_info() -> tuple[str, str, bool]:
@@ -155,6 +155,12 @@ class Settings(BaseSettings):
     Must be alphanumeric, allowing spaces, dots, underscores, and dashes between words.
     It is intended to be human-readable, but may be converted to a specific naming convention as needed.
     """
+
+    @property
+    def kill_chain_name(self) -> str:
+        """Lowercase kebab-case project name used as STIX source and kill chain."""
+        return to_kebab_case(self.project_name)
+
     base_url: Annotated[
         HttpUrl,
         Field(),
@@ -231,8 +237,8 @@ class Settings(BaseSettings):
     @field_validator("base_url", mode="before")
     @classmethod
     def trailing_slash(cls, value):
-        if isinstance(value, str) and not value.endswith("/"):
-            return value + "/"
+        if value is not None and not (url := str(value)).endswith("/"):
+            return url + "/"
         return value
 
     @field_validator("output_dir", mode="before")

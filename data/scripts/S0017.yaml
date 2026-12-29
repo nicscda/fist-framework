@@ -1,0 +1,64 @@
+type: script
+id: S0017
+name: 假慈善機關(急難救助)詐騙
+name_en: Fake Charity or Emergency Relief Fraud
+family_id: emotional_manipulation
+family_name: 情感操控類
+family_name_en: Emotional manipulation
+category_id: CHARITY
+category_secondary: null
+case_types:
+  - 假慈善機關(急難救助)詐騙
+case_types_en:
+  - Fake charity (emergency relief) fraud
+description: 清華大學團隊的 22 套劇本之一：假慈善機關(急難救助)詐騙。階段依序描述詐騙者的接觸、操作與取財步驟，並對應現行手法編號。
+description_en:
+  "One of the 22 scripts from the NTHU team: Fake Charity or Emergency
+  Relief Fraud. Stages describe, in order, how the fraudster makes contact, operates,
+  and takes property, and map those steps to current technique IDs."
+stages:
+  - id: S0017.01
+    title: 以慈善、急難或補助名義接觸
+    title_en: Approach in the name of charity, relief, or a subsidy
+    description: 詐騙者以慈善捐款、急難救助或補助通知接觸被害人，並可能投放廣告或發布文章。
+    description_en:
+      The fraudster approaches the victim with a charitable donation,
+      emergency relief, or subsidy notice, and may place advertisements or posts.
+    techniques:
+      - T0009.006
+      - T0014.001
+      - T0014.004
+  - id: S0017.02
+    title: 要求提供帳戶、證件或金融卡
+    title_en: Demand an account, identity documents, or a bank card
+    description: 詐騙者以核發補助、退款或捐款程序為由，要求被害人提供帳戶、身分資料或交出金融卡。
+    description_en:
+      The fraudster uses a supposed subsidy, refund, or donation procedure
+      to demand an account, identity data, or a bank card.
+    techniques:
+      - T0030
+      - T0031
+      - T0035.002
+  - id: S0017.03
+    title: 轉出款項或盜用帳戶
+    title_en: Transfer funds or misuse the account
+    description: 詐騙者在取得帳戶工具或被害人轉帳後，將款項轉出並中斷聯繫。
+    description_en:
+      After obtaining account tools or a victim transfer, the fraudster
+      moves the funds and stops contact.
+    techniques:
+      - T0034.002
+      - T0023
+external_references:
+  - source_name: 清華大學團隊
+    description: 22 套詐騙劇本
+    description_en: Twenty-two fraud scripts
+revision_note: 依 165 案件數據修訂
+revision_note_en: Revised from 165 case data
+revision_summary: 原劇本先冒用知名人物再募款。165 假慈善類型常見的是假政府或補助通知、要求提供帳戶或金融卡，以及後續轉帳。階段同時保留慈善募款接觸，並補上該類型實際常見的補助與交卡步驟。假慈善類型名稱與摘要是否一致，標註上仍不確定。
+revision_summary_en:
+  The source script first impersonated a celebrity and then solicited
+  donations. In the 165 fake-charity type the common path is a fake government or
+  subsidy notice, a request for an account or bank card, and a later transfer. Stages
+  keep a charitable-fundraising contact and add the subsidy and card-handover steps
+  that actually appear. Whether the type name matches the summaries remains uncertain.

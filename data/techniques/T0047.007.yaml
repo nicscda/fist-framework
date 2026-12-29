@@ -2,6 +2,7 @@
 type: technique
 id: T0047.007
 name: 躲避監視器
+name_en: "Evade Surveillance Cameras"
 tactic_id: TA0008
 description: |
   詐騙者在執行行動時會刻意避開監控設備，例如：街道監視器攝像頭、銀行 ATM 監控系統等，以減少行蹤被記錄的可能性。
@@ -17,6 +18,21 @@ description: |
     通過事先勘察，選擇監控範圍外的路線行動。
 
   此外，詐騙者可能還會採取技術手段干擾監控設備的運行，例如：屏蔽監視器攝像頭、阻斷訊號或篡改錄影畫面。
+
+description_en: |
+  When carrying out operations, fraudsters deliberately avoid surveillance equipment, for example: street surveillance cameras and bank ATM monitoring systems, in order to reduce the possibility that their whereabouts are recorded.
+
+  Common methods of evading surveillance include:
+
+  - Covering the face
+
+    Using hats, masks, or other items to cover facial features.
+
+  - Using blind spots
+
+    Through prior reconnaissance, choosing routes outside the surveillance range.
+
+  In addition, fraudsters may also take technical measures to interfere with the operation of surveillance equipment, for example: shielding surveillance cameras, blocking signals, or tampering with recorded footage.
 
 permissions: []
 platforms: []

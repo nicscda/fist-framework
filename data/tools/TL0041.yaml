@@ -2,8 +2,12 @@
 type: tool
 id: TL0041
 name: Whoscall
+name_en: "Whoscall"
 description: |
   Whoscall 提供來電辨識與詐騙電話資料庫查詢服務，可用於比對與識別 Wangiri 可疑號碼。
+
+description_en: |
+  Whoscall provides caller identification and fraud phone database lookup services, and can be used to match and identify suspicious Wangiri numbers.
 
 platforms: []
 tool_types: []

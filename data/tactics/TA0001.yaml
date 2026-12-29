@@ -2,11 +2,12 @@
 type: tactic
 id: TA0001
 name: 資訊收集與偵查
+name_en: "Reconnaissance"
 phase_id: P0001
 description: |
   詐騙者如何收集潛在受害者的資訊。
 
-  在進行詐騙行動之前，詐騙者會進行資訊收集與偵查，目的是深入了解潛在受害者的背景、行為模式及弱點，從而精準設計詐騙策略。這個階段通常包括搜尋受害者的公開資訊、分析新聞時事、觀察社群媒體動態、監控網路活動，甚至使用社交工程、釣魚等手法來獲取更多機敏資訊。
+  在進行詐騙行動之前，詐騙者會進行資訊收集與偵查，目的是蒐集潛在目標的背景與公開活動，從而設計後續接觸方式。這個階段通常包括搜尋受害者的公開資訊、分析新聞時事、觀察社群媒體動態、監控網路活動，甚至使用社交工程、釣魚等手法來獲取更多機敏資訊。
 
   資訊收集的方式多種多樣，可能涉及：
 
@@ -16,5 +17,19 @@ description: |
   - 偽造合法網站或通訊手段來誘騙受害者提供機敏資訊。
 
   資訊收集與偵查是為後續的詐騙行動奠定基礎，使詐騙者能夠針對特定目標進行精準攻擊，增加詐騙成功的機率。
+
+description_en: |
+  How fraudsters collect information on potential victims.
+
+  Before carrying out a fraud operation, fraudsters conduct Reconnaissance, with the aim of gaining an in-depth understanding of potential victims' backgrounds and behavioral patterns, and thereby designing subsequent contact methods. This phase usually includes searching for victims' public information, analyzing news and current events, observing social media activity, monitoring online activity, and even using methods such as social engineering and Phishing to obtain more sensitive information.
+
+  Information collection methods are diverse and may involve:
+
+  - Gathering public personal data, for example names, telephone numbers, and email addresses.
+  - Recording victims' behavior to understand their interests, habits, and financial situation.
+  - Using social engineering methods such as Phishing, or posing as acquaintances or authority figures.
+  - Forging legitimate websites or communication channels to trick victims into providing sensitive information.
+
+  Reconnaissance lays the foundation for subsequent fraud operations, enabling fraudsters to carry out targeted attacks against specific targets and increasing the probability of fraud success.
 
 external_references: []

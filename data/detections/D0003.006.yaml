@@ -1,6 +1,7 @@
 type: component
 id: D0003.006
 name: 國際轉接與異常路由
+name_en: "International Transit and Anomalous Routing"
 description: |
   詐騙電話可能透過多層 VoIP/SIP 路由轉接，使來電顯示為本地號碼，但實際來自國外。
 
@@ -17,6 +18,23 @@ description: |
   - STUN/TURN 伺服器分析
 
     偵測是否透過 WebRTC 或 STUN/TURN 伺服器進行匿名 VoIP 通話。
+
+description_en: |
+  Fraud calls may be transferred through multiple layers of VoIP/SIP routing so that the caller ID shows a local number, but the call actually originates from abroad.
+
+  Detection methods:
+
+  - Number origin detection
+
+    Detect that the incoming number displays as local, but the source IP comes from overseas, for example: a number displayed as starting with "+886" but originating from Cambodia.
+
+  - International call routing analysis
+
+    Detect the same number making cross-border calls within a short time, for example: calling Taiwan, the United States, the Philippines, and other different countries within 5 minutes.
+
+  - STUN/TURN server analysis
+
+    Detect whether anonymous VoIP calls are made through WebRTC or STUN/TURN servers.
 
 external_references:
   - source_name: FIST

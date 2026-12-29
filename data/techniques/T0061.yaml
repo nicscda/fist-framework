@@ -2,18 +2,30 @@
 type: technique
 id: T0061
 name: 要求購買通貨商品
+name_en: "Request Purchase of Cash-Equivalent Goods"
 tactic_id: TA0005
 description: |
   詐騙者會利用「身分驗證」或「保證金」等各種手法，誘導被害者購買具有現金轉換價值的通貨商品（例如：點數卡、禮品卡、加密貨幣或 NFT 等），並要求提供卡號、密碼等資訊。
 
-  常見話術包括「需購買點數卡完成身分確認」、「只有這樣才能性交易」或「需要加密貨幣作為保證」等，利用受害者急於完成交易、證明誠意或解決問題的心理。通貨商品較其他金流更為隱密，詐騙者在取得後可迅速完成轉售、套現或轉移，讓資金難以追查、溯源與追回。
+  常見話術包括「需購買點數卡完成身分確認」、「只有這樣才能性交易」或「需要加密貨幣作為保證」等，並以完成交易、證明誠意或解決問題為由要求購買。通貨商品較其他金流更為隱密，詐騙者在取得後可迅速完成轉售、套現或轉移，讓資金難以追查、溯源與追回。
+
+description_en: |
+  Fraudsters use various techniques such as "identity verification" or "security deposit" to induce victims to purchase cash-equivalent goods with cash conversion value (for example: prepaid point cards, gift cards, cryptocurrency, or NFTs), and require provision of card numbers, passwords, and other information.
+
+  Common scripts include "prepaid point cards must be purchased to complete identity confirmation", "only in this way can a sexual transaction take place", or "cryptocurrency is needed as a guarantee", and require the purchase in order to complete a transaction, prove sincerity, or solve a problem. Cash-equivalent goods are more concealed than other money flows. After obtaining them, fraudsters can quickly complete resale, cash-out, or transfer, making funds difficult to trace, source, and recover.
 
 permissions: []
 platforms: []
 tools: []
-mitigations: []
+mitigations:
+  - id: M0004
+    description: "避免以押金、保證金等名義提前付款，可阻擋誘導轉帳或購買通貨商品的要求。"
+    description_en: "Refusing advance payment under deposit or bond pretexts can block demands to transfer funds or buy cash-equivalent goods."
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0004.004
+      description: "監控資金進出管道與支付方式。"
 
 external_references: []

@@ -2,16 +2,29 @@
 type: technique
 id: T0009.009
 name: 製作假快遞通知文本
+name_en: "Create Fake Parcel Delivery Notice Scripts"
 tactic_id: TA0002
 description: |
-  這類手法通常通常告知受害者有未送達的包裹，要求提供詳細資訊或支付運費以完成送達，也可能恐嚇若受害者，如果不收包裹則會有法律訴訟問題，甚至送假包裹給受害者，當受害者簽收後索討高額費用。
+  這類手法通常告知受害者有未送達的包裹，要求提供詳細資訊或支付運費以完成送達，也可能恐嚇受害者，如果不收包裹則會有法律訴訟問題，甚至送假包裹給受害者，當受害者簽收後索討高額費用。
 
-  這項技術透過偽裝成快遞公司或購物網站，並利用受害者對於包裹和快遞通知的信任，以及收受包裹的習慣性行為，進一步造成受害者損失。
+  這項技術透過偽裝成快遞公司或購物網站，以包裹與快遞通知為由接觸受害者。
+
+  詐騙者也會寄送被害人未訂購的包裹，並以貨到付款為由要求支付貨款或手續費。
+
+description_en: |
+  This type of technique usually informs victims that there is an undelivered parcel, and requires them to provide detailed information or pay shipping fees in order to complete delivery. It may also threaten victims that if they do not accept the parcel there will be legal proceedings, and may even send a fake parcel to the victim and demand a high fee after the victim signs for it.
+
+  This technique disguises itself as a courier company or shopping website, and uses parcels and delivery notices as the reason for contact.
+
+  Fraudsters also send parcels the victim did not order and demand payment or a handling fee on delivery.
 
 permissions: []
 platforms: []
 tools: []
-mitigations: []
+mitigations:
+  - id: M0001
+    description: "假包裹招領通知可透過查證物流與官方管道識破。"
+    description_en: "A fake parcel-collection notice can be exposed by checking logistics and official channels."
 detection:
   description:
   components: []

@@ -1,0 +1,65 @@
+type: script
+id: S0016
+name: 虛擬遊戲詐騙
+name_en: Virtual Game Fraud
+family_id: transaction_fraud
+family_name: 交易欺詐類
+family_name_en: Transaction fraud
+category_id: PRODUCT_AND_SERVICE
+category_secondary: null
+case_types:
+  - 虛擬遊戲詐騙
+case_types_en:
+  - Virtual game fraud
+description: 清華大學團隊的 22 套劇本之一：虛擬遊戲詐騙。階段依序描述詐騙者的接觸、操作與取財步驟，並對應現行手法編號。
+description_en:
+  "One of the 22 scripts from the NTHU team: Virtual Game Fraud. Stages describe,
+  in order, how the fraudster makes contact, operates, and takes property, and map those steps
+  to current technique IDs."
+stages:
+  - id: S0016.01
+    title: 刊登假點數儲值廣告
+    title_en: Post fake point top-up ads
+    description: 詐騙者刊登廣告，吸引有意儲值遊戲點數的買家。
+    description_en:
+      The fraudster posts advertisements to attract buyers who want to top up
+      game points.
+    techniques:
+      - T0009.011
+      - T0014.005
+      - T0017.001
+      - T0061.001
+  - id: S0016.02
+    title: 要求購買點數卡並登入假網站
+    title_en: Demand point cards and a fake-site login
+    description: 詐騙者要求購買點數卡並拍攝傳送，再要求登入假網站，營造真實儲值的假象。
+    description_en:
+      The fraudster asks the buyer to purchase point cards, photograph them, and
+      log in to a fake site to create the appearance of a real top-up.
+    techniques:
+      - T0009.011
+      - T0012
+      - T0022
+      - T0061.001
+  - id: S0016.03
+    title: 偽稱帳號凍結並要求押金
+    title_en: Claim the account is frozen and demand a deposit
+    description: 詐騙者偽稱帳號遭凍結，要求驗證身分與繳納押金，得手後消失。
+    description_en:
+      The fraudster claims the account is frozen, demands identity verification
+      and a deposit, and disappears after payment.
+    techniques:
+      - T0009.008
+      - T0014
+      - T0015
+      - T0017
+      - T0017.006
+      - T0031
+      - T0033
+      - T0034.002
+      - T0036.001
+      - T0036.002
+external_references:
+  - source_name: 清華大學團隊
+    description: 22 套詐騙劇本
+    description_en: Twenty-two fraud scripts

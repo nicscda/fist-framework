@@ -1,15 +1,25 @@
 ---
 type: technique
 id: T0018.001
-name: 利用缺乏安全意識
+name: 利用資訊不對等
+name_en: "Exploit Information Asymmetry"
 tactic_id: TA0004
 description: |
-  詐騙者針對未採取安全措施的受害者（例如：未啟用雙重驗證），進行詐騙活動或竊取機敏資料。
+  詐騙者掌握帳戶、裝置或服務的安全設定等資訊，並利用雙方掌握資訊的落差，在例如尚未啟用雙重驗證等安全措施未到位的情況下，進行詐騙或取得機敏資料。
+
+description_en: |
+  Fraudsters know account, device, or service security settings that the other party may not know to the same extent, and use this information asymmetry to carry out fraud or obtain sensitive data when security measures are not in place, for example when two-factor authentication is not enabled.
 
 permissions: []
 platforms: []
 tools: []
-mitigations: []
+mitigations:
+  - id: M0006
+    description: "防詐教育可提升對常見詐騙話術與風險操作的辨識能力。"
+    description_en: "Anti-fraud education improves recognition of common scam scripts and risky operations."
+  - id: M0012
+    description: "啟用多重驗證與強化帳號安全設定，可降低帳號被盜用的風險。"
+    description_en: "Enabling multi-factor authentication and stronger account settings reduces account-takeover risk."
 detection:
   description:
   components: []

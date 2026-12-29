@@ -2,18 +2,30 @@
 type: technique
 id: T0008.003
 name: 製作人工智慧生成的聲音
+name_en: "Create AI-Generated Audio"
 tactic_id: TA0002
 description: |
   利用語音合成技術模仿真實人物的聲音，或創造完全虛構的聲音。這可用於製作假冒的語音訊息或聲音內容。
 
   製作人工智慧生成的聲音技術利用語音合成和深度學習演算法，能夠模仿真實人物的聲音或創造完全虛構的聲音。這項技術可以應用於創建假冒的語音訊息、音訊內容，甚至進行語音合成來欺騙聽眾。例如：詐騙者可能使用此技術來製作偽造的電話錄音，以誤導目標或達成詐騙目的。
 
+description_en: |
+  Use speech synthesis technology to imitate the voice of a real person, or to create an entirely fictional voice. This can be used to produce impersonated voice messages or audio content.
+
+  The Create AI-Generated Audio technique uses speech synthesis and deep learning algorithms, and can imitate the voice of a real person or create an entirely fictional voice. This technique can be applied to creating impersonated voice messages and audio content, and even to performing speech synthesis to deceive listeners. For example: fraudsters may use this technique to produce forged telephone recordings in order to mislead the target or achieve a fraud purpose.
+
 permissions: []
 platforms: []
 tools: []
-mitigations: []
+mitigations:
+  - id: M0001
+    description: "交叉比對可靠來源並利用查核平台，可驗證偽造的影音內容。"
+    description_en: "Cross-checking reliable sources and using verification platforms can validate forged audio or video."
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0001.007
+      description: "偵測人工智慧合成語音的痕跡。"
 
 external_references: []

@@ -2,18 +2,30 @@
 type: technique
 id: T0038
 name: 持續互動
+name_en: "Maintain Ongoing Interaction"
 tactic_id: TA0007
 description: |
   保持與受害者的長期聯繫，增強信任並逐步榨取受害者的資源。
 
-  這種技術通常出現在投資顧問詐騙、愛情交友詐騙等手法中，詐騙者會透過精心設計的話術與情境，使受害者產生依賴感或情感上的投入，因而達到最大化犯罪所得的目的。
+  這種技術通常出現在投資顧問詐騙、愛情交友詐騙等手法中，詐騙者會透過精心設計的話術與情境，持續提出要求，以取得更多金錢或資料。
+
+description_en: |
+  Maintain long-term contact with victims, strengthen trust, and gradually extract victims' resources.
+
+  This technique usually appears in techniques such as investment advisor fraud and romance fraud. Fraudsters use carefully designed scripts and scenarios to keep making requests and obtain more money or data.
 
 permissions: []
 platforms: []
 tools: []
-mitigations: []
+mitigations:
+  - id: M0006
+    description: "長時間持續互動時，防詐教育可提醒中斷並查證。"
+    description_en: "During prolonged interaction, anti-fraud education can prompt stopping and verifying."
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0002.004
+      description: "偵測異常頻繁的互動。"
 
 external_references: []

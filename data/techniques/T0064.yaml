@@ -1,0 +1,40 @@
+---
+type: technique
+id: T0064
+name: 要求螢幕分享或遠端操控
+name_en: "Request Screen Sharing or Remote Control"
+tactic_id: TA0005
+description: |
+  詐騙者要求受害者開啟螢幕分享、畫面同步或遠端協助功能，以便觀看或指導受害者操作裝置。
+
+  詐騙者通常先以客服、買家、賣家或機構人員身分取得信任，再以核對資料、排除交易異常或完成驗證為由，要求受害者分享螢幕。分享期間，詐騙者可以看到帳號、餘額、驗證碼與操作步驟，並即時下達下一步指令。
+
+  此手法的重點是取得即時畫面與操作過程，不一定等於已經取得帳號或設備的完整存取權。
+
+description_en: |
+  Fraudsters require victims to turn on screen sharing, screen synchronization, or remote-assistance features, so that they can watch or guide the victims' operation of a device.
+
+  Fraudsters usually first obtain trust as customer service staff, a buyer, a seller, or institutional personnel, then require victims to share the screen on the pretext of checking data, resolving a transaction anomaly, or completing verification. During sharing, fraudsters can see accounts, balances, verification codes, and operation steps, and issue the next instruction in real time.
+
+  The focus of this technique is obtaining a real-time view and the operation process; it does not necessarily mean that full access to an account or device has already been obtained.
+
+permissions: []
+platforms: []
+tools: []
+mitigations:
+  - id: M0006
+    description: "防詐教育可提升對要求分享螢幕或遠端協助的辨識能力。"
+    description_en: >-
+      Anti-fraud education improves recognition of requests to share a
+      screen or allow remote assistance.
+  - id: M0012
+    description: "不要在通話中開啟螢幕分享，並檢查帳號安全設定。"
+    description_en: "Do not turn on screen sharing during a call, and review account security settings."
+detection:
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0001.012
+      description: "比對要求分享螢幕或遠端操控的常見話術。"
+
+external_references: []

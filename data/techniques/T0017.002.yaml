@@ -1,19 +1,33 @@
 ---
 type: technique
 id: T0017.002
-name: 利用感情脆弱
+name: 建立情感依附
+name_en: "Cultivate Emotional Attachment"
 tactic_id: TA0004
 description: |
-  詐騙者會針對受害者在情感上的需求與脆弱處進行詐騙活動，通常以陪伴、關懷、傾聽等手法長時間經營關係。常見的話術例如：「想跟你一起規劃未來」、「我真的把你當家人」、「你是我唯一可以依靠的人」等，藉由細膩的互動逐步取得信任，讓受害者卸下戒心。
+  詐騙者通常以陪伴、關懷、傾聽等手法長時間經營關係。常見的話術例如：「想跟你一起規劃未來」、「我真的把你當家人」、「你是我唯一可以依靠的人」等，藉由細膩的互動逐步取得信任，再提出金錢或資料要求。
 
-  這類手法常見於交友軟體、社群媒體的虛假帳號、或冒充親友、親密關係的求助等情境。例如：詐騙者經過一段「關係培養」、「深度聊天」後，以緊急理由（利如：見面、生病、意外或臨時困難等）要求匯款、協助，或誘導受害者提供機敏個人資料、提供驗證碼等。受害者往往在感情與同理心驅使下，毫無警覺而順從指示。
+  這類手法常見於交友軟體、社群媒體的虛假帳號、或冒充親友、親密關係的求助等情境。例如：詐騙者經過一段「關係培養」、「深度聊天」後，以緊急理由（例如：見面、生病、意外或臨時困難等）要求匯款、協助，或誘導受害者提供機敏個人資料、提供驗證碼等。
+
+description_en: |
+  Fraudsters usually cultivate the relationship over a long period through companionship, care, and listening. Common scripts include: "I want to plan the future with you", "I truly treat you as family", "you are the only person I can rely on", using delicate interaction to gradually obtain trust and then make requests.
+
+  This type of technique is commonly seen on dating apps, fake accounts on social media, or situations such as impersonating relatives, friends, or intimate partners seeking help. For example: after a period of "relationship cultivation" and "in-depth chat", the fraudster, citing an urgent reason (for example: meeting, illness, accident, or temporary difficulty), requests a remittance or assistance, or induces the victim to provide sensitive personal data or a verification code.
 
 permissions: []
 platforms: []
-tools: []
-mitigations: []
+tools:
+  - id: TL0031
+    description: "可用於分析對話中的親暱與操控性用語。"
+mitigations:
+  - id: M0006
+    description: "利用愛與隸屬時，防詐教育可提醒查證對方身分。"
+    description_en: "When love and belonging are exploited, anti-fraud education can prompt identity checks."
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0002.005
+      description: "辨識對話初期過度親密的用語。"
 
 external_references: []

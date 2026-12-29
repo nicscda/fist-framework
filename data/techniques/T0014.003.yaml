@@ -2,18 +2,29 @@
 type: technique
 id: T0014.003
 name: 使用即時通訊軟體
+name_en: "Use Instant Messaging Apps"
 tactic_id: TA0003
 description: |
   使用即時通訊軟體與受害者建立聯繫，進一步實施詐騙活動，提高成功機會。
 
-  此技術利用即時通訊軟體（例如：Line、WeChat 或 Telegram 等）與受害者建立進一步互動，以達到詐騙目的。詐騙者會偽裝成受害者熟悉或可信賴的人（例如：朋友、家人、公司同事或投顧老師），並藉由即時性溝通方式誘導受害者相信其身分的真實性，從而減少受害者的懷疑。此過程可以利用快速回覆和主動應對來增加信任感，並誘使受害者提供敏感資訊（例如：銀行密碼或帳戶詳細資訊）或直接進行金錢轉移。
+  此技術利用即時通訊軟體（例如：Line、WeChat 或 Telegram 等）與受害者建立進一步互動，以達到詐騙目的。詐騙者會偽裝成受害者熟悉或可信賴的人（例如：朋友、家人、公司同事或投顧老師），並藉由即時性溝通方式誘導受害者相信其身分的真實性，使對方把對話當成可信來源。此過程可以利用快速回覆和主動應對來增加信任感，並誘使受害者提供敏感資訊（例如：銀行密碼或帳戶詳細資訊）或直接進行金錢轉移。
 
-  這種方法還可能包括「線上轉線下」的進一步操作，使追蹤和取證更加困難。詐騙者可能會約受害者見面，或使用虛擬號碼、虛擬專用網路（VPN）等技術以隱藏真實位置，進一步降低受害者警覺並增加追緝難度。
+  這種方法還可能包括「線上轉線下」的進一步操作，使追蹤和取證更加困難。詐騙者可能會約受害者見面，或使用虛擬號碼、虛擬專用網路（VPN）等技術以隱藏真實位置，並增加追緝難度。
+
+description_en: |
+  Use instant messaging apps to establish contact with victims, further carry out fraud operations, and increase the chance of success.
+
+  This technique uses instant messaging apps (for example: Line, WeChat, or Telegram) to establish further interaction with victims in order to achieve a fraud purpose. Fraudsters disguise themselves as people the victim is familiar with or trusts (for example: friends, family, company colleagues, or investment advisors), and use real-time communication to induce victims to believe the authenticity of their identity, so that the other party treats the conversation as coming from a trusted source. This process can use quick replies and proactive responses to increase a sense of trust, and induce victims to provide sensitive information (for example: bank passwords or account details) or directly transfer money.
+
+  This method may also include further "online-to-offline" operations, making tracking and evidence collection more difficult. Fraudsters may arrange to meet victims, or use techniques such as virtual numbers and virtual private networks (VPN) to hide their true location, and increase the difficulty of pursuit.
 
 permissions: []
 platforms: []
 tools: []
-mitigations: []
+mitigations:
+  - id: M0007
+    description: "被要求加入通訊軟體帳號或群組時，可先查詢該帳號是否曾被通報。"
+    description_en: "When asked to add a messaging account or join a group, first check whether the account has been reported."
 detection:
   description:
   components: []

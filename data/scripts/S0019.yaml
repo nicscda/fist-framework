@@ -1,0 +1,79 @@
+type: script
+id: S0019
+name: 六合彩詐騙
+name_en: Lottery Tip Fraud
+family_id: benefit_inducement
+family_name: 利益誘導類
+family_name_en: Benefit inducement
+category_id: UNEXPECTED_MONEY
+category_secondary: INVESTMENT
+case_types:
+  - 六合彩詐騙
+case_types_en:
+  - Lottery fraud
+description: 清華大學團隊的 22 套劇本之一：六合彩詐騙。階段依序描述詐騙者的接觸、操作與取財步驟，並對應現行手法編號。
+description_en:
+  "One of the 22 scripts from the NTHU team: Lottery Tip Fraud. Stages describe,
+  in order, how the fraudster makes contact, operates, and takes property, and map those steps
+  to current technique IDs."
+stages:
+  - id: S0019.01
+    title: 以彩券內線消息吸引私訊
+    title_en: Attract private messages with lottery tips
+    description: 詐騙者在社群建立假帳號，聲稱有彩券內部消息，並稱入會可提供中獎資訊。
+    description_en:
+      The fraudster creates fake social-media accounts, claims to have lottery
+      inside information, and says membership brings winning numbers.
+    techniques:
+      - T0009.003
+      - T0062.001
+      - T0014.004
+      - T0017.001
+      - T0026
+  - id: S0019.02
+    title: 要求付費入群並以押金名義匯款
+    title_en: Charge for group entry and demand a deposit
+    description: 詐騙者要求付費加入通訊群組，並用假帳號營造討論熱絡，再以押金等名義要求匯款。
+    description_en:
+      The fraudster charges for entry to a messaging group, uses fake accounts
+      to fake lively discussion, and then demands transfers as a deposit or similar fee.
+    techniques:
+      - T0062.001
+      - T0014.003
+      - T0017
+      - T0017.001
+      - T0017.004
+      - T0024
+      - T0026
+      - T0030
+      - T0033
+      - T0034
+      - T0034.002
+      - T0049.006
+  - id: S0019.03
+    title: 以兌獎後退費為由要求加碼
+    title_en: Demand larger stakes with a refund promise
+    description: 詐騙者以兌獎後會退費為由，要求加碼押注。
+    description_en: The fraudster promises a refund after a prize claim and demands larger stakes.
+    techniques:
+      - T0062.001
+      - T0017
+      - T0017.001
+      - T0033
+      - T0034.001
+      - T0038
+  - id: S0019.04
+    title: 察覺異常後中斷聯繫
+    title_en: Stop contact after suspicion arises
+    description: 詐騙者在異常被察覺後中斷聯繫。
+    description_en: The fraudster stops contact after the irregularity is noticed.
+    techniques:
+      - T0047
+      - T0048
+      - T0048.004
+      - T0049
+      - T0050
+external_references:
+  - source_name: 清華大學團隊
+    description: 22 套詐騙劇本
+    description_en: Twenty-two fraud scripts

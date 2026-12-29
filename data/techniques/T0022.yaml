@@ -2,6 +2,7 @@
 type: technique
 id: T0022
 name: 邀請瀏覽網站
+name_en: "Invite Victims to Browse Websites"
 tactic_id: TA0005
 description: |
   詐騙者誘導受害者瀏覽特定網站，網站通常模仿正常的金融、投資或交易平台，以高度擬真的介面和內容吸引使用者，並誘導其進行進一步的互動。
@@ -10,12 +11,30 @@ description: |
 
   網站本身可能設置多層次的詐騙機制，包括要求使用者註冊、提供個人資訊，或直接誘導進行假的金融交易。
 
+description_en: |
+  Fraudsters induce victims to browse specific websites. The websites usually imitate normal financial, investment, or trading platforms, attract users with highly realistic interfaces and content, and induce them to carry out further interaction.
+
+  The design purpose of such websites is to establish initial trust. They usually display fictional investment success cases, customer testimonials, and market analysis that appears professional. Fraudsters guide targets to visit these websites through various channels, for example: placing advertisements on social media platforms, sending via instant messaging apps, mass emails, or SMS bombing.
+
+  The website itself may set up multi-layer fraud mechanisms, including requiring users to register, provide personal information, or directly inducing fake financial transactions.
+
 permissions: []
 platforms: []
-tools: []
-mitigations: []
+tools:
+  - id: TL0032
+    description: "可用於查詢連結是否為已知釣魚網站。"
+mitigations:
+  - id: M0002
+    description: "檢查網址結構、相似域名與網站註冊資訊，可辨識詐騙或釣魚網站。"
+    description_en: "Checking URL structure, lookalike domains, and site registration can identify scam or phishing sites."
+  - id: M0007
+    description: "加權後此手法常伴隨後續通訊軟體聯繫，可先查詢可疑帳號。"
+    description_en: "This technique often continues on messaging apps; suspicious accounts can be checked first."
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0003.001
+      description: "分析網域註冊資訊與是否涉及已知惡意活動。"
 
 external_references: []

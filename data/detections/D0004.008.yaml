@@ -1,6 +1,7 @@
 type: component
 id: D0004.008
 name: 虛擬貨幣追蹤
+name_en: "Cryptocurrency Tracing"
 description: |
   偵測詐騙者利用虛擬貨幣進行資金隱匿的行為，例如：使用多重錢包轉移、混幣服務（例如：Tornado Cash）或跨鏈洗錢等手法。
 
@@ -13,6 +14,19 @@ description: |
   - 交易所 KYC 交叉驗證
 
     例如：同一 IP 綁定多個匿名錢包。
+
+description_en: |
+  Detect behavior in which fraudsters use cryptocurrency to conceal funds, for example: methods such as transfers using multiple wallets, mixing services (for example: Tornado Cash), or cross-chain money laundering.
+
+  Detection methods:
+
+  - On-chain tracing tools
+
+    For example: Chainalysis Reactor tracing mixing services.
+
+  - Exchange KYC cross-verification
+
+    For example: the same IP bound to multiple anonymous wallets.
 
 external_references:
   - source_name: FIST

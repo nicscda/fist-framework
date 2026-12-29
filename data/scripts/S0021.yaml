@@ -1,0 +1,50 @@
+type: script
+id: S0021
+name: 假快遞詐騙
+name_en: Fake Courier Fraud
+family_id: transaction_fraud
+family_name: 交易欺詐類
+family_name_en: Transaction fraud
+category_id: PRODUCT_AND_SERVICE
+category_secondary: null
+case_types:
+  - 假快遞詐騙
+case_types_en:
+  - Fake courier fraud
+description: 清華大學團隊的 22 套劇本之一：假快遞詐騙。階段依序描述詐騙者的接觸、操作與取財步驟，並對應現行手法編號。
+description_en:
+  "One of the 22 scripts from the NTHU team: Fake Courier Fraud. Stages describe,
+  in order, how the fraudster makes contact, operates, and takes property, and map those steps
+  to current technique IDs."
+stages:
+  - id: S0021.01
+    title: 寄送未訂購的廉價商品
+    title_en: Send unordered cheap goods
+    description: 詐騙者使用快遞或超商物流，把廉價劣質商品寄給不特定收件人。
+    description_en:
+      The fraudster uses courier or convenience-store logistics to send cheap,
+      poor-quality goods to unspecified recipients.
+    techniques:
+      - T0009.011
+      - T0016.001
+      - T0034
+      - T0034.001
+      - T0034.002
+  - id: S0021.02
+    title: 以貨到付款收取費用
+    title_en: Collect cash on delivery
+    description: 詐騙者在商品送達後，透過物流向不知情的收件人收取貨到付款費用。
+    description_en:
+      After delivery, the fraudster collects cash-on-delivery payment from the
+      unaware recipient through the logistics channel.
+    techniques:
+      - T0009.009
+      - T0062
+      - T0011
+      - T0034
+      - T0034.001
+      - T0034.002
+external_references:
+  - source_name: 清華大學團隊
+    description: 22 套詐騙劇本
+    description_en: Twenty-two fraud scripts

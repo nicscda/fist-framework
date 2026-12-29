@@ -17,166 +17,200 @@
 "_reliability_F": "reliability cannot be judged"
 
 # Common terms
-"id":
-"name":
-"summary":
-"types":
-"version":
-"total":
+"id": "ID"
+"name": "Name"
+"summary": "Summary"
+"types": "Types"
+"version": "Version"
+"total": "Total"
 
 # Navigation and UI
-"home":
-"contact us":
-"back to list":
-"copyright":
-"maintainers":
+"home": "Home"
+"contact us": "Contact Us"
+"back to list": "Back to List"
+"copyright": "Copyright"
+"maintainers": "Maintainers"
 
 # Site content
-"current version":
-"Download SIX bundle":
-"matrix":
-"Tactics, Techniques, and Procedures":
-"page not found":
-"the requested page could not be found.":
-"no data found":
-"deprecation warning":
-"references":
+"current version": "Current Version"
+"Download STIX bundle": "Download STIX Bundle"
+"matrix": "Matrix"
+"Tactics, Techniques, and Procedures": "Tactics, Techniques, and Procedures"
+"page not found": "Page Not Found"
+"the requested page could not be found.": "The requested page could not be found."
+"no data found": "No Data Found"
+"deprecation warning": "Deprecated"
+"references": "References"
 
 # Framework terms (scopes and singular forms)
-"phases":
-"phase":
-"tactics":
-"tactic":
-"techniques":
-"technique":
-"mitigations":
-"mitigation":
-"detections":
-"detection":
-"tools":
-"tool":
-"notes":
-"note":
-"contributors":
-"contributor":
-"sources":
-"source":
-"components":
-"component":
+"phases": "Phases"
+"phase": "Phase"
+"tactics": "Tactics"
+"tactic": "Tactic"
+"techniques": "Techniques"
+"technique": "Technique"
+"mitigations": "Mitigations"
+"mitigation": "Mitigation"
+"detections": "Detections"
+"detection": "Detection"
+"tools": "Tools"
+"tool": "Tool"
+"notes": "Notes"
+"note": "Note"
+"contributors": "Contributors"
+"contributor": "Contributor"
+"categories": "Fraud types"
+"category": "Fraud type"
+"scripts": "Scripts"
+"script": "Script"
+"evidence": "Data and methods"
+"sources": "Sources"
+"source": "Source"
+"components": "Components"
+"component": "Component"
 
 # Record metadata
-"created":
-"last modified":
+"created": "Created"
+"last modified": "Last Modified"
 
 # Hierarchical labels
-"top-level entries":
-"child entries":
-"top-level techniques":
-"sub-techniques":
+"top-level entries": "Top-Level Entries"
+"child entries": "Child Entries"
+"top-level techniques": "Top-Level Techniques"
+"sub-techniques": "Sub-Techniques"
 
 # Technique/record attributes
-"belongs to phase":
-"parent technique":
-"platforms":
-"permissions":
-"collection layers":
-"detection components":
-"associated tactics":
-"associated techniques":
+"belongs to phase": "Belongs to Phase"
+"parent technique": "Parent Technique"
+"platforms": "Platforms"
+"permissions": "Permissions"
+"collection layers": "Collection Layers"
+"detection components": "Detection Components"
+"associated tactics": "Associated Tactics"
+"associated techniques": "Associated Techniques"
 
 # Related sections
-"related phases":
-"related tactics":
-"related techniques":
-"related mitigations":
-"related detections":
-"related tools":
+"related phases": "Related Phases"
+"related tactics": "Related Tactics"
+"related techniques": "Related Techniques"
+"related mitigations": "Related Mitigations"
+"related detections": "Related Detections"
+"related tools": "Related Tools"
+"inclusion": "Inclusion"
+"exclusion": "Exclusion"
+"judgment order": "Judgment order"
+"share": "Share"
+"stages": "Stages"
+"appearance rate": "Appearance rate"
+"no evidence in this data": "No evidence in this data"
+"case evidence": "Case evidence"
+"subset cases": "Subset cases"
+"weighted estimate": "Weighted estimate"
+"technique evidence": "Technique case evidence"
+"category distribution": "Nine-category distribution"
+"lookup share": "Lookup estimated share"
+"model share": "Model estimated share"
+"estimated share": "estimate"
+"lookup subset cases": "Lookup subset cases"
+"model subset cases": "Model subset cases"
+"lookup weighted cases": "Lookup weighted estimate"
+"model weighted cases": "Model weighted estimate"
+"estimated share note": "Shares are weighted estimates that use each case type's actual count in the 53,544-case source. Subset counts are unweighted sample counts and are shown only as supporting figures."
+"appearance rate denominator": "Appearance-rate denominator (subset cases of this type)"
+"coverage denominator note": "Coverage and stage appearance rates are within-type subset rates. The denominator is that type's subset count, without weighting."
+"family category": "Five families and nine categories"
+"secondary category": "Secondary category"
+"family": "Family"
+"case types": "Case types"
+"appears in scripts": "Appears in scripts"
+"script coverage": "Script coverage"
+"coverage": "Coverage"
 
 # Contributor attributes
-"identity class":
-"individual":
-"organization":
-"firstname":
-"lastname":
-"roles":
-"sectors":
-"reliability":
-"contact information":
+"identity class": "Identity Class"
+"individual": "Individual"
+"organization": "Organization"
+"firstname": "First Name"
+"lastname": "Last Name"
+"roles": "Roles"
+"sectors": "Sectors"
+"reliability": "Reliability"
+"contact information": "Contact Information"
 
 # Organization types (vocabulary)
-"constituent":
-"csirt":
-"other":
-"partner":
-"vendor":
+"constituent": "Constituent"
+"csirt": "CSIRT"
+"other": "Other"
+"partner": "Partner"
+"vendor": "Vendor"
 
 # Collection layers (vocabulary)
-"cloud-control-plane":
-"container":
-"host":
-"network":
-"OSINT":
+"cloud-control-plane": "Cloud Control Plane"
+"container": "Container"
+"host": "Host"
+"network": "Network"
+"OSINT": "OSINT"
 
 # Note types (vocabulary)
-"analysis":
-"assessment":
-"external":
-"feedback":
-"internal":
+"analysis": "Analysis"
+"assessment": "Assessment"
+"external": "External"
+"feedback": "Feedback"
+"internal": "Internal"
 
 # Platforms (vocabulary)
-"android":
-"linux":
-"macos":
-"windows":
+"android": "Android"
+"linux": "Linux"
+"macos": "macOS"
+"windows": "Windows"
 
 # Permissions (vocabulary)
-"Administrator":
-"root":
-"User":
+"Administrator": "Administrator"
+"root": "Root"
+"User": "User"
 
 # Tool types (vocabulary)
-"denial-of-service":
-"exploitation":
-"information-gathering":
-"network-capture":
-"credential-exploitation":
-"remote-access":
-"vulnerability-scanning":
-"unknown":
+"denial-of-service": "Denial of Service"
+"exploitation": "Exploitation"
+"information-gathering": "Information Gathering"
+"network-capture": "Network Capture"
+"credential-exploitation": "Credential Exploitation"
+"remote-access": "Remote Access"
+"vulnerability-scanning": "Vulnerability Scanning"
+"unknown": "Unknown"
 
 # Industry sectors (vocabulary)
-"agriculture":
-"aerospace":
-"automotive":
-"chemical":
-"commercial":
-"communications":
-"construction":
-"defense":
-"education":
-"energy":
-"entertainment":
-"financial-services":
-"government":
-"emergency-services":
-"government-national":
-"government-regional":
-"government-local":
-"government-public-services":
-"healthcare":
-"hospitality-leisure":
-"infrastructure":
-"dams":
-"nuclear":
-"water":
-"insurance":
-"manufacturing":
-"mining":
-"non-profit":
-"pharmaceuticals":
-"retail":
-"technology":
-"telecommunications":
-"transportation":
-"utilities":
+"agriculture": "Agriculture"
+"aerospace": "Aerospace"
+"automotive": "Automotive"
+"chemical": "Chemical"
+"commercial": "Commercial"
+"communications": "Communications"
+"construction": "Construction"
+"defense": "Defense"
+"education": "Education"
+"energy": "Energy"
+"entertainment": "Entertainment"
+"financial-services": "Financial Services"
+"government": "Government"
+"emergency-services": "Emergency Services"
+"government-national": "National Government"
+"government-regional": "Regional Government"
+"government-local": "Local Government"
+"government-public-services": "Government Public Services"
+"healthcare": "Healthcare"
+"hospitality-leisure": "Hospitality and Leisure"
+"infrastructure": "Infrastructure"
+"dams": "Dams"
+"nuclear": "Nuclear"
+"water": "Water"
+"insurance": "Insurance"
+"manufacturing": "Manufacturing"
+"mining": "Mining"
+"non-profit": "Non-Profit"
+"pharmaceuticals": "Pharmaceuticals"
+"retail": "Retail"
+"technology": "Technology"
+"telecommunications": "Telecommunications"
+"transportation": "Transportation"
+"utilities": "Utilities"

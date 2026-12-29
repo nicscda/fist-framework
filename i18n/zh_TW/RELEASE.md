@@ -1,154 +1,161 @@
-# 發布 SOP
+# 發布流程
 
 [![English](https://img.shields.io/badge/lang-English-blue)](/i18n/en_US/RELEASE.md)
 [![繁體中文](https://img.shields.io/badge/lang-繁體中文-red)](/i18n/zh_TW/RELEASE.md)
 
-這份文件說明：從 dev 改完東西，到公開倉庫 `fist-framework` 出現新的 GitHub Release 與文件站，中間要按哪些按鈕。預設讀者已經讀過 [開發手冊](/i18n/zh_TW/HANDBOOK.md)。
+這份文件說明如何把開發倉庫的變更發布到公開倉庫。日常開發見 [開發手冊](/i18n/zh_TW/HANDBOOK.md)。
 
-> [!IMPORTANT]
-> 合進 `fist-framework-dev` 的 `main` **不會**自動更新 public。一定要有人在 GitHub Actions 手動跑 **Asset Sync**。
+合進 `fist-framework-dev` 的 `main` 不會自動更新 `fist-framework`。必須有人在開發倉庫手動執行 **Asset Sync**。
 
-## 先搞清楚兩條版本線
+## 兩條版本線
 
-| | dev（`fist-framework-dev`） | public（`fist-framework`） |
+| | 開發倉庫 `fist-framework-dev` | 公開倉庫 `fist-framework` |
 | --- | --- | --- |
-| 誰在升版 | 合進 `main` 後，release-please 自動開 PR | Asset Sync 推進去的那筆 commit，再由 public 自己的 release-please 開 PR |
-| 目前量級 | `0.0.x`（內部開發） | `1.x.x`（對外穩定版） |
-| 網站 | 內部 Pages（推測 `…/fist-framework-dev`） | 正式 Pages（推測 `…/fist-framework`） |
+| 用途 | 內部開發 | 對外發布 |
+| 目前版號 | 看開發倉庫 `.github/release-please/.release-please-manifest.json` | 看公開倉庫同一路徑的 manifest |
+| 誰升版 | 合進 `main` 後，release-please 開 PR | Asset Sync 寫入的 `Release-As`，再由公開倉庫的 release-please 開 PR |
+| 文件站 | 目前不能當成公開閱讀入口 | <https://nicscda.github.io/fist-framework/> |
 
-兩邊的 `.github/release-please/.release-please-manifest.json` **不會**被同步覆蓋，所以版本號本來就該分開算。
+兩邊的 `.github/release-please/.release-please-manifest.json` 分開計算。同步時若公開倉庫已有這份 manifest，就不會覆蓋它。
 
-## 兩顆地雷（請先記住）
+公開版號由 Asset Sync 的 `release_as` 決定：
 
-### 雷 1：`build:` 不會讓 public 升版
+- 填 `X.Y.Z` 時，同步 commit 會加上 `Release-As: X.Y.Z`
+- 留 `-` 時，腳本讀公開倉庫目前的 manifest，把 patch 加 1
+- 不要在 commit 訊息裡自己寫 `Release-As`，腳本會拒絕
 
-Asset Sync 推到 public 的 commit 訊息會被 release-please 拿去算版本。
+同步用的 commit 訊息必須是 `feat:` 或 `fix:`，release-please 才會開新的發版 PR。`docs:`、`chore:`、`build:` 通常只更新檔案，不開新版。
 
-- `feat:` → 開 release PR，升 minor
-- `fix:` → 開 release PR，升 patch
-- `build:` / `chore:` / `docs:` → 多半**只更新檔案、不開新版**
+## 什麼變更算破壞性
 
-舊的 workflow 預設訊息是 `build: :bento: sync assets to production`，所以檔案過去了，public 仍停在 1.0.0。新的預設已改成 `feat: :rocket: sync framework assets to production`。
+下列變更會讓既有下游對不上，公開版應升主版號：
 
-### 雷 2：不要再讓腳本把版號寫成 `v1.0.0`
+- STIX 物件 id 改變
+- 自身參照的 `source_name` 改變
+- `phase_name` 或戰術 `x_mitre_shortname` 改變
+- 移除手法，或重新編號手法
+- `attack-pattern` 的 `name` 格式改變
+- 移除下游正在使用的自訂欄位
 
-舊邏輯：從 `v0.*` tag 同步時，一律寫 `Release-As: v1.0.0`。public 已經有 `v1.0.0` 了，再跑一次會撞 tag。
+只新增手法、補描述、補連結，通常不是破壞性變更。若下游把名稱或舊 id 當穩定鍵，仍應先看 [升級說明](/i18n/zh_TW/UPGRADING.md)。
 
-新邏輯：
+## 步驟
 
-- 檔案從哪裡來：GitHub Actions 頁面上 **Use workflow from** 選的那個 branch/tag。
-- public 要發幾點幾：表單的 **release_as**。這次請填 `1.0.2`。
-- 若 `release_as` 留 `-`，腳本會讀 public 的 manifest 然後 **patch + 1**。public 現在是 `1.0.0`，自動會得到 `1.0.1`，**不是** 1.0.2。要跳號就一定要手動填。
+### 1. 在開發倉庫合併
 
-## 標準流程
+1. 從最新 `main` 開分支，完成修改與本機驗證。
+2. 開 PR，通過檢查與審查後合併進 `main`。
+3. 確認這次要公開的資料已在開發倉庫的 `main`。
 
-下列步驟以「要把目前 dev 的資料發成 public **1.0.2**」為例。之後發 1.0.3 / 1.1.0 時，只改版號與 commit 前綴即可。
+本機建置：
 
-### 第 1 步：在 dev 做完並合進 `main`
+```sh
+uvx uv@0.12.1 run --frozen python3 -m src.cli build -R data --clean --output-dir out
+```
 
-**在哪裡：** GitHub → `fist-framework-dev`，或你的終端機。
+開發倉庫自己的 release-please 可能會再開內部發版 PR。這不是公開發布的必要條件。Asset Sync 從你選的 branch 或 tag 拷檔。
 
-1. 從最新 `main` 開分支，改 `data/` / `src/` / 文件。
-2. 本地建置檢查：`python -m src.cli build -R data --clean --output-dir out`
-3. 開 PR。標題用 `feat:` 或 `fix:`（見手冊）。
-4. 等 PR Check、Linter。非 draft 的 PR 會自動在 preview 站長出預覽頁；若 404，等幾分鐘再試。
-5. 有權限的人批准後合併（標題合格會 squash）。
+### 2. 觸發同步
 
-**檢查點**
+在 GitHub 網頁：
 
-- [ ] PR 已合進 `main`
-- [ ] `data/techniques/` 裡這次要公開的 ID 都在（1.0.2 應含 T0011.004–006、T0062 系列）
-- [ ] 不要只合在舊 tag `v0.0.13` 上：T0062 是後來才進 `main` 的
+1. 打開 `fist-framework-dev` → **Actions** → **Asset Sync** → **Run workflow**
+2. **Use workflow from** 選已含目前 `sync.yml` 的 ref，通常是 `main`
+3. 填寫輸入後執行
 
-### 第 2 步（可選）：發一個 dev 內部 release
+| 輸入 | 填什麼 |
+| --- | --- |
+| `target_repository` | `fist-framework` |
+| `co_authors` | 不需要就填 `-` |
+| `commit_message` | 預設 `feat: :rocket: sync framework assets to production`。必須符合 commit 訊息規則，且不要寫 `Release-As` |
+| `release_as` | 這次要發的公開版號，例如下一個主版號。留 `-` 則只把目前公開版的 patch 加 1 |
+| `action` | 先選 `sync` |
 
-**在哪裡：** GitHub → `fist-framework-dev`。
+終端機：
 
-push 到 `main` 之後，`release.yml` 會跑 release-please。若自上次 tag 以來有 `feat` / `fix` / breaking，bot 會開 `release-please--branches--main`。合了它，dev 會多一個 `v0.0.x` tag，並觸發內部 Pages 與（若已設定）PyPI。
+```sh
+gh workflow run sync.yml \
+  --repo nicscda/fist-framework \
+  --ref main \
+  -f target_repository=fist-framework \
+  -f co_authors=- \
+  -f commit_message='feat: :rocket: sync framework assets to production' \
+  -f release_as=X.Y.Z \
+  -f action=sync
+```
 
-**這一步不是 public 1.0.2 的必要條件。** Asset Sync 可以從 `main` 或任何 branch 拷檔，不必先有新的 dev tag。若你們想在內部也留一個對應里程碑，再合這顆 PR。
+把 `X.Y.Z` 換成這次要發的公開版號。這條指令會觸發 workflow，只有負責發布的人可以執行。
 
-**檢查點**
+同步成功後：
 
-- [ ] （可選）dev 出現新的 GitHub Release
-- [ ] 內部 Pages 看起來正常
+- 公開倉庫 `main` 應出現一筆同步 commit
+- commit footer 應有 `Release-As: X.Y.Z`
+- 此時通常還沒有新的 GitHub Release
 
-### 第 3 步：手動跑 Asset Sync（把檔案拷到 public）
+### 3. 檢查公開倉庫的發版 PR
 
-**在哪裡：** GitHub 網頁 → `fist-framework-dev` → **Actions** → **Asset Sync** → **Run workflow**。
+同步後，公開倉庫的 release-please 應開出標題類似 `chore(main): :bookmark: release X.Y.Z` 的 PR。
 
-表單請這樣填：
+合併前確認：
 
-| 欄位 | 填什麼 | 為什麼 |
-| --- | --- | --- |
-| Use workflow from | 已含新 `sync.yml` 的 ref（合進後選 `main`；尚未合併時用 `feature/1-0-2`） | GitHub 用「你選的這個 ref」上的 workflow 定義，也用它當檔案來源。選到舊 `main` 會跑到沒有 `release_as` 的舊腳本。 |
-| target_repository | `fist-framework` | 預設就是它 |
-| commit_message | 可留預設 `feat: :rocket: sync framework assets to production` | 必須是 `feat:` 或 `fix:`，不要改回 `build:` |
-| **release_as** | **`1.0.2`** | 寫進 commit footer `Release-As: 1.0.2`，強制 public 發這版，而不是 1.0.1 或 1.1.0 |
-| co_authors | 不需要就 `-` | 可填帳號或 `teams/fist-team` |
-| action | `sync` | 先拷檔，不要選 `release` |
+- CHANGELOG 與 `pyproject.toml` 的 version 是這次要發的版號
+- 這次要公開的資料檔已在公開倉庫
+- 若版號不是預期值，先不要合，回頭查同步 commit 的 `Release-As`
 
-按下 **Run workflow**，等綠勾。
+### 4. 合併發版 PR
 
-**檢查點**
+在公開倉庫合併該發版 PR。合併後應出現對應的 tag 與 GitHub Release。
 
-- [ ] Actions 成功
-- [ ] 到 `fist-framework` 的 `main` 看到一筆 bot commit（作者 `nicscda-action[bot]`）
-- [ ] commit 訊息主旨是 `feat:`，footer 有 `Release-As: 1.0.2`
-- [ ] 瀏覽 public 的 `data/techniques/`，看得到 T0062.yaml 等新檔
-- [ ] **還沒有** 新的 GitHub Release（那是下一步）
+### 5. 文件站部署
 
-`sync.yml` / `sync.sh` 不會被拷到 public，這是刻意的。CHANGELOG 與 public 的 release-please manifest 也不會被覆蓋。
+公開倉庫的 **Pages Build and Deploy** 在 Release 發布後執行，不是每一次 push 都跑。它會：
 
-### 第 4 步：在 public 合 release-please PR
+1. checkout 該 tag
+2. 建置資料與網站
+3. 把 `bundle.json` 上傳到該 Release
+4. 部署 GitHub Pages
 
-**在哪裡：** GitHub 網頁 → `fist-framework`。
+### 6. 發版後驗證
 
-1. 等不到一分鐘到數分鐘，bot 應開出標題類似 `chore(main): :bookmark: release 1.0.2` 的 PR，分支名 `release-please--branches--main`。
-2. 打開 PR，確認 CHANGELOG 與 `pyproject.toml` 的 version 是 **1.0.2**。若是 1.0.1 或 1.1.0，代表 `Release-As` 沒寫上或寫錯，**不要合**，先回頭查第 3 步的 commit footer。
-3. 合併方式二選一：
-   - 在該 PR 上按 Merge（squash）。
-   - 或再跑一次 Asset Sync，**action 改成 `release`**（用 admin 權限合，用來隱藏批准者）。其他欄位可保持不變。
+- [ ] 公開文件站看得到這次的版本號
+- [ ] 該 Release 可下載 `bundle.json`
+- [ ] 若這次改了物件 id，`docs/migration/stix-id-map.md` 仍可對上新舊 id
+- [ ] 中文頁與英文頁都能打開，沒有明顯缺頁
 
-**檢查點**
+## 同步會覆蓋哪些檔
 
-- [ ] PR 已合
-- [ ] `fist-framework` 出現 tag `v1.0.2`，以及浮動 tag `latest` / `v1` / `v1.0`（由 release.yml 更新）
-- [ ] GitHub Releases 頁面有 1.0.2
+`sync.sh` 會把開發倉庫的檔案同步到公開倉庫，並改寫部分文件與設定裡的倉庫名稱與 Pages 網址。
 
-### 第 5 步：等正式站部署
+不會同步的路徑：
 
-**在哪裡：** GitHub 網頁 → `fist-framework` → Actions → **Pages Build and Deploy**。
+- `.cursor/*`
+- `.github/**/preview.*`
+- `.github/**/sync.*`
+- `.github/copilot-instructions.md`
+- `.github/dependabot.yml`
+- `.github/scripts/_*`
+- `.vscode/*`
+- `CHANGELOG.md`
+- `CITATION.cff`
+- 公開倉庫若已有 `.github/release-please/.release-please-manifest.json`，也不覆蓋
 
-`deploy.yml` 的觸發條件是 **release published**，不是每一次 push。Release 一出現就會：
+因此公開倉庫的 CHANGELOG、CITATION 與版號清單會留在公開倉庫自己維護。
 
-1. 用 **該 tag**（不是最新 main 的未標記 commit）checkout
-2. `make locale build assemble` 後，把 `docs/_data/pages/bundle.json` 上傳到 Release
-3. 建 Jekyll 並部署 GitHub Pages
-
-**檢查點**
-
-- [ ] `Pages Build and Deploy` 成功
-- [ ] 打開正式站（推測 `https://nicscda.github.io/fist-framework`），能搜到 T0062 / T0011.004
-- [ ] Release 資產裡有 bundle 檔
-
-若頁面 404：先等幾分鐘；仍不行再看 Pages 設定與 workflow log。
-
-## 常見錯誤速查
+## 常見錯誤
 
 | 現象 | 可能原因 | 怎麼辦 |
 | --- | --- | --- |
-| public 檔案更新了，但沒有新 release | sync commit 用了 `build:` / `chore:` | 再 sync 一次，訊息改 `feat:` 或 `fix:`，並填 `release_as` |
-| release PR 寫 1.0.0 或警告 Duplicate tag | 舊腳本把 `v0.*` 映射成 1.0.0 | 確認跑的是含新 `sync.sh` 的 ref，且 `release_as=1.0.2` |
-| release PR 寫 1.0.1 | `release_as` 留了 `-`，腳本對 1.0.0 做 patch+1 | 不要合；用 `release_as=1.0.2` 再 sync |
-| release PR 寫 1.1.0 | 只有 `feat:`、沒有 `Release-As` footer | 同上，填 `release_as` |
-| 正式站沒有 T0062 | 從舊 tag `v0.0.13` 同步，檔案來源不含 #87 | Use workflow from 選 `main`（或含 T0062 的 branch） |
-| preview 404 | 剛開 PR，Pages 還沒建完 | 等；確認 PR 不是 draft，也不是 release-please / dependabot |
-| Asset Sync 權限失敗 | 缺少 GitHub App secrets `APP_ID` / `PRIVATE_KEY` | 找還有組織權限的人，不要把金鑰寫進 repo |
-| 想在 commit 訊息裡自己加 `Release-As` | 腳本會拒絕（避免跟表單衝突） | 用 `release_as` 欄位 |
+| 公開倉庫檔案更新了，但沒有新 Release | 同步 commit 用了 `docs:`、`chore:` 或 `build:` | 再同步一次，訊息改用 `feat:` 或 `fix:`，並填 `release_as` |
+| 發版 PR 的版號不是預期值 | `release_as` 留了 `-`，或填錯 | 不要合。用正確的 `release_as` 再同步 |
+| 同步失敗，提示 Duplicate tag | `release_as` 指到公開倉庫已存在的 tag | 改成尚未使用的版號 |
+| 同步失敗，提示 commit 訊息不符 | 訊息不符合 ruleset | 改成合格的 `feat:` 或 `fix:` 主旨 |
+| 同步失敗，提示不要在 footer 寫 `Release-As` | 把版號寫進了 `commit_message` | 版號只填 `release_as` |
+| 預覽頁 404 | PR 剛建立，或 PR 仍是 draft | 等部署完成。draft、release-please、dependabot 的 PR 不會建預覽 |
+| Asset Sync 權限失敗 | 缺少同步用的 App 憑證 | 請有組織權限的人處理。不要把金鑰寫進倉庫 |
+| 公開站沒有這次新增的資料 | **Use workflow from** 選到舊 ref | 改選已含該資料的 branch 或 tag |
 
-## 這次 1.0.2 特別要注意
+## PyPI
 
-- 內容以 **dev `main`（含 #87）** 為準，不要用 `v0.0.13` 當檔案來源。
-- public 跳過從未發過的 1.0.1，直接指定 **1.0.2**。
-- 先把含新 sync 腳本的 PR 合進 dev `main`，再跑 Asset Sync；或暫時在 **Use workflow from** 選 `feature/1-0-2`。
+公開倉庫目前沒有設定 PyPI 發佈憑證。`PyPI Publish` workflow 會在 Release 發布後執行，但最近幾次都失敗。套件預計改名後再恢復發佈。
+
+在恢復之前，不要把 PyPI 安裝當成可用的取得方式。請從原始碼使用，見 [套件說明](/i18n/zh_TW/src/README.md)。

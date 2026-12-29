@@ -1,15 +1,22 @@
 ---
 type: technique
 id: T0018.002
-name: 利用日常行為
+name: 利用日常活動或習慣操作
+name_en: "Exploit Everyday Activities or Habitual Operations"
 tactic_id: TA0004
 description: |
-  利用受害者的日常活動或習慣性行為（例如：固定繳費方式、常用的App 等），因無警覺性而受騙。
+  詐騙者把要求包裝成日常繳費、常用 App 操作或其他例行步驟，誘導受害者照做。
+
+description_en: |
+  Fraudsters package requests as everyday payments, commonly used app operations, or other routine steps, and induce victims to follow them.
 
 permissions: []
 platforms: []
 tools: []
-mitigations: []
+mitigations:
+  - id: M0006
+    description: "防詐教育可提升對常見詐騙話術與風險操作的辨識能力。"
+    description_en: "Anti-fraud education improves recognition of common scam scripts and risky operations."
 detection:
   description:
   components: []

@@ -18,7 +18,7 @@ class Item(BaseModel):
         title=_("data item").title(),
         extra="ignore",
         str_strip_whitespace=True,
-        str_max_length=1000,
+        str_max_length=4000,
         validate_assignment=True,
         frozen=True,
         coerce_numbers_to_str=True,
@@ -37,6 +37,17 @@ class Item(BaseModel):
         Field(
             title=_("description").title(),
             default=None,
+            max_length=1000,
+            json_schema_extra={"multiline": True},
+        ),
+    ]
+    description_en: Annotated[
+        str | None,
+        Field(
+            title=_("english description").title(),
+            default=None,
+            min_length=1,
+            max_length=4000,
             json_schema_extra={"multiline": True},
         ),
     ]
@@ -106,6 +117,15 @@ class Group(BaseModel, Generic[T]):
         Field(
             title=_("description").title(),
             default=None,
+            json_schema_extra={"multiline": True},
+        ),
+    ]
+    description_en: Annotated[
+        str | None,
+        Field(
+            title=_("english description").title(),
+            default=None,
+            min_length=1,
             json_schema_extra={"multiline": True},
         ),
     ]

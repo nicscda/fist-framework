@@ -1,6 +1,7 @@
 type: component
 id: D0001.011
 name: 語言結構
+name_en: "Language Structure"
 description: |
   檢測詐騙文本中「語言形式異常性」，透過語法、句法、詞彙組合等結構性分析，辨識非母語者或詐騙腳本的痕跡。例如：非常規語法、語氣矛盾、情感斷層等。
 
@@ -17,6 +18,23 @@ description: |
   - 情感斷層
 
     結合依存句法分析與風格遷移辨識技術。標註語句中情緒關鍵詞的位置，並檢查其在句法結構中的分布是否出現突變。
+
+description_en: |
+  Detect "anomalies in linguistic form" in fraud text, and through structural analysis of grammar, syntax, lexical combinations, and so on, identify traces of non-native speakers or fraud scripts. For example: unconventional grammar, tone contradictions, emotional breaks, and so on.
+
+  Detection methods:
+
+  - Unconventional grammar
+
+    Using dependency parsing techniques, the system checks whether the collocation between prepositions and verbs in sentences conforms to native-speaker logic.
+
+  - Tone contradictions
+
+    Use N-gram models to calculate the co-occurrence probability (co-occurrence) of colloquial and formal vocabulary.
+
+  - Emotional breaks
+
+    Combine dependency parsing with style transfer recognition techniques. Annotate the positions of emotion keywords in sentences, and check whether their distribution in the syntactic structure shows sudden changes.
 
 external_references:
   - source_name: FIST

@@ -1,0 +1,49 @@
+---
+type: technique
+id: T0063
+name: 以假交易驗證為由誘導操作
+name_en: "Induce Actions Under Fake Transaction Verification"
+tactic_id: TA0005
+description: |
+  詐騙者在買賣或金流情境中，謊稱交易失敗、訂單凍結、未完成實名認證或未開通金流服務，要求受害者依指示完成「驗證」。
+
+  常見做法是先以買家、賣家、物流或平台客服身分接觸，再提供連結或轉接其他聯絡人，要求受害者操作網路銀行、自動櫃員機、支付工具或提供一次性密碼。所謂驗證並不會完成真實交易，而是把資金或帳戶控制權導向詐騙者。
+
+  此手法與單純的假冒客服或邀請瀏覽網站不同：核心藉口是交易或金流尚未通過驗證，受害者以為自己正在排除障礙，而不是在付款或交付資料。
+
+description_en: |
+  In buying, selling, or payment scenarios, fraudsters falsely claim that a transaction failed, an order was frozen, real-name verification was not completed, or a payment service was not activated, and require victims to follow instructions to complete "verification".
+
+  A common approach is to first make contact as a buyer, seller, logistics provider, or platform customer service agent, then provide a link or transfer the victim to another contact, and require the victim to operate online banking, an ATM, a payment tool, or provide a one-time password. The so-called verification does not complete a real transaction; it directs funds or account control to the fraudster.
+
+  This technique differs from simple customer-service impersonation or inviting victims to browse a website: the core pretext is that the transaction or payment flow has not yet passed verification, so victims believe they are removing an obstacle rather than paying or handing over data.
+
+permissions: []
+platforms: []
+tools: []
+mitigations:
+  - id: M0001
+    description: "核對交易與金流通知是否來自官方管道，可識破假驗證藉口。"
+    description_en: >-
+      Checking whether transaction and payment notices come from official
+      channels can expose a fake verification pretext.
+  - id: M0004
+    description: "不要依對方指示提前操作網銀、ATM 或支付工具。"
+    description_en: >-
+      Do not operate online banking, an ATM, or a payment tool in advance
+      at the other party's instruction.
+  - id: M0008
+    description: "遇到要求驗證交易時，可撥打反詐騙諮詢專線查證。"
+    description_en: "When asked to verify a transaction, call the anti-fraud hotline to check."
+detection:
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0001.012
+      description: "比對以交易驗證為由的常見話術。"
+    - id: D0004.004
+      description: "檢查異常的支付或驗證操作管道。"
+    - id: D0004.007
+      description: "檢查驗證過程中出現的異常帳戶操作。"
+
+external_references: []

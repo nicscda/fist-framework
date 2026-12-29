@@ -1,0 +1,64 @@
+type: script
+id: S0005
+name: 假借銀行貸款詐騙
+name_en: Fake Bank Loan Fraud
+family_id: account_compromise
+family_name: 帳戶侵害類
+family_name_en: Account compromise
+category_id: PRODUCT_AND_SERVICE
+category_secondary: MONEY_MULES
+case_types:
+  - 假借銀行貸款詐財詐騙
+case_types_en:
+  - Fake bank loan fraud
+description: 清華大學團隊的 22 套劇本之一：假借銀行貸款詐騙。階段依序描述詐騙者的接觸、操作與取財步驟，並對應現行手法編號。
+description_en:
+  "One of the 22 scripts from the NTHU team: Fake Bank Loan Fraud. Stages
+  describe, in order, how the fraudster makes contact, operates, and takes property,
+  and map those steps to current technique IDs."
+stages:
+  - id: S0005.01
+    title: 以貸款名義接觸
+    title_en: Approach with a loan offer
+    description: 詐騙者製作假貸款文本，並以廣告或通訊軟體接觸需要資金的被害人。
+    description_en:
+      The fraudster creates fake loan scripts and approaches a victim
+      who needs funds through advertisements or messaging apps.
+    techniques:
+      - T0009.007
+      - T0014.001
+      - T0014.003
+  - id: S0005.02
+    title: 要求證件與帳戶資料
+    title_en: Demand identity documents and account details
+    description: 詐騙者以審核貸款為由，要求被害人提供身分證件、帳戶或金融工具。
+    description_en:
+      The fraudster uses loan review as the reason to demand identity
+      documents, an account, or financial instruments.
+    techniques:
+      - T0031
+      - T0030
+      - T0023
+  - id: S0005.03
+    title: 要求交卡、開通網銀或轉帳
+    title_en: Demand a card, online-banking access, or a transfer
+    description: 詐騙者以撥款、保證金或帳戶驗證為由，要求被害人交出金融卡、提供網銀存取權或轉帳。
+    description_en:
+      The fraudster uses disbursement, a deposit, or account verification
+      as the reason to demand a bank card, online-banking access, or a transfer.
+    techniques:
+      - T0035.002
+      - T0035.003
+      - T0033
+      - T0034.002
+external_references:
+  - source_name: 清華大學團隊
+    description: 22 套詐騙劇本
+    description_en: Twenty-two fraud scripts
+revision_note: 依 165 案件數據修訂
+revision_note_en: Revised from 165 case data
+revision_summary: 原劇本最後一階段一次列出過多手法，包含下載應用程式、邀約見面、要求保密等，比較像手法清單。改依假貸款類型常見步驟：假貸款文本與廣告接觸、要求證件與帳戶、再要求交卡或轉帳。
+revision_summary_en: "The source script's last stage listed too many techniques,
+  including app downloads, meeting requests, and secrecy demands, and read like a
+  technique inventory. Stages now follow the common fake-loan path: fake loan scripts
+  and ads, a demand for identity documents and accounts, then card handover or a transfer."

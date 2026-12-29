@@ -2,9 +2,13 @@
 type: technique
 id: T0048.005
 name: 變更駐地場所
+name_en: "Change Operating Locations"
 tactic_id: TA0008
 description: |
   詐騙者在犯罪後會迅速搬遷到新的地點，避免被追蹤或定位，例如：機房、水房或據點等。也可能選擇跨國搬遷，進一步增加執法機關追查的困難度。或者以狡兔三窟的手法，固定一段時間在不同地點更換。
+
+description_en: |
+  After committing a crime, fraudsters quickly relocate to a new location to avoid being tracked or located, for example: call centers, cash-out sites, or bases. They may also choose to relocate across borders, further increasing the difficulty of investigation by law enforcement agencies. Or they use a "crafty rabbit has three burrows" method, changing among different locations at fixed intervals.
 
 permissions: []
 platforms: []

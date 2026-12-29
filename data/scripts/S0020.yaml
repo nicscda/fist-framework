@@ -1,0 +1,66 @@
+type: script
+id: S0020
+name: 收購郵銀簿(電信門號)詐騙
+name_en: Buying Passbooks or Phone Numbers Fraud
+family_id: account_compromise
+family_name: 帳戶侵害類
+family_name_en: Account compromise
+category_id: MONEY_MULES
+category_secondary: null
+case_types:
+  - 收購郵銀簿(電信門號)詐騙
+case_types_en:
+  - Buying postal or bank passbooks (telecom numbers)
+description: 清華大學團隊的 22 套劇本之一：收購郵銀簿(電信門號)詐騙。階段依序描述詐騙者的接觸、操作與取財步驟，並對應現行手法編號。
+description_en:
+  "One of the 22 scripts from the NTHU team: Buying Passbooks or Phone Numbers
+  Fraud. Stages describe, in order, how the fraudster makes contact, operates, and takes property,
+  and map those steps to current technique IDs."
+stages:
+  - id: S0020.01
+    title: 刊登假貸款廣告
+    title_en: Post fake loan ads
+    description: 詐騙者在社群刊登假貸款廣告，吸引聯繫。
+    description_en:
+      The fraudster posts fake loan advertisements on social media to attract
+      contact.
+    techniques:
+      - T0009
+      - T0009.007
+      - T0014
+      - T0014.001
+      - T0014.004
+      - T0026
+  - id: S0020.02
+    title: 以申辦門號換取報酬為由蒐集門號
+    title_en: Collect phone numbers for a promised reward
+    description: 詐騙者謊稱申辦特定電信門號可換取高額報酬。
+    description_en:
+      The fraudster claims that applying for a named telecom number will earn
+      a large reward.
+    techniques:
+      - T0009
+      - T0009.005
+      - T0014
+      - T0014.001
+      - T0017
+      - T0017.001
+      - T0030
+      - T0033
+  - id: S0020.03
+    title: 取得 SIM 卡後失聯
+    title_en: Take the SIM card and stop contact
+    description: 詐騙者取得門號 SIM 卡後，未支付所稱酬勞即失聯。
+    description_en:
+      The fraudster takes the SIM card and stops contact without paying the promised
+      reward.
+    techniques:
+      - T0036.003
+      - T0047
+      - T0048
+      - T0049
+      - T0050
+external_references:
+  - source_name: 清華大學團隊
+    description: 22 套詐騙劇本
+    description_en: Twenty-two fraud scripts

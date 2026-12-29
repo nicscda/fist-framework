@@ -1,6 +1,7 @@
 type: component
 id: D0003.001
 name: 域名
+name_en: "Domain Names"
 description: |
   偵測詐騙者使用的網域名稱，分析其註冊資訊、使用情境及是否與已知惡意活動相關。
 
@@ -13,6 +14,19 @@ description: |
   - DNS 流量分析
 
     識別異常的網域生成模式，例如：透過網域生成演算法（Domain Generation Algorithm, DGA）產生隨機網域名稱。
+
+description_en: |
+  Detect domain names used by fraudsters, analyzing their registration information, usage context, and whether they are related to known malicious activity.
+
+  Detection methods:
+
+  - WHOIS data analysis
+
+    Look for suspicious features, for example: activation 1-7 days after registration, missing registrant information, DNS resolution time close to the registration date, and so on.
+
+  - DNS traffic analysis
+
+    Identify abnormal domain generation patterns, for example: random domain names generated through a domain generation algorithm (Domain Generation Algorithm, DGA).
 
 external_references:
   - source_name: FIST

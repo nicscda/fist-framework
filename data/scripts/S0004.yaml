@@ -1,0 +1,70 @@
+type: script
+id: S0004
+name: 釣魚連結詐騙
+name_en: Phishing Link Fraud
+family_id: account_compromise
+family_name: 帳戶侵害類
+family_name_en: Account compromise
+category_id: IMPERSONATION
+category_secondary: null
+case_types:
+  - 釣魚連結詐騙
+case_types_en:
+  - Phishing link fraud
+description: 清華大學團隊的 22 套劇本之一：釣魚連結詐騙。階段依序描述詐騙者的接觸、操作與取財步驟，並對應現行手法編號。
+description_en:
+  "One of the 22 scripts from the NTHU team: Phishing Link Fraud. Stages describe,
+  in order, how the fraudster makes contact, operates, and takes property, and map those steps
+  to current technique IDs."
+stages:
+  - id: S0004.01
+    title: 寄送假中獎郵件並導向假網站
+    title_en: Send a fake prize email to a fake site
+    description: 詐騙者假冒業者寄送電子郵件，以發票中獎為由誘使點入連結，並在假網站要求填寫兌獎資料。
+    description_en:
+      The fraudster impersonates a company, sends email claiming an invoice prize,
+      lures the recipient to a link, and asks for prize-claim details on a fake site.
+    techniques:
+      - T0009.003
+      - T0011.005
+      - T0012
+      - T0014.002
+      - T0017
+      - T0018
+      - T0020.002
+      - T0022
+      - T0031
+      - T0036.002
+  - id: S0004.02
+    title: 在假網站蒐集個資與卡號
+    title_en: Collect identity data and card numbers on the fake site
+    description: 詐騙者在假網站要求輸入個人資料與信用卡卡號。
+    description_en:
+      The fraudster asks for personal data and credit-card numbers on the fake
+      site.
+    techniques:
+      - T0030
+      - T0031
+      - T0035.002
+      - T0036
+  - id: S0004.03
+    title: 盜刷或盜用支付工具
+    title_en: Misuse the payment instrument
+    description: 詐騙者使用取得的卡號或帳戶資料進行盜刷或未經授權的支付。
+    description_en:
+      The fraudster uses the collected card or account data for unauthorized charges
+      or payments.
+    techniques:
+      - T0019.001
+      - T0019.002
+      - T0019.003
+      - T0034.002
+      - T0035
+      - T0035.001
+      - T0035.002
+      - T0035.003
+      - T0036.003
+external_references:
+  - source_name: 清華大學團隊
+    description: 22 套詐騙劇本
+    description_en: Twenty-two fraud scripts

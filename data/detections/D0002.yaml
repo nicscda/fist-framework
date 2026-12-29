@@ -1,6 +1,7 @@
 type: source
 id: D0002
 name: 個體與行為
+name_en: "Entities and Behavior"
 description: |
   個體與行為的偵測針對詐騙者在詐騙過程中使用的身分及其異常的行為模式。偵測的組件包含社群帳號、互動模式及現實實體等多個面向，主要分析詐騙者與正常社會的相異之處。
 
@@ -15,6 +16,21 @@ description: |
   - 現實實體
 
     詐騙者本人以假的身分、公司行號、商家地址（如與已知詐騙地址重複）、偽造營業登記證號碼等手法，與受害者實體接觸。
+
+description_en: |
+  Detection of entities and behavior targets the identities used by fraudsters in the fraud process and their abnormal behavior patterns. The components detected include multiple aspects such as social media accounts, interaction patterns, and Real-World Entities, and mainly analyze how fraudsters differ from normal society.
+
+  - Social media accounts
+
+    Target abnormal accounts used by fraudsters on social media, and detect them through behavior pattern analysis, construction of Social Relationship Graphs, group dynamics, and so on, to identify potential fraud activity. Detection methods cover features of Account Information, relationship graph analysis, and monitoring of changes in social groups, combined with techniques such as time-series analysis, NLP language models, and graph neural networks.
+
+  - Social interaction
+
+    Social interaction detection aims to analyze interaction behavior between accounts, such as comments, likes, and shares, to identify potential fraud activity. Fraudsters often increase visibility through abnormally frequent interaction, or use overly intimate scripts to quickly establish trust. In addition, fraudsters may also guide victims to move to other platforms to evade monitoring and tracing, or send large volumes of similar comments through different accounts to create fake popularity or promote fraud content. At the same time, fraudsters also use automated tools to perform batch operations, such as bot accounts automatically replying, publishing fraud advertisements, phishing links, and so on, to expand the scope of impact. Abnormal interaction behavior can be effectively detected through techniques such as time-series analysis, natural language processing (NLP), and behavior pattern detection.
+
+  - Real-World Entities
+
+    The fraudster personally makes physical contact with the victim using methods such as a fake identity, company or business, merchant address (for example, duplicating a known fraud address), or a forged business registration certificate number.
 
 platforms: []
 

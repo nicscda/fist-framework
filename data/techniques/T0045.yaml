@@ -2,11 +2,12 @@
 type: technique
 id: T0045
 name: 受害者加入詐騙活動
+name_en: "Recruit Victims into Fraud Operations"
 tactic_id: TA0007
 description: |
   詐騙者通過心理操控、利益誘惑或假冒合法活動，誘導被害者參與詐騙行為，使其成為整個詐騙操作鏈中的工具。
 
-  詐騙者經常利用被害者的信任、無知或經濟困境，以看似合法的工作或投資機會吸引他們參與詐騙活動。例如：宣稱需要「協助代收款項」或「協助推廣產品」，實際上卻是讓被害者在無意中幫助進行資金轉移、招攬更多受害者或散佈詐騙訊息。
+  詐騙者常以看似合法的工作或投資機會，吸引被害人參與後續的收款或轉帳。例如：宣稱需要「協助代收款項」或「協助推廣產品」，實際上卻是讓被害者在無意中幫助進行資金轉移、招攬更多受害者或散佈詐騙訊息。
 
   常見手段包括：
 
@@ -15,6 +16,19 @@ description: |
   - 透過假客服身份，誘導被害者充當客服代理，幫助聯繫其他受害者，完成詐騙行動。
 
   這種手法不僅使詐騙行動更具隱蔽性，也讓主要嫌疑人將風險分散到被害者身上，增加執法機關追蹤和取證的難度。許多被害者在意識到自己參與詐騙時，往往已深陷其中，無法輕易脫身。
+
+description_en: |
+  Fraudsters, through psychological manipulation, inducement of benefit, or impersonation of legitimate activities, induce victims to participate in fraud, making them tools in the entire fraud operation chain.
+
+  Fraudsters often use seemingly legitimate work or investment opportunities to draw victims into later collection or transfer steps. For example: claiming that "assistance in collecting payments" or "assistance in promoting products" is needed, when in fact victims unknowingly help carry out fund transfers, recruit more victims, or disseminate fraud messages.
+
+  Common means include:
+
+  - Impersonating representatives of legitimate companies, offering "simple work with high returns", for example: purchasing gift cards on behalf of others, transfer operations, or using one's own identity to open a bank account.
+  - Giving small monetary rewards, gradually cultivating victims' trust, and then requiring them to assist in larger-scale fraud operations.
+  - Through a fake customer service identity, inducing victims to act as customer service agents, helping to contact other victims and complete the fraud operation.
+
+  This technique not only makes fraud operations more concealed, but also allows the main suspects to shift risk onto victims, increasing the difficulty of tracking and evidence collection by law enforcement agencies. Many victims, when they realize they have participated in fraud, are often already deeply involved and cannot easily extricate themselves.
 
 permissions: []
 platforms: []

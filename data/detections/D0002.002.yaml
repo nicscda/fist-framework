@@ -1,6 +1,7 @@
 type: component
 id: D0002.002
 name: 社群關係圖譜
+name_en: "Social Relationship Graphs"
 description: |
   透過帳號之間的關聯性分析，發掘可能的詐騙組織網路。
 
@@ -13,6 +14,19 @@ description: |
   - 社群模組分析
 
     辨識高度緊密的小型帳號群，並檢測是否與已知詐騙組織網路相似。
+
+description_en: |
+  Through correlation analysis between accounts, uncover possible fraud organization networks.
+
+  Detection methods:
+
+  - Graph neural network (GNN) analysis of anomalous clusters
+
+    For example: frequent interaction between accounts that have no overlap or lack real social connections.
+
+  - Community module analysis
+
+    Identify small, highly tightly knit account groups, and detect whether they are similar to known fraud organization networks.
 
 external_references:
   - source_name: FIST

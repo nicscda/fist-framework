@@ -2,6 +2,7 @@
 type: phase
 id: P0003
 name: 接觸
+name_en: "Contact"
 description: |
   在詐騙活動的接觸階段，代表詐騙者已成功與受害者建立一定程度的信任與聯繫，下一步是通過層層引導讓受害者將財產、機敏資料或人身自由等，實際轉移到詐騙者的管理範圍，並持續將擴大詐騙的成果。
 
@@ -18,5 +19,22 @@ description: |
   - 擴大詐騙活動
 
     詐騙者可能引導受害者協助擴大詐騙規模，例如：推薦親友加入詐騙計劃，形成連鎖效應；引誘或強迫讓受害者參與詐騙行動，成為詐騙者的幫兇。
+
+description_en: |
+  In the Contact phase of a fraud operation, this means the fraudster has successfully established a certain degree of trust and connection with the victim. The next step is to guide the victim, layer by layer, so that property, sensitive data, or personal liberty and the like are actually transferred into the fraudster's control, and to continue expanding the results of the fraud.
+
+  Fraudsters may take the following actions:
+
+  - Provide specific instructions
+
+    Fraudsters provide victims with clear operational instructions so that victims gradually complete the steps required for the fraud, for example requiring them to download a specific application or visit a counterfeit website and perform seemingly normal operations (for example, logging in or registering), while in fact obtaining sensitive data; or, under the pretext of job recruitment, instructing victims to operate online banking or send financial instruments, and so on.
+
+  - Actually obtain the proceeds of fraud
+
+    The fraudster successfully obtains the victim's money, financial instruments, or sensitive information by fraud, or even restricts the victim's personal liberty, and further uses the victim's resources or actions.
+
+  - Expand the fraud operation
+
+    Fraudsters may guide victims to help expand the scale of the fraud, for example by recommending that relatives and friends join the fraud scheme, creating a chain effect; or lure or coerce victims into participating in fraud operations and becoming accomplices of the fraudsters.
 
 external_references: []

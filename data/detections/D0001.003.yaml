@@ -1,6 +1,7 @@
 type: component
 id: D0001.003
 name: 偽變造圖片
+name_en: "Forged or Altered Images"
 description: |
   透過影像編輯工具修改真實圖片，例如：拼接、變造細節，製造錯誤資訊以誤導受害者。例如：篡改交易紀錄以製造虛假的投資獲利。
 
@@ -13,6 +14,19 @@ description: |
   - EXIF 標籤元數據與內容矛盾分析
 
     例如：修改時間與光源方向衝突。
+
+description_en: |
+  Modify real images with image editing tools, for example: splicing, altering details, to create false information to mislead victims. For example: tampering with transaction records to create false investment profits.
+
+  Detection methods:
+
+  - Image forensics tools
+
+    For example: Forensically to detect copy traces.
+
+  - Analysis of contradictions between EXIF tag metadata and content
+
+    For example: modification time conflicting with light source direction.
 
 external_references:
   - source_name: FIST

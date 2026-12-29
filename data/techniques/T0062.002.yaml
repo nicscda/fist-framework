@@ -2,18 +2,33 @@
 type: technique
 id: T0062.002
 name: 製作假電話號碼（偽基地台、貓池）
+name_en: "Create Fake Phone Numbers (Fake Base Stations, SIM Boxes)"
 tactic_id: TA0002
 description: |
   詐騙者會使用可匿名、可替換或難以回溯的電話號碼與受害者建立聯繫，或用於註冊各式線上服務與通訊帳號，藉由簡訊與語音帶來的「看似可追溯」假象提升可信度，同時降低真實身份暴露與被追查的風險。
 
   常見作法包含使用 VoIP/虛擬門號、預付卡與貓池（SIM farm）進行批量控號與輪替，以及來電顯示偽造等手段；在部分情境下亦可能搭配偽基地台等設備進行通訊誘導或資料蒐集。詐騙者可將此類門號用於假客服來電、釣魚簡訊、帳號驗證流程與二次驗證繞過等鏈路，強化整體詐騙的可行性。
 
+description_en: |
+  Fraudsters use telephone numbers that can be anonymous, replaceable, or hard to trace to establish contact with victims, or to register various online services and communication accounts, using the illusion of being "seemingly traceable" brought by SMS and voice to increase credibility, while reducing the risk of exposing true identity and being investigated.
+
+  Common practices include using VoIP or virtual numbers, prepaid cards, and SIM boxes (SIM farms) for bulk number control and rotation, as well as caller ID spoofing; in some scenarios, equipment such as fake base stations may also be used for communication inducement or data collection. Fraudsters can use such numbers in chains such as fake customer service calls, phishing SMS, account verification processes, and bypassing two-factor authentication, strengthening the overall feasibility of the fraud.
+
 permissions: []
 platforms: []
-tools: []
+tools:
+  - id: TL0044
+    description: "可用於查詢電話號碼的類型、地區與營運商。"
+  - id: TL0042
+    description: "可用於比對假電話號碼或短期租用的網路電話。"
 mitigations: []
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0003.005
+      description: "辨識使用假號碼或短期租用號碼的網路電話。"
+    - id: D0003.007
+      description: "偵測短期租用號碼、SIM 卡輪替等號碼異常行為。"
 
 external_references: []

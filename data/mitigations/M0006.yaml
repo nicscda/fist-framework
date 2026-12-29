@@ -2,12 +2,20 @@
 type: mitigation
 id: M0006
 name: 提升詐騙手法識別能力與防範教育
+name_en: "Improve Fraud Awareness and Prevention Education"
 description: |
   持續關注最新的詐騙手法與案例分析，透過官方或民間機構的宣導活動與教材提高辨識能力。
 
   1. 參加政府機關、警政單位或金融機構舉辦的反詐騙講座
   2. 定期瀏覽 165 反詐騙網站、金融監督管理委員會等平台，追蹤最新詐騙案例與手法
   3. 與親友分享學習成果，擴大防詐知識的傳遞與互相提醒
+
+description_en: |
+  Continue to follow the latest fraud methods and case analyses, and improve identification ability through awareness activities and educational materials from official or private institutions.
+
+  1. Attend anti-fraud lectures held by government agencies, police units, or financial institutions
+  2. Regularly browse platforms such as the 165 Anti-Fraud Network and the Financial Supervisory Commission, and track the latest fraud cases and methods
+  3. Share what you have learned with relatives and friends, expand the transmission of anti-fraud knowledge, and remind one another
 
 external_references:
   - source_name: 識詐36計走為上策

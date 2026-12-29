@@ -1,17 +1,18 @@
 import json
 import re
-import uuid
 from collections import defaultdict
 from datetime import datetime
 from functools import cache, cached_property
 from operator import itemgetter
-from typing import TypeVar, cast
+from pathlib import Path
+from typing import cast
 
 from stix2 import (
     TLP_WHITE,
     AttackPattern,
     Bundle,
     CourseOfAction,
+    Grouping,
     Identity,
     MarkingDefinition,
     Note,
@@ -19,29 +20,33 @@ from stix2 import (
     StatementMarking,
     Tool,
 )
-from stix2.base import SCO_DET_ID_NAMESPACE, _STIXBase
-from stix2.canonicalization.Canonicalize import canonicalize
 
-from ..models import Individual, Manifest, Organization
+from ..models import Category, Individual, Manifest, Organization
 from .config import VERSION, get_settings
-from .functions import to_kebab_case, to_snake_case
+from .functions import to_kebab_case
 from .sdo import MitreDataComponent, MitreDataSource, MitreMatrix, MitreTactic
+from .stix_ids import IdRegistry, attack_pattern_id, course_of_action_id
 from .vocabularies import IDENTITY_CLASS_ORGANIZATION
 
-T = TypeVar("T", bound=_STIXBase, covariant=True)
+# STIX 2.1 external-reference allows only these properties.
+_STIX_EXTERNAL_REFERENCE_FIELDS = (
+    "source_name",
+    "description",
+    "url",
+    "hashes",
+    "external_id",
+)
 
 
 class Stix:
 
-    def __init__(self, manifest: Manifest):
+    def __init__(self, manifest: Manifest, *, allocate_ids: bool = False):
         self.manifest = manifest
-        self.X_SOURCE_ID = to_snake_case(f"x_{get_settings().project_name}_id")
+        self.registry = IdRegistry(allocate=allocate_ids)
+        self._id_map: dict[str, str] = {}
+        author_alias = get_settings().author.alias or "NICS"
         self.DEFAULT_AUTHOR = Identity(
-            id=self.generate_id(
-                Identity,
-                name=get_settings().author.name,
-                **{self.X_SOURCE_ID: get_settings().author.alias},
-            ),
+            id=self.registry.stix_id("identity", f"identity:{author_alias}"),
             name=get_settings().author.name,
             contact_information=get_settings().author.email,
             identity_class=IDENTITY_CLASS_ORGANIZATION,
@@ -49,13 +54,31 @@ class Stix:
             created=self.manifest.created,
             modified=self.manifest.modified,
         )
+        self._id_map[author_alias] = self.DEFAULT_AUTHOR["id"]
 
-    @staticmethod
-    def generate_id(tp: type[T], *, name: str | None = None, **kwargs):
-        """Generates an ID based on the given type and key attributes."""
-        if name:
-            kwargs.setdefault("name", name.lower().strip())
-        return f"{tp._type}--{uuid.uuid5(SCO_DET_ID_NAMESPACE, canonicalize(kwargs, utf8=False))}"
+    def _remember(self, framework_id: str, stix_id: str) -> str:
+        self._id_map[framework_id] = stix_id
+        return stix_id
+
+    def _stix_external_references(self, item) -> list[dict]:
+        """Return STIX 2.1 external references without framework-only fields.
+
+        English descriptions stay in YAML and site JSON. They are omitted from
+        the bundle because `description_en` is not a STIX 2.1 property.
+        """
+        refs = item.model_dump(mode="json", include=(field := "external_references"))[
+            field
+        ]
+        cleaned = []
+        for ref in refs:
+            cleaned.append(
+                {
+                    key: value
+                    for key, value in ref.items()
+                    if key in _STIX_EXTERNAL_REFERENCE_FIELDS and value is not None
+                }
+            )
+        return cleaned
 
     @cached_property
     def marking_definitions(self):
@@ -85,24 +108,20 @@ class Stix:
         )
         return [
             # [TRAFFIC LIGHT PROTOCOL (TLP)](https://www.first.org/tlp)
+            # TLP:WHITE and TLP:CLEAR share this STIX 2.1 marking id.
             TLP_WHITE,
             # Copyright / License
             MarkingDefinition(
-                id=self.generate_id(
-                    MarkingDefinition,
-                    definition=(
-                        # Contain the complete legal language
-                        definition := StatementMarking(
-                            statement=(
-                                f"Copyright © {start_year if start_year == end_year else f"{start_year}-{end_year}"}"
-                                f" {self.DEFAULT_AUTHOR["name"]}"
-                            )
-                        )
-                    ).serialize(),
-                    definition_type=(definition_type := "statement"),
+                id=self.registry.stix_id(
+                    "marking-definition", "marking-definition:copyright"
                 ),
-                definition=definition,
-                definition_type=definition_type,
+                definition=StatementMarking(
+                    statement=(
+                        f"Copyright © {start_year if start_year == end_year else f"{start_year}-{end_year}"}"
+                        f" {self.DEFAULT_AUTHOR["name"]}"
+                    )
+                ),
+                definition_type="statement",
                 # Do not use `self._get_created_by_ref` which will cause an infinite loop.
                 created_by_ref=self.DEFAULT_AUTHOR["id"],
                 created=self.manifest.created,
@@ -114,16 +133,13 @@ class Stix:
         """Individual and organizational contributors' identities."""
         return [
             Identity(
-                id=self.generate_id(
-                    Identity,
-                    name=contributor.name,
-                    **{self.X_SOURCE_ID: contributor.id},
+                id=self._remember(
+                    contributor.id,
+                    self.registry.stix_id("identity", f"identity:{contributor.id}"),
                 ),
                 name=contributor.name,
                 description=contributor.description,
-                external_references=contributor.model_dump(
-                    mode="json", include=(field := "external_references")
-                )[field],
+                external_references=self._stix_external_references(contributor),
                 identity_class=contributor.identity_class,
                 roles=contributor.roles,
                 sectors=contributor.sectors,
@@ -146,7 +162,6 @@ class Stix:
                         else {"x_opencti_reliability": contributor.organization_type}
                     ),
                     "x_opencti_reliability": contributor.reliability,
-                    self.X_SOURCE_ID: contributor.id,
                 },
             )
             for contributor in self.manifest.contributors
@@ -158,15 +173,16 @@ class Stix:
         return [
             AttackPattern(
                 allow_custom=True,
-                id=self.generate_id(
-                    AttackPattern,
-                    **{self.X_SOURCE_ID: technique.id},
+                id=self._remember(
+                    technique.id,
+                    attack_pattern_id(
+                        get_settings().kill_chain_name,
+                        technique.id,
+                    ),
                 ),
-                name=technique.name,
+                name=f"[{technique.id}] {technique.name}",
                 description=technique.description,
-                external_references=technique.model_dump(
-                    mode="json", include=(field := "external_references")
-                )[field],
+                external_references=self._stix_external_references(technique),
                 aliases=[technique.id],
                 object_marking_refs=self.marking_definitions,
                 created_by_ref=self._get_created_by_ref(*technique.contributors),
@@ -177,7 +193,7 @@ class Stix:
                     {
                         "kill_chain_name": kill_chain_name,
                         "phase_name": (
-                            tactic.name
+                            to_kebab_case(tactic.name_en or tactic.name)
                             if (tactic := self.manifest.get_tactic(technique.tactic_id))
                             else technique.tactic_id
                         ),
@@ -193,11 +209,9 @@ class Stix:
                         )
                     ),
                     "x_mitre_detection": technique.detection.description,
-                    "x_mitre_id": technique.id,
                     "x_mitre_is_subtechnique": bool(technique.parent_id),
                     "x_mitre_permissions_required": technique.permissions,
                     "x_mitre_platforms": technique.platforms,
-                    self.X_SOURCE_ID: technique.id,
                 },
             )
             for technique in self.manifest.techniques
@@ -207,15 +221,13 @@ class Stix:
     def course_of_actions(self):
         return [
             CourseOfAction(
-                id=self.generate_id(
-                    CourseOfAction,
-                    **{self.X_SOURCE_ID: mitigation.id},
+                id=self._remember(
+                    mitigation.id,
+                    course_of_action_id(name=mitigation.name),
                 ),
                 name=mitigation.name,
                 description=mitigation.description,
-                external_references=mitigation.model_dump(
-                    mode="json", include=(field := "external_references")
-                )[field],
+                external_references=self._stix_external_references(mitigation),
                 object_marking_refs=self.marking_definitions,
                 confidence=100,
                 created_by_ref=self._get_created_by_ref(*mitigation.contributors),
@@ -229,7 +241,6 @@ class Stix:
                             for contributor in mitigation.external_contributors
                         )
                     ),
-                    self.X_SOURCE_ID: mitigation.id,
                 },
             )
             for mitigation in self.manifest.mitigations
@@ -241,15 +252,13 @@ class Stix:
         return [
             Tool(
                 allow_custom=True,
-                id=self.generate_id(
-                    Tool,
-                    **{self.X_SOURCE_ID: tool.id},
+                id=self._remember(
+                    tool.id,
+                    self.registry.stix_id("tool", f"tool:{tool.id}"),
                 ),
                 name=tool.name,
                 description=tool.description,
-                external_references=tool.model_dump(
-                    mode="json", include=(field := "external_references")
-                )[field],
+                external_references=self._stix_external_references(tool),
                 object_marking_refs=self.marking_definitions,
                 confidence=100,
                 created_by_ref=self._get_created_by_ref(*tool.contributors),
@@ -261,7 +270,7 @@ class Stix:
                     {
                         "kill_chain_name": kill_chain_name,
                         "phase_name": (
-                            tactic.name
+                            to_kebab_case(tactic.name_en or tactic.name)
                             if (tactic := self.manifest.get_tactic(technique.tactic_id))
                             else technique.tactic_id
                         ),
@@ -280,7 +289,6 @@ class Stix:
                         )
                     ),
                     "x_mitre_platforms": tool.platforms,
-                    self.X_SOURCE_ID: tool.id,
                 },
             )
             for tool in self.manifest.tools
@@ -291,9 +299,9 @@ class Stix:
         return [
             Note(
                 allow_custom=True,
-                id=self.generate_id(
-                    Note,
-                    **{self.X_SOURCE_ID: note.id},
+                id=self._remember(
+                    note.id,
+                    self.registry.stix_id("note", f"note:{note.id}"),
                 ),
                 abstract=note.name,
                 content=note.description,
@@ -308,9 +316,7 @@ class Stix:
                     for related_id in note.related_ids
                     if (object_ref := self._get_object_ref(related_id))
                 ],
-                external_references=note.model_dump(
-                    mode="json", include=(field := "external_references")
-                )[field],
+                external_references=self._stix_external_references(note),
                 object_marking_refs=self.marking_definitions,
                 confidence=100,
                 created_by_ref=self._get_created_by_ref(*note.contributors),
@@ -324,25 +330,140 @@ class Stix:
                             for contributor in note.external_contributors
                         )
                     ),
-                    self.X_SOURCE_ID: note.id,
                 },
             )
             for note in self.manifest.notes
         ]
 
+    def _script_grouping_description(self, script) -> str:
+        """Build a Chinese grouping description that preserves stage order."""
+        parts: list[str] = []
+        if script.description:
+            parts.append(script.description.strip())
+        parts.append("階段：")
+        for index, stage in enumerate(script.stages, start=1):
+            parts.append(f"{index}. {stage.title}")
+            if stage.description:
+                parts.append(stage.description.strip())
+            technique_ids = ", ".join(stage.techniques) if stage.techniques else "無"
+            parts.append(f"手法：{technique_ids}")
+        return "\n".join(parts)
+
+    def _script_labels(self, script) -> list[str]:
+        labels = [
+            f"category:{script.category_id}",
+            f"family:{script.family_id}",
+        ]
+        if script.category_secondary:
+            labels.append(f"category-secondary:{script.category_secondary}")
+        return sorted(labels)
+
+    @cached_property
+    def groupings(self):
+        """Export scripts and fraud types as STIX grouping objects.
+
+        Stage order is recovered from the numbered description. Spec relationship
+        tables do not define grouping-to-attack-pattern links, and STIX 2.1 has
+        no standard stage-order property, so this trial export does not add
+        those relationships.
+        """
+        objects: list[Grouping] = []
+        scripts = sorted(self.manifest.scripts, key=lambda item: item.id)
+        for script in scripts:
+            technique_ids: list[str] = []
+            seen: set[str] = set()
+            for stage in script.stages:
+                for technique_id in stage.techniques:
+                    if technique_id not in seen:
+                        seen.add(technique_id)
+                        technique_ids.append(technique_id)
+            object_refs = [
+                ref
+                for technique_id in sorted(technique_ids)
+                if (ref := self._get_technique_ref(technique_id))
+            ]
+            if not object_refs:
+                continue
+            objects.append(
+                Grouping(
+                    id=self._remember(
+                        script.id,
+                        self.registry.stix_id("grouping", f"grouping:{script.id}"),
+                    ),
+                    name=f"[{script.id}] {script.name}",
+                    description=self._script_grouping_description(script),
+                    context="unspecified",
+                    object_refs=object_refs,
+                    labels=self._script_labels(script),
+                    external_references=self._stix_external_references(script),
+                    object_marking_refs=self.marking_definitions,
+                    confidence=100,
+                    created_by_ref=self._get_created_by_ref(*script.contributors),
+                    created=script.created,
+                    modified=script.modified,
+                    revoked=script.revoked,
+                )
+            )
+
+        script_refs = {
+            script.id: self._id_map[script.id]
+            for script in scripts
+            if script.id in self._id_map
+        }
+        categories = {category.id: category for category in self.manifest.categories}
+        for category_id in Category._IDS:
+            category = categories.get(category_id)
+            if category is None:
+                continue
+            member_ids = sorted(
+                script.id
+                for script in scripts
+                if script.category_id == category_id
+                or script.category_secondary == category_id
+            )
+            object_refs = [
+                script_refs[script_id]
+                for script_id in member_ids
+                if script_id in script_refs
+            ]
+            if not object_refs:
+                continue
+            objects.append(
+                Grouping(
+                    id=self._remember(
+                        category.id,
+                        self.registry.stix_id("grouping", f"grouping:{category.id}"),
+                    ),
+                    name=f"[{category.id}] {category.name}",
+                    description=category.description,
+                    context="unspecified",
+                    object_refs=object_refs,
+                    labels=[f"category:{category.id}"],
+                    external_references=self._stix_external_references(category),
+                    object_marking_refs=self.marking_definitions,
+                    confidence=100,
+                    created_by_ref=self._get_created_by_ref(*category.contributors),
+                    created=category.created,
+                    modified=category.modified,
+                    revoked=category.revoked,
+                )
+            )
+        return objects
+
     @cached_property
     def mitre_data_components(self):
         return [
             MitreDataComponent(
-                id=self.generate_id(
-                    MitreDataComponent,
-                    **{self.X_SOURCE_ID: component.id},
+                id=self._remember(
+                    component.id,
+                    self.registry.stix_id(
+                        "x-mitre-data-component",
+                        f"x-mitre-data-component:{component.id}",
+                    ),
                 ),
                 name=component.name,
                 description=component.description,
-                external_references=component.model_dump(
-                    mode="json", include=(field := "external_references")
-                )[field],
+                external_references=self._stix_external_references(component),
                 object_marking_refs=self.marking_definitions,
                 confidence=100,
                 created_by_ref=self._get_created_by_ref(*component.contributors),
@@ -359,7 +480,6 @@ class Stix:
                     "x_mitre_data_source_ref": self._get_source_ref(
                         component.parent_id
                     ),
-                    self.X_SOURCE_ID: component.id,
                 },
             )
             for component in self.manifest.detection_components
@@ -369,15 +489,15 @@ class Stix:
     def mitre_data_sources(self):
         return [
             MitreDataSource(
-                id=self.generate_id(
-                    MitreDataSource,
-                    **{self.X_SOURCE_ID: source.id},
+                id=self._remember(
+                    source.id,
+                    self.registry.stix_id(
+                        "x-mitre-data-source", f"x-mitre-data-source:{source.id}"
+                    ),
                 ),
                 name=source.name,
                 description=source.description,
-                external_references=source.model_dump(
-                    mode="json", include=(field := "external_references")
-                )[field],
+                external_references=self._stix_external_references(source),
                 object_marking_refs=self.marking_definitions,
                 confidence=100,
                 created_by_ref=self._get_created_by_ref(*source.contributors),
@@ -393,7 +513,6 @@ class Stix:
                         )
                     ),
                     "x_mitre_platforms": source.platforms,
-                    self.X_SOURCE_ID: source.id,
                 },
             )
             for source in self.manifest.detection_sources
@@ -403,15 +522,15 @@ class Stix:
     def mitre_tactics(self):
         return [
             MitreTactic(
-                id=self.generate_id(
-                    MitreTactic,
-                    **{self.X_SOURCE_ID: tactic.id},
+                id=self._remember(
+                    tactic.id,
+                    self.registry.stix_id(
+                        "x-mitre-tactic", f"x-mitre-tactic:{tactic.id}"
+                    ),
                 ),
                 name=tactic.name,
                 description=tactic.description,
-                external_references=tactic.model_dump(
-                    mode="json", include=(field := "external_references")
-                )[field],
+                external_references=self._stix_external_references(tactic),
                 object_marking_refs=self.marking_definitions,
                 confidence=100,
                 created_by_ref=self._get_created_by_ref(*tactic.contributors),
@@ -425,8 +544,7 @@ class Stix:
                             for contributor in tactic.external_contributors
                         )
                     ),
-                    "x_mitre_shortname": tactic.name,
-                    self.X_SOURCE_ID: tactic.id,
+                    "x_mitre_shortname": to_kebab_case(tactic.name_en or tactic.name),
                 },
             )
             for tactic in self.manifest.tactics
@@ -438,9 +556,11 @@ class Stix:
         return [
             MitreMatrix(
                 allow_custom=True,
-                id=self.generate_id(
-                    MitreMatrix,
-                    **{self.X_SOURCE_ID: kill_chain_name},
+                id=self._remember(
+                    kill_chain_name,
+                    self.registry.stix_id(
+                        "x-mitre-matrix", f"x-mitre-matrix:{kill_chain_name}"
+                    ),
                 ),
                 name=get_settings().project_name,
                 description=self.manifest.description,
@@ -451,17 +571,16 @@ class Stix:
                 created_by_ref=self.DEFAULT_AUTHOR["id"],
                 created=self.manifest.created,
                 modified=self.manifest.modified,
-                custom_properties={
-                    to_snake_case(f"x_{get_settings().project_name}_version"): VERSION,
-                    self.X_SOURCE_ID: kill_chain_name,
-                },
+                custom_properties={},
             )
         ] + [
             MitreMatrix(
                 allow_custom=True,
-                id=self.generate_id(
-                    MitreMatrix,
-                    **{self.X_SOURCE_ID: phase.id},
+                id=self._remember(
+                    phase.id,
+                    self.registry.stix_id(
+                        "x-mitre-matrix", f"x-mitre-matrix:{phase.id}"
+                    ),
                 ),
                 name=phase.name,
                 description=phase.description,
@@ -482,7 +601,6 @@ class Stix:
                             for contributor in phase.external_contributors
                         )
                     ),
-                    self.X_SOURCE_ID: phase.id,
                 },
             )
             for phase in self.manifest.phases
@@ -495,11 +613,9 @@ class Stix:
             if attack_pattern_ref := self._get_technique_ref(technique.id):
                 relationships.extend(
                     Relationship(
-                        id=self.generate_id(
-                            Relationship,
-                            relationship_type=(relationship_type := "uses"),
-                            source_ref=tool_id,
-                            target_ref=attack_pattern_ref,
+                        id=self.registry.stix_id(
+                            "relationship",
+                            f"relationship:{(relationship_type := 'uses')}:{e.id}:{technique.id}",
                         ),
                         source_ref=tool_id,
                         target_ref=attack_pattern_ref,
@@ -518,11 +634,9 @@ class Stix:
                 )
                 relationships.extend(
                     Relationship(
-                        id=self.generate_id(
-                            Relationship,
-                            relationship_type=(relationship_type := "mitigates"),
-                            source_ref=course_of_action_ref,
-                            target_ref=attack_pattern_ref,
+                        id=self.registry.stix_id(
+                            "relationship",
+                            f"relationship:{(relationship_type := 'mitigates')}:{e.id}:{technique.id}",
                         ),
                         source_ref=course_of_action_ref,
                         target_ref=attack_pattern_ref,
@@ -543,11 +657,9 @@ class Stix:
                     relationships.extend(
                         Relationship(
                             allow_custom=True,
-                            id=self.generate_id(
-                                Relationship,
-                                relationship_type=(relationship_type := "detects"),
-                                source_ref=data_component_ref,
-                                target_ref=attack_pattern_ref,
+                            id=self.registry.stix_id(
+                                "relationship",
+                                f"relationship:{(relationship_type := 'detects')}:{e.id}:{technique.id}",
                             ),
                             source_ref=data_component_ref,
                             target_ref=attack_pattern_ref,
@@ -571,13 +683,11 @@ class Stix:
                 ):
                     relationships.append(
                         Relationship(
-                            id=self.generate_id(
-                                Relationship,
-                                relationship_type=(
-                                    relationship_type := "subtechnique-of"
-                                ),
-                                source_ref=attack_pattern_ref,
-                                target_ref=parent_attack_pattern_ref,
+                            id=self.registry.stix_id(
+                                "relationship",
+                                "relationship:"
+                                f"{(relationship_type := 'subtechnique-of')}:"
+                                f"{technique.id}:{technique.parent_id}",
                             ),
                             source_ref=attack_pattern_ref,
                             target_ref=parent_attack_pattern_ref,
@@ -596,14 +706,8 @@ class Stix:
 
     @cache
     def _get_component_ref(self, object_id: str):
-        return next(
-            (
-                data_component["id"]
-                for data_component in self.mitre_data_components
-                if object_id == data_component[self.X_SOURCE_ID]
-            ),
-            None,
-        )
+        _ = self.mitre_data_components
+        return self._id_map.get(object_id)
 
     @cache
     def _get_contributor_name(self, contributor: str):
@@ -611,26 +715,24 @@ class Stix:
 
         If not found return the original input.
         """
+        _ = self.identities
+        if contributor in self._id_map:
+            for identity in self.identities:
+                if identity["id"] == self._id_map[contributor]:
+                    return cast(str, identity["name"])
         return next(
             (
                 cast(str, identity["name"])
                 for identity in self.identities
-                if contributor == identity[self.X_SOURCE_ID]
-                or contributor == identity["name"]
+                if contributor == identity["name"]
             ),
             contributor,
         )
 
     @cache
     def _get_contributor_ref(self, object_id: str):
-        return next(
-            (
-                identity["id"]
-                for identity in self.identities
-                if object_id == identity[self.X_SOURCE_ID]
-            ),
-            None,
-        )
+        _ = self.identities
+        return self._id_map.get(object_id)
 
     @cache
     def _get_created_by_ref(self, *contributors: str):
@@ -638,27 +740,22 @@ class Stix:
 
         If not found return the default value.
         """
+        _ = self.identities
         return next(
             (
                 identity["id"]
                 for contributor in contributors
                 for identity in self.identities
-                if contributor == identity[self.X_SOURCE_ID]
-                or contributor == identity["name"]
+                if contributor == identity["name"]
+                or self._id_map.get(contributor) == identity["id"]
             ),
             self.DEFAULT_AUTHOR["id"],
         )
 
     @cache
     def _get_mitigation_ref(self, object_id: str):
-        return next(
-            (
-                course_of_action["id"]
-                for course_of_action in self.course_of_actions
-                if object_id == course_of_action[self.X_SOURCE_ID]
-            ),
-            None,
-        )
+        _ = self.course_of_actions
+        return self._id_map.get(object_id)
 
     @cache
     def _get_object_ref(self, object_id: str):
@@ -679,61 +776,45 @@ class Stix:
 
     @cache
     def _get_source_ref(self, object_id: str):
-        return next(
-            (
-                data_source["id"]
-                for data_source in self.mitre_data_sources
-                if object_id == data_source[self.X_SOURCE_ID]
-            ),
-            None,
-        )
+        _ = self.mitre_data_sources
+        return self._id_map.get(object_id)
 
     @cache
     def _get_phase_ref(self, object_id: str):
-        return next(
-            (
-                tactic["id"]
-                for tactic in self.mitre_matrix
-                if object_id == tactic[self.X_SOURCE_ID]
-            ),
-            None,
-        )
+        _ = self.mitre_matrix
+        return self._id_map.get(object_id)
 
     @cache
     def _get_tactic_ref(self, object_id: str):
-        return next(
-            (
-                tactic["id"]
-                for tactic in self.mitre_tactics
-                if object_id == tactic[self.X_SOURCE_ID]
-            ),
-            None,
-        )
+        _ = self.mitre_tactics
+        return self._id_map.get(object_id)
 
     @cache
     def _get_technique_ref(self, object_id: str):
-        return next(
-            (
-                attack_pattern["id"]
-                for attack_pattern in self.attack_patterns
-                if object_id == attack_pattern[self.X_SOURCE_ID]
-            ),
-            None,
-        )
+        _ = self.attack_patterns
+        return self._id_map.get(object_id)
 
     @cache
     def _get_tool_ref(self, object_id: str):
-        return next(
-            (tool["id"] for tool in self.tools if object_id == tool[self.X_SOURCE_ID]),
-            None,
-        )
+        _ = self.tools
+        return self._id_map.get(object_id)
+
+    @cache
+    def _get_script_ref(self, object_id: str):
+        _ = self.groupings
+        return self._id_map.get(object_id)
+
+    @cache
+    def _get_category_ref(self, object_id: str):
+        _ = self.groupings
+        return self._id_map.get(object_id)
 
 
 class Parser:
 
-    def __init__(self, manifest: Manifest):
+    def __init__(self, manifest: Manifest, *, allocate_ids: bool = False):
         self.manifest = manifest
-        self.stix = Stix(self.manifest)
+        self.stix = Stix(self.manifest, allocate_ids=allocate_ids)
 
     def to_stix(self) -> str:
         """Fetch JSON-formatted SITX bundle objects file.
@@ -747,6 +828,7 @@ class Parser:
             *self.stix.course_of_actions,
             *self.stix.tools,
             *self.stix.notes,
+            *self.stix.groupings,
             *self.stix.relationships,
             *self.stix.mitre_data_components,
             *self.stix.mitre_data_sources,
@@ -762,6 +844,9 @@ class Parser:
             ),
             allow_custom=True,
         )
+
+        self.stix.registry.save_if_needed()
+        self.stix.registry.raise_if_missing()
 
         filepath = get_settings().artifact_path
         filepath.parent.mkdir(parents=True, exist_ok=True)
@@ -797,5 +882,19 @@ class Parser:
                 json.dump(
                     sorted(items, key=itemgetter("id")), f, ensure_ascii=False, indent=4
                 )
+
+        version_path = get_settings().get_file_path("version.json")
+        version_path.parent.mkdir(parents=True, exist_ok=True)
+        with open(version_path, "w", encoding="utf-8") as f:
+            json.dump({"version": VERSION}, f, ensure_ascii=False, indent=4)
+
+        evidence_src = (
+            Path(__file__).resolve().parents[2] / "evidence" / "165-2026" / "site.json"
+        )
+        if evidence_src.exists():
+            evidence_path = get_settings().get_file_path("evidence.json")
+            evidence_path.write_text(
+                evidence_src.read_text(encoding="utf-8"), encoding="utf-8"
+            )
 
         return get_settings().get_file_path()

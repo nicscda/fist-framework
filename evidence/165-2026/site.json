@@ -1,0 +1,2315 @@
+{
+  "methods_zh": "# 方法說明\n\n## 資料來源\n\n資料來源是內政部警政署 165 打詐儀表板公開案件。\n案件期間為 2026 年 1 月 3 日至 2026 年 8 月 18 日。\n本批標註檔的案件日期介於這兩個日期之間。\n母體共 53,544 筆。原始標題先正規化成 61 個案件類型，對照見 `title_map.csv`。\n\n本證據包只收錄案件編號、日期、案件類型、手法編號與分類結果。\n案件摘要原文未收錄，可依案件編號至來源網站查詢。\n\n## 抽樣\n\n全量 53,544 筆若以最後選用的標註做法逐筆推論，估時遠超過可接受的作業時間。\n因此改抽分層子集，再以加權把子集結果推回母體。\n\n抽樣規則：\n\n- 依正規化後的 61 個案件類型分層。\n- 類型未滿 300 筆者全取；其餘每類最多 300 筆。\n- 超過上限的類型，先保留先前 300 筆提示實驗中屬於該類型的案件，其餘以亂數補滿。\n- 亂數種子為 20261229。\n- 抽出 8,477 筆。其中 41 類全取，20 類取滿 300 筆。\n\n加權方法：每一筆案件的權重等於該案件類型在母體的筆數，除以該類型在子集的筆數。\n\n公式：\n\n- 類型權重 `w_t = N_t / n_t`\n- `N_t` 是類型 `t` 在 53,544 筆中的實際筆數\n- `n_t` 是類型 `t` 在 8,477 筆子集中的筆數\n- 某一類的加權推估筆數 `= Σ w_t`，加總範圍是被分到該類的子集案件\n- 加權推估佔比 `= 加權推估筆數 / 53,544`\n\n查表法的分類只由案件類型決定，所以查表加權推估筆數等於該類對應類型的母體筆數合計。\n模型分類法同一類型可以分到不同類，必須逐筆乘上該類型權重後再加總。\n\n九大分類分布同時提供：\n\n- 查表法：子集筆數、加權推估筆數、加權推估佔比\n- 模型分類法：子集筆數、加權推估筆數、加權推估佔比\n\n子集每類上限 300 筆，未加權的子集比例不能當成 53,544 筆的整體佔比。\n網站上的九大分類佔比一律使用加權推估，並標明是推估值；子集筆數只作輔助。\n\n劇本涵蓋率與各階段手法出現率是同一類型內的比例。\n分母是該類型的子集筆數，不加權。\n\n## 標註\n\n手法標註使用本機模型 `nvidia/GLM-5.3-Flash-FP4-Local`。\n推論在本機 vLLM 進行，只連 `127.0.0.1`。\ntemperature 為 0，並以 JSON Schema 做結構化輸出。\n\n提示比較過四種做法，實驗集是依案件類型分層抽出的 300 筆，亂數種子 20261228：\n\n- A：單次請求，含完整手法清單，不另給推理 token。\n- B：兩階段。先選父手法，再只在候選父手法與其子手法中作答。\n- C：在 A 上加入逐句找證據的作答步驟與 3 則自編示範。示範不是真實 165 案件。\n- D：與 C 相同提示，另給模型最多 150 個推理 token。\n\n最後選用 D。完整提示範本在 `programs/label_prompt.md`，手法清單以占位符表示。\n使用者訊息只含案件摘要，不含案件類型名稱，避免類型名稱誘導模型。\n有子手法可對應時標子手法，不重複標父手法。\n\n九大分類由同一模型依 v3 定義重跑全部 8,477 筆。\n分類提示在 `programs/classify_prompt.md`，定義全文在 `programs/definitions_v3.md`。\n分類時同樣不提供案件類型名稱。temperature 為 0，結構化輸出主分類與可選次分類。\n\n## 品質\n\n手法標註的精確度與召回，是用實驗集前 60 筆做抽樣複核估計的。\n抽樣複核是由另一個語言模型進行，不是人工複核。樣本數是 60 筆。\n\n複核方式：把四種做法標出的手法合併成不標來源的清單，逐筆判斷每個手法是否有摘要證據，並記下四種做法都漏掉的明顯手法。\n\n- 精確度 = 有證據的標註 / 該做法的全部標註\n- 召回 = 有證據的標註 /（合併清單中有證據者 + 另外記下的漏標）\n\n選用做法 D 的結果：精確度 85.9%（267/311），召回 65.9%。\n召回是相對於四種做法的聯集加上複核補記，沒有獨立的人工標準答案。\n\n重跑一致性另取 40 筆，以相同提示再跑一次：\n\n- 手法集合完全相同：22.5%\n- 平均 Jaccard：0.72\n\n即使 temperature 為 0，批次推論仍可能有數值差異。單一案件的標註不穩定，結論應建立在彙總上。\n\n## 分類實驗\n\n查表法把 165 案件類型對到九大分類，對照見 `b2_type_nine.csv`。\n模型分類法依定義與判斷順序閱讀摘要。\n\nv1 定義重跑全部 8,477 筆：與查表主分類一致 5,136 筆，一致率 60.59%，Cohen's kappa 0.5144。\n同一批 300 筆重跑：主分類一致 282/300（94.00%）。\n\n定義修訂過程：\n\n- 從不一致性案件抽出 60 筆，涵蓋最常見的十二組衝突。這 60 筆的抽樣複核同樣由另一個語言模型進行，不是人工複核。\n- v1 在這 60 筆上與複核判定一致 52/60。\n- 第一輪修訂寫成 v2：假檢警即使要求交卡，主分類仍是 IMPERSONATION；假客服與平台驗證改列 IMPERSONATION；盜用親友或熟人帳號改列 IMPERSONATION；六合彩明牌改列 INVESTMENT；交友或應召後轉入投資，主分類改 INVESTMENT。\n- v2 重跑同一批 1,000 筆：與查表一致率 58.20%，kappa 0.4844。同一 60 筆與複核判定仍是 52/60。v2 把「專員」過度算成冒充。\n- 第二輪修訂寫成 v3：貸款專員、補助專員不算冒充；金飾掉包歸 PRODUCT_AND_SERVICE。\n- v3 重跑同一批 1,000 筆：與查表一致 574/1,000（57.40%），kappa 0.4768。同一 60 筆與複核判定 54/60。\n- 其後以 v3 重跑全部 8,477 筆：與查表一致 4,975/8,477（58.69%），kappa 0.491。公開的模型分類分布使用這次全量結果。\n\n一致率沒有因修訂而上升，是因為查表依類型名稱，而多數不一致來自類型名稱與摘要內容不符。\n修訂後的定義比較接近摘要，所以與查表的一致率不會因此提高。\n\n## 限制\n\n- 資料是受害者視角的報案摘要。詐騙集團內部或後端行為不易出現在摘要裡。\n- 手法標註召回有限。「此資料未見證據」不代表手法不存在。\n- 案件類型名稱與摘要內容常不一致。查表結果不能直接當成摘要分類。\n- 資料只涵蓋 2026 年 1 月到 8 月的臺灣案件。\n- 抽樣複核由另一個語言模型進行，不是人工複核，也沒有第二人獨立複核。\n\n## 資料使用聲明\n\n案件摘要原文未收錄。\n本證據包不含報案摘要、被害人姓名、電話、帳號或其他可識別內容。\n如需核對個別案件，可依案件編號至 165 打詐儀表板來源網站查詢。\n\n## 欄位說明\n\n### `labels.jsonl`\n\n每行一筆子集案件。\n\n- `id`：案件編號\n- `date`：案件日期\n- `techniques`：標到的手法編號\n- `category`：模型依 v3 定義給出的主分類\n\n### `subset_types.csv`\n\n- `id`：案件編號\n- `case_type`：正規化後的案件類型\n\n### `title_map.csv`\n\n- `raw_title`：來源原始標題\n- `normalized_title`：正規化後的案件類型\n- `rule`：正規化規則\n- `count`：該原始標題在母體的筆數\n\n### `b1_type_script_family.csv`\n\n- `case_type`：案件類型\n- `population`：該類型在 53,544 筆中的實際筆數\n- `script`：對應劇本名稱；沒有對應劇本時留空\n- `family_zh`：五大類型中文名稱；沒有對應劇本時留空\n- `family_id`：五大類型識別碼；沒有對應劇本時留空\n\n### `b2_type_nine.csv`\n\n- `case_type`：案件類型\n- `population`：該類型母體筆數\n- `primary`：查表主分類\n- `secondary`：查表次分類；沒有則留空\n\n### `b3_script_nine.csv`\n\n- `script`：劇本名稱\n- `family_id`：五大類型識別碼\n- `family_zh`：五大類型中文名稱\n- `primary`：劇本主分類\n- `secondary`：劇本次分類\n- `stages`：階段數\n\n### `b4_script_stage_techniques.csv`\n\n- `script`：劇本名稱\n- `stage_id`：階段識別\n- `stage_description`：階段說明\n- `tech_id`：劇本引用的手法編號\n- `script_tech_name`：劇本中的手法名稱\n- `exists`：現行框架是否仍有此編號\n- `revoked`：是否已廢止\n- `issue`：廢止或對應說明\n\n### `technique_counts.csv`\n\n- `id`：手法編號\n- `name`：手法名稱\n- `cases`：子集中標到該手法的筆數\n- `weighted`：依類型權重加總後的推估筆數\n\n### `category_distribution.csv`\n\n- `id`：九大分類識別碼\n- `lookup_cases`：查表法子集筆數\n- `lookup_weighted`：查表法加權推估筆數\n- `lookup_share`：查表法加權推估佔比，分母 53,544\n- `model_cases`：模型分類法子集筆數\n- `model_weighted`：模型分類法加權推估筆數\n- `model_share`：模型分類法加權推估佔比，分母 53,544\n\n### `family_category.csv`\n\n- `family`：五大類型識別碼；沒有對應劇本時填「無對應劇本」\n- `category`：查表主分類\n- `cases`：子集筆數\n- `weighted`：加權推估筆數\n\n### `script_coverage.csv`\n\n- `id`：劇本編號\n- `name`：劇本中文名稱\n- `name_en`：劇本英文名稱\n- `subset_cases`：該劇本對應案件類型的子集筆數\n- `cases_with_any_cited_technique`：子集中至少標到一個劇本引用手法的筆數\n- `coverage`：涵蓋率，分母是 `subset_cases`\n\n### `script_stage_rates.csv`\n\n- `script_id`：劇本編號\n- `stage_id`：階段編號\n- `technique_id`：手法編號\n- `appearances`：該類型子集中標到該手法的筆數\n- `subset_cases`：該類型子集筆數，也是出現率分母\n- `rate`：出現率，不加權\n\n### `site.json`\n\n網站「數據與方法」頁與分類、劇本、手法頁使用的彙總。\n含方法說明全文、手法證據、九大分類加權推估、五大類型交叉、劇本涵蓋率與階段出現率。\n\n### `METHODS.md` 與 `METHODS.en.md`\n\n本方法說明的中文與英文全文。\n\n### `programs/`\n\n抽樣、標註、分類與彙總程式，以及最後選用的提示與 v3 定義。說明見 `programs/README.md`。\n",
+  "methods_en": "# Methods\n\n## Data source\n\nThe source is the public 165 anti-fraud dashboard published by the National Police Agency.\nThe case period is 3 January 2026 to 18 August 2026.\nCase dates in this label file fall between those two dates.\nThe population contains 53,544 cases.\nRaw titles were normalized into 61 case types. The mapping is in `title_map.csv`.\n\nThis evidence package stores only case ids, dates, case types, technique ids, and category labels.\nCase-summary original text is not included and can be looked up by case id on the source site.\n\n## Sampling\n\nLabeling all 53,544 cases with the chosen method would take longer than the available working time.\nA stratified subset was drawn, then weighted back to the population.\n\nSampling rules:\n\n- Stratify by the 61 normalized case types.\n- Types with fewer than 300 cases were taken in full. Other types were capped at 300.\n- For a capped type, cases from the earlier 300-case prompt experiment were kept first, then the rest were filled at random.\n- The random seed is 20261229.\n- The subset contains 8,477 cases. 41 types were taken in full, and 20 types were capped at 300.\n\nWeighting: each case weight equals the type population divided by the type subset count.\n\nFormula:\n\n- Type weight `w_t = N_t / n_t`\n- `N_t` is the actual count of type `t` in the 53,544-case source\n- `n_t` is the count of type `t` in the 8,477-case subset\n- The weighted estimate for a category is `Σ w_t` over subset cases assigned to that category\n- The weighted share is the weighted estimate divided by 53,544\n\nLookup classification is determined only by case type, so the lookup weighted count equals the population of the types mapped to that category.\nModel classification can split one type across categories, so each case is multiplied by its type weight before summing.\n\nThe nine-category distribution reports both methods:\n\n- Lookup: subset count, weighted estimated count, and weighted estimated share\n- Model classification: subset count, weighted estimated count, and weighted estimated share\n\nThe subset cap is 300 per type, so unweighted subset shares are not population shares of the 53,544 cases.\nSite category shares always use the weighted estimates and are labeled as estimates. Subset counts are supporting figures only.\n\nScript coverage and stage technique appearance rates are within-type rates.\nThe denominator is that type's subset count, without weighting.\n\n## Labeling\n\nTechnique labels were produced by the local model `nvidia/GLM-5.3-Flash-FP4-Local`.\nInference ran on a local vLLM server bound to `127.0.0.1`.\nTemperature was 0, with structured JSON Schema output.\n\nFour prompt methods were compared on a 300-case experiment set stratified by case type, with seed 20261228:\n\n- A: one request with the full technique catalog and no extra reasoning tokens.\n- B: two stages. First select parent techniques, then answer only within those parents and their children.\n- C: method A plus a sentence-by-sentence evidence step and 3 synthetic examples. The examples are not real 165 cases.\n- D: the same prompt as C, plus up to 150 reasoning tokens.\n\nMethod D was chosen. The full prompt template is in `programs/label_prompt.md`. The technique catalog is a placeholder.\nThe user message contains only the case summary, not the case-type name, so the type name cannot steer the model.\nWhen a sub-technique applies, the sub-technique is labeled and the parent is not repeated.\n\nNine-category labels were produced by the same model on all 8,477 cases with the v3 definitions.\nThe classification prompt is in `programs/classify_prompt.md`. The definition text is in `programs/definitions_v3.md`.\nClassification likewise omits the case-type name. Temperature was 0, with structured output for a primary category and an optional secondary category.\n\n## Quality\n\nTechnique precision and recall were estimated by sample review of the first 60 experiment cases.\nThe sampling review was performed by another language model, not by humans. The sample size is 60.\n\nReview method: techniques from the four methods were merged into an unlabeled list.\nEach technique was judged for summary evidence, and obvious misses shared by all four methods were recorded.\n\n- Precision = labeled techniques with evidence / all labels from that method\n- Recall = labeled techniques with evidence / (merged labels with evidence + recorded misses)\n\nChosen method D: precision 85.9% (267/311), recall 65.9%.\nRecall is relative to the union of the four methods plus reviewer-noted misses. There is no independent human gold standard.\n\nRerun consistency used another 40 cases with the same prompt:\n\n- Exact technique-set match: 22.5%\n- Mean Jaccard: 0.72\n\nEven at temperature 0, batched inference can still differ numerically.\nA single case label is unstable, so conclusions should rest on aggregates.\n\n## Classification experiment\n\nLookup maps the 165 case type to a nine-category label. The mapping is in `b2_type_nine.csv`.\nModel classification reads the summary against the definitions and decision order.\n\nThe v1 definitions were run on all 8,477 cases: 5,136 agreed with lookup, agreement 60.59%, Cohen's kappa 0.5144.\nA 300-case rerun agreed on the primary category in 282/300 cases (94.00%).\n\nDefinition revision:\n\n- 60 disagreement cases covering the twelve most common conflict pairs were drawn.\n- That 60-case sampling review was also performed by another language model, not by humans.\n- v1 agreed with the review judgment on 52/60 of those cases.\n- The first revision became v2: fake police remain IMPERSONATION even when a card is requested; fake customer service and platform verification moved to IMPERSONATION; hijacked acquaintance accounts moved to IMPERSONATION; lottery tips moved to INVESTMENT; romance or escort cases that turn into investment use INVESTMENT as the primary category.\n- v2 reran the same 1,000 cases: agreement with lookup 58.20%, kappa 0.4844. The same 60 cases still agreed with the review judgment on 52/60. v2 treated the word 「專員」 as impersonation too often.\n- The second revision became v3: loan or subsidy 「專員」 is not impersonation; switched gold jewelry belongs to PRODUCT_AND_SERVICE.\n- v3 reran the same 1,000 cases: 574/1,000 agreed with lookup (57.40%), kappa 0.4768. The same 60 cases agreed with the review judgment on 54/60.\n- v3 was then run on all 8,477 cases: 4,975/8,477 agreed with lookup (58.69%), kappa 0.491. The public model distribution uses this full rerun.\n\nAgreement with lookup did not rise after revision because lookup follows the type name, while most disagreements come from a mismatch between the type name and the summary.\nThe revised definitions follow the summary more closely, so agreement with lookup is not expected to increase.\n\n## Limitations\n\n- The data are victim-perspective report summaries. Back-end or intra-group behavior rarely appears.\n- Technique recall is limited. \"No evidence in this data\" does not mean the technique does not exist.\n- Case-type names and summary content often disagree. Lookup labels are not summary labels.\n- The data cover only Taiwan cases from January to August 2026.\n- Sampling review was performed by another language model, not by humans, and had no second independent reviewer.\n\n## Data-use statement\n\nCase-summary original text is not included.\nThis package does not contain report summaries, victim names, phone numbers, account numbers, or other identifying content.\nTo check an individual case, look up the case id on the 165 anti-fraud dashboard source site.\n\n## Field descriptions\n\n### `labels.jsonl`\n\nOne subset case per line.\n\n- `id`: case id\n- `date`: case date\n- `techniques`: labeled technique ids\n- `category`: primary category assigned by the model with the v3 definitions\n\n### `subset_types.csv`\n\n- `id`: case id\n- `case_type`: normalized case type\n\n### `title_map.csv`\n\n- `raw_title`: original source title\n- `normalized_title`: normalized case type\n- `rule`: normalization rule\n- `count`: population count of that raw title\n\n### `b1_type_script_family.csv`\n\n- `case_type`: case type\n- `population`: actual count of that type in the 53,544-case source\n- `script`: matching script name; empty when no script matches\n- `family_zh`: Chinese family name; empty when no script matches\n- `family_id`: family id; empty when no script matches\n\n### `b2_type_nine.csv`\n\n- `case_type`: case type\n- `population`: type population\n- `primary`: lookup primary category\n- `secondary`: lookup secondary category; empty when none\n\n### `b3_script_nine.csv`\n\n- `script`: script name\n- `family_id`: family id\n- `family_zh`: Chinese family name\n- `primary`: script primary category\n- `secondary`: script secondary category\n- `stages`: number of stages\n\n### `b4_script_stage_techniques.csv`\n\n- `script`: script name\n- `stage_id`: stage id\n- `stage_description`: stage text\n- `tech_id`: technique id cited by the script\n- `script_tech_name`: technique name used in the script\n- `exists`: whether the current framework still has this id\n- `revoked`: whether the id is revoked\n- `issue`: revocation or replacement note\n\n### `technique_counts.csv`\n\n- `id`: technique id\n- `name`: technique name\n- `cases`: subset cases labeled with the technique\n- `weighted`: estimated count after summing type weights\n\n### `category_distribution.csv`\n\n- `id`: nine-category id\n- `lookup_cases`: lookup subset count\n- `lookup_weighted`: lookup weighted estimated count\n- `lookup_share`: lookup weighted estimated share, denominator 53,544\n- `model_cases`: model subset count\n- `model_weighted`: model weighted estimated count\n- `model_share`: model weighted estimated share, denominator 53,544\n\n### `family_category.csv`\n\n- `family`: family id; 「無對應劇本」 when no script matches\n- `category`: lookup primary category\n- `cases`: subset count\n- `weighted`: weighted estimated count\n\n### `script_coverage.csv`\n\n- `id`: script id\n- `name`: Chinese script name\n- `name_en`: English script name\n- `subset_cases`: subset count of the matching case type\n- `cases_with_any_cited_technique`: subset cases labeled with at least one technique cited by the script\n- `coverage`: coverage rate, denominator `subset_cases`\n\n### `script_stage_rates.csv`\n\n- `script_id`: script id\n- `stage_id`: stage id\n- `technique_id`: technique id\n- `appearances`: subset cases of that type labeled with the technique\n- `subset_cases`: subset count of that type, also the appearance-rate denominator\n- `rate`: appearance rate, without weighting\n\n### `site.json`\n\nAggregates used by the Data and methods page and by category, script, and technique pages.\nIt contains the methods text, technique evidence, weighted nine-category estimates, family-category rows, script coverage, and stage appearance rates.\n\n### `METHODS.md` and `METHODS.en.md`\n\nChinese and English methods text.\n\n### `programs/`\n\nSampling, labeling, classification, and aggregation programs, plus the chosen prompts and v3 definitions. See `programs/README.md`.\n",
+  "techniques": {
+    "T0002": {
+      "cases": 1,
+      "weighted": 1.0
+    },
+    "T0003": {
+      "cases": 9,
+      "weighted": 34.7
+    },
+    "T0004": {
+      "cases": 1,
+      "weighted": 5.9
+    },
+    "T0005": {
+      "cases": 1,
+      "weighted": 1.0
+    },
+    "T0005.001": {
+      "cases": 159,
+      "weighted": 669.1
+    },
+    "T0005.003": {
+      "cases": 20,
+      "weighted": 81.1
+    },
+    "T0006": {
+      "cases": 3,
+      "weighted": 3.0
+    },
+    "T0008": {
+      "cases": 14,
+      "weighted": 110.8
+    },
+    "T0008.002": {
+      "cases": 2,
+      "weighted": 2.0
+    },
+    "T0009": {
+      "cases": 212,
+      "weighted": 441.2
+    },
+    "T0009.001": {
+      "cases": 421,
+      "weighted": 3847.4
+    },
+    "T0009.002": {
+      "cases": 691,
+      "weighted": 9148.4
+    },
+    "T0009.003": {
+      "cases": 666,
+      "weighted": 2429.9
+    },
+    "T0009.004": {
+      "cases": 76,
+      "weighted": 131.8
+    },
+    "T0009.005": {
+      "cases": 350,
+      "weighted": 1469.9
+    },
+    "T0009.006": {
+      "cases": 280,
+      "weighted": 657.4
+    },
+    "T0009.007": {
+      "cases": 439,
+      "weighted": 2087.4
+    },
+    "T0009.008": {
+      "cases": 446,
+      "weighted": 2718.5
+    },
+    "T0009.009": {
+      "cases": 173,
+      "weighted": 487.8
+    },
+    "T0009.010": {
+      "cases": 24,
+      "weighted": 51.0
+    },
+    "T0009.011": {
+      "cases": 1333,
+      "weighted": 12664.7
+    },
+    "T0011": {
+      "cases": 21,
+      "weighted": 153.0
+    },
+    "T0011.001": {
+      "cases": 32,
+      "weighted": 231.9
+    },
+    "T0011.002": {
+      "cases": 42,
+      "weighted": 109.5
+    },
+    "T0011.004": {
+      "cases": 71,
+      "weighted": 427.5
+    },
+    "T0011.005": {
+      "cases": 857,
+      "weighted": 3309.9
+    },
+    "T0011.006": {
+      "cases": 204,
+      "weighted": 500.4
+    },
+    "T0012": {
+      "cases": 186,
+      "weighted": 720.7
+    },
+    "T0012.001": {
+      "cases": 1,
+      "weighted": 2.6
+    },
+    "T0013": {
+      "cases": 2,
+      "weighted": 4.3
+    },
+    "T0014": {
+      "cases": 199,
+      "weighted": 1236.5
+    },
+    "T0014.001": {
+      "cases": 919,
+      "weighted": 5903.8
+    },
+    "T0014.002": {
+      "cases": 99,
+      "weighted": 292.9
+    },
+    "T0014.003": {
+      "cases": 1030,
+      "weighted": 5174.9
+    },
+    "T0014.004": {
+      "cases": 1029,
+      "weighted": 9595.1
+    },
+    "T0014.005": {
+      "cases": 399,
+      "weighted": 4866.0
+    },
+    "T0015": {
+      "cases": 668,
+      "weighted": 2032.9
+    },
+    "T0015.002": {
+      "cases": 25,
+      "weighted": 38.6
+    },
+    "T0016": {
+      "cases": 80,
+      "weighted": 239.0
+    },
+    "T0016.001": {
+      "cases": 38,
+      "weighted": 74.7
+    },
+    "T0016.002": {
+      "cases": 12,
+      "weighted": 34.7
+    },
+    "T0016.003": {
+      "cases": 65,
+      "weighted": 164.8
+    },
+    "T0017.001": {
+      "cases": 870,
+      "weighted": 8637.2
+    },
+    "T0017.002": {
+      "cases": 399,
+      "weighted": 2756.3
+    },
+    "T0017.003": {
+      "cases": 55,
+      "weighted": 440.5
+    },
+    "T0017.004": {
+      "cases": 407,
+      "weighted": 1084.4
+    },
+    "T0017.005": {
+      "cases": 494,
+      "weighted": 2794.8
+    },
+    "T0017.006": {
+      "cases": 825,
+      "weighted": 3603.6
+    },
+    "T0018.002": {
+      "cases": 25,
+      "weighted": 26.6
+    },
+    "T0018.003": {
+      "cases": 39,
+      "weighted": 53.8
+    },
+    "T0018.004": {
+      "cases": 2,
+      "weighted": 3.3
+    },
+    "T0019.001": {
+      "cases": 17,
+      "weighted": 51.5
+    },
+    "T0019.002": {
+      "cases": 22,
+      "weighted": 22.0
+    },
+    "T0019.003": {
+      "cases": 3,
+      "weighted": 3.0
+    },
+    "T0020.001": {
+      "cases": 457,
+      "weighted": 1347.6
+    },
+    "T0020.002": {
+      "cases": 1538,
+      "weighted": 11465.9
+    },
+    "T0020.003": {
+      "cases": 50,
+      "weighted": 348.3
+    },
+    "T0020.004": {
+      "cases": 398,
+      "weighted": 1351.1
+    },
+    "T0020.005": {
+      "cases": 47,
+      "weighted": 56.2
+    },
+    "T0020.006": {
+      "cases": 13,
+      "weighted": 15.6
+    },
+    "T0021": {
+      "cases": 77,
+      "weighted": 358.5
+    },
+    "T0021.001": {
+      "cases": 137,
+      "weighted": 1766.5
+    },
+    "T0021.002": {
+      "cases": 8,
+      "weighted": 76.4
+    },
+    "T0021.003": {
+      "cases": 7,
+      "weighted": 29.6
+    },
+    "T0022": {
+      "cases": 2790,
+      "weighted": 22817.5
+    },
+    "T0023": {
+      "cases": 2649,
+      "weighted": 19460.6
+    },
+    "T0024": {
+      "cases": 533,
+      "weighted": 4363.2
+    },
+    "T0025": {
+      "cases": 382,
+      "weighted": 3834.6
+    },
+    "T0026": {
+      "cases": 868,
+      "weighted": 4976.5
+    },
+    "T0027": {
+      "cases": 1690,
+      "weighted": 14736.0
+    },
+    "T0028": {
+      "cases": 72,
+      "weighted": 254.5
+    },
+    "T0029": {
+      "cases": 434,
+      "weighted": 4935.0
+    },
+    "T0030": {
+      "cases": 904,
+      "weighted": 3961.7
+    },
+    "T0031": {
+      "cases": 748,
+      "weighted": 4773.7
+    },
+    "T0032": {
+      "cases": 112,
+      "weighted": 552.7
+    },
+    "T0033": {
+      "cases": 1911,
+      "weighted": 14425.2
+    },
+    "T0034": {
+      "cases": 8,
+      "weighted": 26.9
+    },
+    "T0034.001": {
+      "cases": 2399,
+      "weighted": 20645.0
+    },
+    "T0034.002": {
+      "cases": 4641,
+      "weighted": 27395.2
+    },
+    "T0035": {
+      "cases": 73,
+      "weighted": 313.9
+    },
+    "T0035.001": {
+      "cases": 43,
+      "weighted": 153.8
+    },
+    "T0035.002": {
+      "cases": 1493,
+      "weighted": 6536.6
+    },
+    "T0035.003": {
+      "cases": 372,
+      "weighted": 2317.0
+    },
+    "T0036.001": {
+      "cases": 146,
+      "weighted": 631.3
+    },
+    "T0036.002": {
+      "cases": 769,
+      "weighted": 3376.7
+    },
+    "T0036.003": {
+      "cases": 407,
+      "weighted": 1182.3
+    },
+    "T0037": {
+      "cases": 1,
+      "weighted": 3.7
+    },
+    "T0038": {
+      "cases": 772,
+      "weighted": 6298.2
+    },
+    "T0039": {
+      "cases": 14,
+      "weighted": 44.4
+    },
+    "T0040": {
+      "cases": 1,
+      "weighted": 2.1
+    },
+    "T0043": {
+      "cases": 1,
+      "weighted": 1.0
+    },
+    "T0045": {
+      "cases": 28,
+      "weighted": 140.6
+    },
+    "T0047": {
+      "cases": 2,
+      "weighted": 3.1
+    },
+    "T0047.001": {
+      "cases": 17,
+      "weighted": 75.7
+    },
+    "T0047.002": {
+      "cases": 2,
+      "weighted": 2.2
+    },
+    "T0047.003": {
+      "cases": 2,
+      "weighted": 3.1
+    },
+    "T0047.005": {
+      "cases": 7,
+      "weighted": 21.6
+    },
+    "T0048.002": {
+      "cases": 1,
+      "weighted": 1.0
+    },
+    "T0048.003": {
+      "cases": 8,
+      "weighted": 33.7
+    },
+    "T0048.004": {
+      "cases": 79,
+      "weighted": 611.2
+    },
+    "T0048.005": {
+      "cases": 1,
+      "weighted": 1.0
+    },
+    "T0049.001": {
+      "cases": 2,
+      "weighted": 2.0
+    },
+    "T0049.002": {
+      "cases": 3,
+      "weighted": 9.6
+    },
+    "T0049.004": {
+      "cases": 4,
+      "weighted": 45.8
+    },
+    "T0049.008": {
+      "cases": 1,
+      "weighted": 1.5
+    },
+    "T0050.001": {
+      "cases": 3,
+      "weighted": 8.9
+    },
+    "T0050.003": {
+      "cases": 3,
+      "weighted": 16.6
+    },
+    "T0050.005": {
+      "cases": 15,
+      "weighted": 199.1
+    },
+    "T0054": {
+      "cases": 13,
+      "weighted": 57.5
+    },
+    "T0055": {
+      "cases": 2,
+      "weighted": 61.0
+    },
+    "T0056": {
+      "cases": 3,
+      "weighted": 25.4
+    },
+    "T0061": {
+      "cases": 23,
+      "weighted": 131.8
+    },
+    "T0061.001": {
+      "cases": 600,
+      "weighted": 4979.0
+    },
+    "T0061.002": {
+      "cases": 7,
+      "weighted": 18.1
+    },
+    "T0062": {
+      "cases": 79,
+      "weighted": 455.3
+    },
+    "T0062.001": {
+      "cases": 769,
+      "weighted": 3661.4
+    },
+    "T0062.002": {
+      "cases": 8,
+      "weighted": 8.0
+    },
+    "T0062.003": {
+      "cases": 4,
+      "weighted": 4.0
+    }
+  },
+  "technique_rows": [
+    {
+      "id": "T0002",
+      "name": "收集熱門時事",
+      "cases": 1,
+      "weighted": 1.0
+    },
+    {
+      "id": "T0003",
+      "name": "分析社群媒體",
+      "cases": 9,
+      "weighted": 34.7
+    },
+    {
+      "id": "T0004",
+      "name": "搜集公開資訊",
+      "cases": 1,
+      "weighted": 5.9
+    },
+    {
+      "id": "T0005",
+      "name": "取得資訊的社交工程",
+      "cases": 1,
+      "weighted": 1.0
+    },
+    {
+      "id": "T0005.001",
+      "name": "網路釣魚",
+      "cases": 159,
+      "weighted": 669.1
+    },
+    {
+      "id": "T0005.003",
+      "name": "問卷調查",
+      "cases": 20,
+      "weighted": 81.1
+    },
+    {
+      "id": "T0006",
+      "name": "駭入系統進行情報收集",
+      "cases": 3,
+      "weighted": 3.0
+    },
+    {
+      "id": "T0008",
+      "name": "多媒體素材製作",
+      "cases": 14,
+      "weighted": 110.8
+    },
+    {
+      "id": "T0008.002",
+      "name": "製作人工智慧生成的圖片",
+      "cases": 2,
+      "weighted": 2.0
+    },
+    {
+      "id": "T0009",
+      "name": "製作詐騙文本",
+      "cases": 212,
+      "weighted": 441.2
+    },
+    {
+      "id": "T0009.001",
+      "name": "製作假交友文本",
+      "cases": 421,
+      "weighted": 3847.4
+    },
+    {
+      "id": "T0009.002",
+      "name": "製作假投資文本",
+      "cases": 691,
+      "weighted": 9148.4
+    },
+    {
+      "id": "T0009.003",
+      "name": "製作假中獎通知文本",
+      "cases": 666,
+      "weighted": 2429.9
+    },
+    {
+      "id": "T0009.004",
+      "name": "製作假慈善募款文本",
+      "cases": 76,
+      "weighted": 131.8
+    },
+    {
+      "id": "T0009.005",
+      "name": "製作假工作招聘文本",
+      "cases": 350,
+      "weighted": 1469.9
+    },
+    {
+      "id": "T0009.006",
+      "name": "製作假政府通知文本",
+      "cases": 280,
+      "weighted": 657.4
+    },
+    {
+      "id": "T0009.007",
+      "name": "製作假貸款/信用卡申請文本",
+      "cases": 439,
+      "weighted": 2087.4
+    },
+    {
+      "id": "T0009.008",
+      "name": "製作假帳戶凍結通知文本",
+      "cases": 446,
+      "weighted": 2718.5
+    },
+    {
+      "id": "T0009.009",
+      "name": "製作假快遞通知文本",
+      "cases": 173,
+      "weighted": 487.8
+    },
+    {
+      "id": "T0009.010",
+      "name": "製作假技術支援文本",
+      "cases": 24,
+      "weighted": 51.0
+    },
+    {
+      "id": "T0009.011",
+      "name": "製作假商品買賣文本",
+      "cases": 1333,
+      "weighted": 12664.7
+    },
+    {
+      "id": "T0011",
+      "name": "製作偽造資料/文件",
+      "cases": 21,
+      "weighted": 153.0
+    },
+    {
+      "id": "T0011.001",
+      "name": "製作假證件",
+      "cases": 32,
+      "weighted": 231.9
+    },
+    {
+      "id": "T0011.002",
+      "name": "製作假公文",
+      "cases": 42,
+      "weighted": 109.5
+    },
+    {
+      "id": "T0011.004",
+      "name": "製作假合約",
+      "cases": 71,
+      "weighted": 427.5
+    },
+    {
+      "id": "T0011.005",
+      "name": "製作假電子郵件",
+      "cases": 857,
+      "weighted": 3309.9
+    },
+    {
+      "id": "T0011.006",
+      "name": "製作假簡訊",
+      "cases": 204,
+      "weighted": 500.4
+    },
+    {
+      "id": "T0012",
+      "name": "製作詐騙網站",
+      "cases": 186,
+      "weighted": 720.7
+    },
+    {
+      "id": "T0012.001",
+      "name": "註冊網域名稱",
+      "cases": 1,
+      "weighted": 2.6
+    },
+    {
+      "id": "T0013",
+      "name": "製作詐騙應用程式",
+      "cases": 2,
+      "weighted": 4.3
+    },
+    {
+      "id": "T0014",
+      "name": "使用線上網路傳遞",
+      "cases": 199,
+      "weighted": 1236.5
+    },
+    {
+      "id": "T0014.001",
+      "name": "投放社群媒體廣告",
+      "cases": 919,
+      "weighted": 5903.8
+    },
+    {
+      "id": "T0014.002",
+      "name": "群發電子郵件",
+      "cases": 99,
+      "weighted": 292.9
+    },
+    {
+      "id": "T0014.003",
+      "name": "使用即時通訊軟體",
+      "cases": 1030,
+      "weighted": 5174.9
+    },
+    {
+      "id": "T0014.004",
+      "name": "發布社群媒體文章",
+      "cases": 1029,
+      "weighted": 9595.1
+    },
+    {
+      "id": "T0014.005",
+      "name": "發布於網拍平台",
+      "cases": 399,
+      "weighted": 4866.0
+    },
+    {
+      "id": "T0015",
+      "name": "使用通訊設備傳遞",
+      "cases": 668,
+      "weighted": 2032.9
+    },
+    {
+      "id": "T0015.002",
+      "name": "進行簡訊轟炸",
+      "cases": 25,
+      "weighted": 38.6
+    },
+    {
+      "id": "T0016",
+      "name": "進行實體接觸",
+      "cases": 80,
+      "weighted": 239.0
+    },
+    {
+      "id": "T0016.001",
+      "name": "寄送實體郵件",
+      "cases": 38,
+      "weighted": 74.7
+    },
+    {
+      "id": "T0016.002",
+      "name": "舉辦活動邀請被害者",
+      "cases": 12,
+      "weighted": 34.7
+    },
+    {
+      "id": "T0016.003",
+      "name": "實地拜訪被害者",
+      "cases": 65,
+      "weighted": 164.8
+    },
+    {
+      "id": "T0017.001",
+      "name": "以高報酬利誘",
+      "cases": 870,
+      "weighted": 8637.2
+    },
+    {
+      "id": "T0017.002",
+      "name": "建立情感依附",
+      "cases": 399,
+      "weighted": 2756.3
+    },
+    {
+      "id": "T0017.003",
+      "name": "以性或健康相關誘因引誘",
+      "cases": 55,
+      "weighted": 440.5
+    },
+    {
+      "id": "T0017.004",
+      "name": "騙取信任",
+      "cases": 407,
+      "weighted": 1084.4
+    },
+    {
+      "id": "T0017.005",
+      "name": "製造時間壓力",
+      "cases": 494,
+      "weighted": 2794.8
+    },
+    {
+      "id": "T0017.006",
+      "name": "恐嚇施壓",
+      "cases": 825,
+      "weighted": 3603.6
+    },
+    {
+      "id": "T0018.002",
+      "name": "利用日常活動或習慣操作",
+      "cases": 25,
+      "weighted": 26.6
+    },
+    {
+      "id": "T0018.003",
+      "name": "假借權威要求配合",
+      "cases": 39,
+      "weighted": 53.8
+    },
+    {
+      "id": "T0018.004",
+      "name": "以省略安全步驟為誘因",
+      "cases": 2,
+      "weighted": 3.3
+    },
+    {
+      "id": "T0019.001",
+      "name": "盜取個資",
+      "cases": 17,
+      "weighted": 51.5
+    },
+    {
+      "id": "T0019.002",
+      "name": "盜取密碼",
+      "cases": 22,
+      "weighted": 22.0
+    },
+    {
+      "id": "T0019.003",
+      "name": "偽冒外表/聲音",
+      "cases": 3,
+      "weighted": 3.0
+    },
+    {
+      "id": "T0020.001",
+      "name": "冒名政府機構或代表",
+      "cases": 457,
+      "weighted": 1347.6
+    },
+    {
+      "id": "T0020.002",
+      "name": "冒名非政府機構或代表",
+      "cases": 1538,
+      "weighted": 11465.9
+    },
+    {
+      "id": "T0020.003",
+      "name": "冒名知名人物",
+      "cases": 50,
+      "weighted": 348.3
+    },
+    {
+      "id": "T0020.004",
+      "name": "假借法律義務施壓",
+      "cases": 398,
+      "weighted": 1351.1
+    },
+    {
+      "id": "T0020.005",
+      "name": "假借宗教名義",
+      "cases": 47,
+      "weighted": 56.2
+    },
+    {
+      "id": "T0020.006",
+      "name": "假借公益勸募",
+      "cases": 13,
+      "weighted": 15.6
+    },
+    {
+      "id": "T0021",
+      "name": "下載應用程式",
+      "cases": 77,
+      "weighted": 358.5
+    },
+    {
+      "id": "T0021.001",
+      "name": "下載投資看盤軟體",
+      "cases": 137,
+      "weighted": 1766.5
+    },
+    {
+      "id": "T0021.002",
+      "name": "下載社群交友軟體",
+      "cases": 8,
+      "weighted": 76.4
+    },
+    {
+      "id": "T0021.003",
+      "name": "下載博弈軟體",
+      "cases": 7,
+      "weighted": 29.6
+    },
+    {
+      "id": "T0022",
+      "name": "邀請瀏覽網站",
+      "cases": 2790,
+      "weighted": 22817.5
+    },
+    {
+      "id": "T0023",
+      "name": "邀請至其他通訊軟體",
+      "cases": 2649,
+      "weighted": 19460.6
+    },
+    {
+      "id": "T0024",
+      "name": "邀請進入群組",
+      "cases": 533,
+      "weighted": 4363.2
+    },
+    {
+      "id": "T0025",
+      "name": "邀約實體見面",
+      "cases": 382,
+      "weighted": 3834.6
+    },
+    {
+      "id": "T0026",
+      "name": "邀約對話",
+      "cases": 868,
+      "weighted": 4976.5
+    },
+    {
+      "id": "T0027",
+      "name": "要求聯繫新的人員",
+      "cases": 1690,
+      "weighted": 14736.0
+    },
+    {
+      "id": "T0028",
+      "name": "要求保密",
+      "cases": 72,
+      "weighted": 254.5
+    },
+    {
+      "id": "T0029",
+      "name": "要求開設帳號/加入會員",
+      "cases": 434,
+      "weighted": 4935.0
+    },
+    {
+      "id": "T0030",
+      "name": "要求提供或開設金融帳戶/工具",
+      "cases": 904,
+      "weighted": 3961.7
+    },
+    {
+      "id": "T0031",
+      "name": "要求提供身分證件或機敏資料",
+      "cases": 748,
+      "weighted": 4773.7
+    },
+    {
+      "id": "T0032",
+      "name": "要求簽立合約或文件",
+      "cases": 112,
+      "weighted": 552.7
+    },
+    {
+      "id": "T0033",
+      "name": "要求資金轉移",
+      "cases": 1911,
+      "weighted": 14425.2
+    },
+    {
+      "id": "T0034",
+      "name": "騙取金錢",
+      "cases": 8,
+      "weighted": 26.9
+    },
+    {
+      "id": "T0034.001",
+      "name": "有交易行為",
+      "cases": 2399,
+      "weighted": 20645.0
+    },
+    {
+      "id": "T0034.002",
+      "name": "單方面資金轉移",
+      "cases": 4641,
+      "weighted": 27395.2
+    },
+    {
+      "id": "T0035",
+      "name": "騙取金融工具",
+      "cases": 73,
+      "weighted": 313.9
+    },
+    {
+      "id": "T0035.001",
+      "name": "取得存摺印章",
+      "cases": 43,
+      "weighted": 153.8
+    },
+    {
+      "id": "T0035.002",
+      "name": "取得金融卡及密碼",
+      "cases": 1493,
+      "weighted": 6536.6
+    },
+    {
+      "id": "T0035.003",
+      "name": "取得網路銀行存取權",
+      "cases": 372,
+      "weighted": 2317.0
+    },
+    {
+      "id": "T0036.001",
+      "name": "取得身分證件",
+      "cases": 146,
+      "weighted": 631.3
+    },
+    {
+      "id": "T0036.002",
+      "name": "取得個人資料",
+      "cases": 769,
+      "weighted": 3376.7
+    },
+    {
+      "id": "T0036.003",
+      "name": "取得資通設備或帳號存取權",
+      "cases": 407,
+      "weighted": 1182.3
+    },
+    {
+      "id": "T0037",
+      "name": "人口販運",
+      "cases": 1,
+      "weighted": 3.7
+    },
+    {
+      "id": "T0038",
+      "name": "持續互動",
+      "cases": 772,
+      "weighted": 6298.2
+    },
+    {
+      "id": "T0039",
+      "name": "誘導受害者引介親友",
+      "cases": 14,
+      "weighted": 44.4
+    },
+    {
+      "id": "T0040",
+      "name": "擴展不同平台活動",
+      "cases": 1,
+      "weighted": 2.1
+    },
+    {
+      "id": "T0043",
+      "name": "擴展實體地理範圍",
+      "cases": 1,
+      "weighted": 1.0
+    },
+    {
+      "id": "T0045",
+      "name": "受害者加入詐騙活動",
+      "cases": 28,
+      "weighted": 140.6
+    },
+    {
+      "id": "T0047",
+      "name": "隱藏人流",
+      "cases": 2,
+      "weighted": 3.1
+    },
+    {
+      "id": "T0047.001",
+      "name": "冒用他人身分",
+      "cases": 17,
+      "weighted": 75.7
+    },
+    {
+      "id": "T0047.002",
+      "name": "使用虛擬身分",
+      "cases": 2,
+      "weighted": 2.2
+    },
+    {
+      "id": "T0047.003",
+      "name": "使用空殼公司",
+      "cases": 2,
+      "weighted": 3.1
+    },
+    {
+      "id": "T0047.005",
+      "name": "利用代理人進行活動",
+      "cases": 7,
+      "weighted": 21.6
+    },
+    {
+      "id": "T0048.002",
+      "name": "銷毀身分文件或證據",
+      "cases": 1,
+      "weighted": 1.0
+    },
+    {
+      "id": "T0048.003",
+      "name": "更改社交媒體帳號",
+      "cases": 8,
+      "weighted": 33.7
+    },
+    {
+      "id": "T0048.004",
+      "name": "停用或移除社交媒體帳號",
+      "cases": 79,
+      "weighted": 611.2
+    },
+    {
+      "id": "T0048.005",
+      "name": "變更駐地場所",
+      "cases": 1,
+      "weighted": 1.0
+    },
+    {
+      "id": "T0049.001",
+      "name": "使用人頭電話號碼",
+      "cases": 2,
+      "weighted": 2.0
+    },
+    {
+      "id": "T0049.002",
+      "name": "使用假電話號碼",
+      "cases": 3,
+      "weighted": 9.6
+    },
+    {
+      "id": "T0049.004",
+      "name": "多層邀請",
+      "cases": 4,
+      "weighted": 45.8
+    },
+    {
+      "id": "T0049.008",
+      "name": "合法掩護",
+      "cases": 1,
+      "weighted": 1.5
+    },
+    {
+      "id": "T0050.001",
+      "name": "下架廣告",
+      "cases": 3,
+      "weighted": 8.9
+    },
+    {
+      "id": "T0050.003",
+      "name": "更改網頁內容",
+      "cases": 3,
+      "weighted": 16.6
+    },
+    {
+      "id": "T0050.005",
+      "name": "消除數位足跡",
+      "cases": 15,
+      "weighted": 199.1
+    },
+    {
+      "id": "T0054",
+      "name": "使用人頭或虛擬帳戶",
+      "cases": 13,
+      "weighted": 57.5
+    },
+    {
+      "id": "T0055",
+      "name": "使用公司或國外帳戶",
+      "cases": 2,
+      "weighted": 61.0
+    },
+    {
+      "id": "T0056",
+      "name": "使用加密貨幣",
+      "cases": 3,
+      "weighted": 25.4
+    },
+    {
+      "id": "T0061",
+      "name": "要求購買通貨商品",
+      "cases": 23,
+      "weighted": 131.8
+    },
+    {
+      "id": "T0061.001",
+      "name": "要求購買點數卡",
+      "cases": 600,
+      "weighted": 4979.0
+    },
+    {
+      "id": "T0061.002",
+      "name": "要求購買殯葬相關商品",
+      "cases": 7,
+      "weighted": 18.1
+    },
+    {
+      "id": "T0062",
+      "name": "製作虛擬人設",
+      "cases": 79,
+      "weighted": 455.3
+    },
+    {
+      "id": "T0062.001",
+      "name": "製作假帳號",
+      "cases": 769,
+      "weighted": 3661.4
+    },
+    {
+      "id": "T0062.002",
+      "name": "製作假電話號碼（偽基地台、貓池）",
+      "cases": 8,
+      "weighted": 8.0
+    },
+    {
+      "id": "T0062.003",
+      "name": "製作假電子郵件信箱",
+      "cases": 4,
+      "weighted": 4.0
+    }
+  ],
+  "scripts": {
+    "S0001": {
+      "subset_cases": 300,
+      "stages": {
+        "S0001.01": {
+          "T0009.011": "50.0%",
+          "T0062.001": "3.0%",
+          "T0014.001": "10.3%",
+          "T0014.004": "33.3%",
+          "T0017.004": "1.0%",
+          "T0047.002": "0.0%"
+        },
+        "S0001.02": {
+          "T0017.004": "1.0%",
+          "T0020.004": "0.7%",
+          "T0034.001": "76.0%"
+        },
+        "S0001.03": {
+          "T0009.010": "0.0%",
+          "T0018.001": "0.0%",
+          "T0018.002": "0.0%",
+          "T0019": "0.0%",
+          "T0030": "3.3%",
+          "T0035.003": "5.7%"
+        },
+        "S0001.04": {
+          "T0034.002": "19.0%",
+          "T0047": "0.0%",
+          "T0048": "0.0%",
+          "T0048.004": "1.7%",
+          "T0049": "0.0%",
+          "T0050": "0.0%",
+          "T0050.005": "0.7%"
+        }
+      }
+    },
+    "S0002": {
+      "subset_cases": 300,
+      "stages": {
+        "S0002.01": {
+          "T0009.002": "87.3%",
+          "T0017.001": "74.3%",
+          "T0014.001": "22.7%",
+          "T0022": "39.7%"
+        },
+        "S0002.02": {
+          "T0024": "38.3%",
+          "T0029": "31.3%",
+          "T0023": "37.3%",
+          "T0033": "31.3%",
+          "T0034.002": "94.3%"
+        },
+        "S0002.03": {
+          "T0009.002": "87.3%",
+          "T0033": "31.3%",
+          "T0034.002": "94.3%"
+        }
+      }
+    },
+    "S0003": {
+      "subset_cases": 300,
+      "stages": {
+        "S0003.01": {
+          "T0005": "0.0%",
+          "T0005.003": "0.0%",
+          "T0009.002": "81.7%",
+          "T0016": "0.0%",
+          "T0017": "0.0%",
+          "T0017.001": "64.7%",
+          "T0017.004": "1.3%",
+          "T0025": "10.3%",
+          "T0026": "0.7%",
+          "T0038": "27.7%"
+        },
+        "S0003.02": {
+          "T0017.006": "1.3%",
+          "T0033": "37.0%",
+          "T0034": "0.0%",
+          "T0034.002": "95.3%"
+        },
+        "S0003.03": {
+          "T0005": "0.0%",
+          "T0008": "0.3%",
+          "T0009": "0.0%",
+          "T0017": "0.0%",
+          "T0034": "0.0%"
+        }
+      }
+    },
+    "S0004": {
+      "subset_cases": 300,
+      "stages": {
+        "S0004.01": {
+          "T0009.003": "55.0%",
+          "T0011.005": "80.7%",
+          "T0012": "14.3%",
+          "T0014.002": "6.0%",
+          "T0017": "0.0%",
+          "T0018": "0.0%",
+          "T0020.002": "9.3%",
+          "T0022": "91.0%",
+          "T0031": "5.3%",
+          "T0036.002": "43.7%"
+        },
+        "S0004.02": {
+          "T0030": "1.0%",
+          "T0031": "5.3%",
+          "T0035.002": "55.3%",
+          "T0036": "0.0%"
+        },
+        "S0004.03": {
+          "T0019.001": "0.3%",
+          "T0019.002": "0.0%",
+          "T0019.003": "0.0%",
+          "T0034.002": "70.7%",
+          "T0035": "0.0%",
+          "T0035.001": "0.0%",
+          "T0035.002": "55.3%",
+          "T0035.003": "8.0%",
+          "T0036.003": "6.7%"
+        }
+      }
+    },
+    "S0005": {
+      "subset_cases": 300,
+      "stages": {
+        "S0005.01": {
+          "T0009.007": "94.0%",
+          "T0014.001": "46.0%",
+          "T0014.003": "17.7%"
+        },
+        "S0005.02": {
+          "T0031": "34.3%",
+          "T0030": "42.3%",
+          "T0023": "48.0%"
+        },
+        "S0005.03": {
+          "T0035.002": "31.3%",
+          "T0035.003": "22.0%",
+          "T0033": "19.7%",
+          "T0034.002": "53.7%"
+        }
+      }
+    },
+    "S0006": {
+      "subset_cases": 300,
+      "stages": {
+        "S0006.01": {
+          "T0020.001": "84.3%",
+          "T0015": "83.3%",
+          "T0020.004": "76.0%",
+          "T0017.006": "76.0%"
+        },
+        "S0006.02": {
+          "T0020.004": "76.0%",
+          "T0033": "19.3%",
+          "T0034.002": "74.3%",
+          "T0035.002": "45.0%",
+          "T0030": "18.7%"
+        },
+        "S0006.03": {
+          "T0023": "59.3%",
+          "T0026": "41.0%",
+          "T0034.002": "74.3%"
+        }
+      }
+    },
+    "S0007": {
+      "subset_cases": 300,
+      "stages": {
+        "S0007.01": {
+          "T0009": "0.7%",
+          "T0014": "3.7%",
+          "T0014.004": "10.0%",
+          "T0017.001": "15.3%"
+        },
+        "S0007.02": {
+          "T0009.003": "94.7%",
+          "T0014": "3.7%",
+          "T0017": "0.0%",
+          "T0017.001": "15.3%",
+          "T0030": "2.0%",
+          "T0031": "6.0%",
+          "T0036.002": "37.3%"
+        },
+        "S0007.03": {
+          "T0012": "12.3%",
+          "T0017": "0.0%",
+          "T0017.004": "0.7%",
+          "T0017.005": "7.3%",
+          "T0022": "78.3%",
+          "T0029": "1.3%",
+          "T0030": "2.0%",
+          "T0033": "12.0%",
+          "T0034.002": "66.3%"
+        },
+        "S0007.04": {
+          "T0034": "0.7%",
+          "T0034.002": "66.3%",
+          "T0047": "0.0%",
+          "T0048": "0.0%",
+          "T0049": "0.0%",
+          "T0050": "0.0%"
+        }
+      }
+    },
+    "S0008": {
+      "subset_cases": 300,
+      "stages": {
+        "S0008.01": {
+          "T0009.011": "4.7%",
+          "T0014": "6.0%",
+          "T0015": "1.3%",
+          "T0017.004": "1.7%",
+          "T0026": "38.7%"
+        },
+        "S0008.02": {
+          "T0012": "0.0%",
+          "T0012.001": "0.0%",
+          "T0012.002": "0.0%",
+          "T0022": "68.0%",
+          "T0029": "1.3%",
+          "T0031": "10.3%",
+          "T0036.002": "6.0%"
+        },
+        "S0008.03": {
+          "T0009.009": "0.7%",
+          "T0012": "0.0%",
+          "T0014": "6.0%",
+          "T0020.002": "70.3%",
+          "T0030": "7.0%",
+          "T0031": "10.3%",
+          "T0033": "25.0%",
+          "T0034": "0.0%",
+          "T0034.002": "30.3%",
+          "T0036.001": "0.3%",
+          "T0036.002": "6.0%"
+        },
+        "S0008.04": {
+          "T0005": "0.0%",
+          "T0005.002": "0.0%",
+          "T0018.001": "0.0%",
+          "T0018.003": "0.0%",
+          "T0020.002": "70.3%",
+          "T0030": "7.0%",
+          "T0038": "1.7%",
+          "T0054": "0.0%"
+        }
+      }
+    },
+    "S0009": {
+      "subset_cases": 300,
+      "stages": {
+        "S0009.01": {
+          "T0009.005": "92.3%",
+          "T0014": "0.7%",
+          "T0014.004": "26.3%",
+          "T0024": "18.7%"
+        },
+        "S0009.02": {
+          "T0017.001": "17.0%",
+          "T0017.004": "1.3%",
+          "T0030": "34.7%",
+          "T0033": "29.0%",
+          "T0034.001": "2.0%",
+          "T0053": "0.0%",
+          "T0061": "1.3%"
+        },
+        "S0009.03": {
+          "T0047": "0.0%",
+          "T0048": "0.0%",
+          "T0048.004": "0.3%",
+          "T0049": "0.0%",
+          "T0050": "0.0%"
+        }
+      }
+    },
+    "S0010": {
+      "subset_cases": 300,
+      "stages": {
+        "S0010.01": {
+          "T0009.001": "59.3%",
+          "T0062.001": "24.3%",
+          "T0014.003": "15.0%"
+        },
+        "S0010.02": {
+          "T0038": "41.0%",
+          "T0017.002": "50.0%",
+          "T0023": "30.7%"
+        },
+        "S0010.03": {
+          "T0061.001": "28.0%",
+          "T0033": "34.3%",
+          "T0034.002": "80.0%"
+        }
+      }
+    },
+    "S0011": {
+      "subset_cases": 300,
+      "stages": {
+        "S0011.01": {
+          "T0009.011": "60.7%",
+          "T0014.001": "52.3%",
+          "T0014.004": "29.0%"
+        },
+        "S0011.02": {
+          "T0022": "33.0%",
+          "T0023": "32.3%",
+          "T0033": "35.0%",
+          "T0034.001": "55.0%"
+        },
+        "S0011.03": {
+          "T0034.002": "36.3%",
+          "T0033": "35.0%"
+        }
+      }
+    },
+    "S0012": {
+      "subset_cases": 300,
+      "stages": {
+        "S0012.01": {
+          "T0062.001": "6.3%",
+          "T0014": "2.0%",
+          "T0014.001": "15.7%",
+          "T0014.003": "17.0%",
+          "T0014.004": "17.0%",
+          "T0017": "0.0%",
+          "T0020.001": "4.7%",
+          "T0026": "4.3%"
+        },
+        "S0012.02": {
+          "T0009": "2.7%",
+          "T0062.001": "6.3%",
+          "T0017": "0.0%",
+          "T0017.001": "5.7%",
+          "T0018": "0.0%",
+          "T0030": "57.3%",
+          "T0031": "12.7%",
+          "T0035": "5.3%",
+          "T0035.002": "65.0%",
+          "T0036": "0.0%"
+        }
+      }
+    },
+    "S0013": {
+      "subset_cases": 300,
+      "stages": {
+        "S0013.01": {
+          "T0009.001": "41.7%",
+          "T0062.001": "13.7%",
+          "T0014": "1.3%",
+          "T0014.001": "5.3%",
+          "T0014.004": "5.3%",
+          "T0017": "0.0%",
+          "T0017.003": "10.0%",
+          "T0018": "0.0%",
+          "T0029": "16.3%"
+        },
+        "S0013.02": {
+          "T0062.001": "13.7%",
+          "T0012": "0.0%",
+          "T0014": "1.3%",
+          "T0017": "0.0%",
+          "T0017.003": "10.0%",
+          "T0023": "60.0%",
+          "T0029": "16.3%",
+          "T0030": "1.3%",
+          "T0033": "33.7%",
+          "T0034.002": "96.3%"
+        },
+        "S0013.03": {
+          "T0062": "1.0%",
+          "T0012": "0.0%",
+          "T0017": "0.0%",
+          "T0017.001": "7.0%",
+          "T0018": "0.0%",
+          "T0033": "33.7%",
+          "T0034": "0.0%",
+          "T0034.002": "96.3%"
+        },
+        "S0013.04": {
+          "T0047": "0.0%",
+          "T0048": "0.0%",
+          "T0048.004": "0.0%",
+          "T0049": "0.0%",
+          "T0050": "0.0%",
+          "T0050.005": "0.0%"
+        }
+      }
+    },
+    "S0014": {
+      "subset_cases": 161,
+      "stages": {
+        "S0014.01": {
+          "T0009": "9.3%",
+          "T0014.003": "38.5%",
+          "T0017": "0.0%",
+          "T0017.004": "34.2%",
+          "T0018.001": "0.0%",
+          "T0022": "11.2%",
+          "T0033": "13.7%",
+          "T0034.002": "69.6%",
+          "T0036.003": "32.9%"
+        },
+        "S0014.02": {
+          "T0017.004": "34.2%",
+          "T0019.001": "1.9%",
+          "T0019.002": "6.8%",
+          "T0031": "4.3%",
+          "T0036.003": "32.9%"
+        }
+      }
+    },
+    "S0015": {
+      "subset_cases": 256,
+      "stages": {
+        "S0015.01": {
+          "T0005": "0.0%",
+          "T0009.011": "0.8%",
+          "T0014.003": "30.5%",
+          "T0017.004": "37.5%",
+          "T0020": "0.0%",
+          "T0020.001": "0.4%",
+          "T0020.002": "7.8%",
+          "T0024": "9.0%"
+        },
+        "S0015.02": {
+          "T0017.005": "14.4%",
+          "T0018.001": "0.0%",
+          "T0018.003": "7.8%",
+          "T0033": "21.5%",
+          "T0034.002": "88.3%"
+        },
+        "S0015.03": {
+          "T0033": "21.5%",
+          "T0034.002": "88.3%",
+          "T0047": "0.0%",
+          "T0048": "0.0%",
+          "T0049": "0.0%",
+          "T0050": "0.0%",
+          "T0055": "0.4%"
+        }
+      }
+    },
+    "S0016": {
+      "subset_cases": 300,
+      "stages": {
+        "S0016.01": {
+          "T0009.011": "56.3%",
+          "T0014.005": "13.0%",
+          "T0017.001": "3.0%",
+          "T0061.001": "8.3%"
+        },
+        "S0016.02": {
+          "T0009.011": "56.3%",
+          "T0012": "1.3%",
+          "T0022": "10.7%",
+          "T0061.001": "8.3%"
+        },
+        "S0016.03": {
+          "T0009.008": "3.3%",
+          "T0014": "4.7%",
+          "T0015": "0.3%",
+          "T0017": "0.0%",
+          "T0017.006": "1.7%",
+          "T0031": "1.3%",
+          "T0033": "15.0%",
+          "T0034.002": "8.3%",
+          "T0036.001": "0.7%",
+          "T0036.002": "1.7%"
+        }
+      }
+    },
+    "S0017": {
+      "subset_cases": 300,
+      "stages": {
+        "S0017.01": {
+          "T0009.006": "52.3%",
+          "T0014.001": "35.0%",
+          "T0014.004": "19.0%"
+        },
+        "S0017.02": {
+          "T0030": "42.7%",
+          "T0031": "26.0%",
+          "T0035.002": "55.3%"
+        },
+        "S0017.03": {
+          "T0034.002": "47.3%",
+          "T0023": "46.7%"
+        }
+      }
+    },
+    "S0018": {
+      "subset_cases": 101,
+      "stages": {
+        "S0018.01": {
+          "T0009.011": "54.5%",
+          "T0014": "3.0%",
+          "T0015": "5.0%",
+          "T0017": "0.0%",
+          "T0017.004": "9.9%",
+          "T0018": "0.0%",
+          "T0019": "0.0%",
+          "T0020": "0.0%",
+          "T0020.002": "5.0%",
+          "T0030": "3.0%",
+          "T0031": "2.0%",
+          "T0034": "0.0%",
+          "T0035": "0.0%",
+          "T0036": "0.0%"
+        },
+        "S0018.02": {
+          "T0062": "2.0%",
+          "T0017": "0.0%",
+          "T0017.004": "9.9%",
+          "T0020.002": "5.0%",
+          "T0030": "3.0%",
+          "T0032": "7.9%",
+          "T0034": "0.0%"
+        },
+        "S0018.03": {
+          "T0009.002": "4.0%",
+          "T0009.011": "54.5%",
+          "T0020.002": "5.0%",
+          "T0028": "1.0%",
+          "T0029": "1.0%",
+          "T0033": "20.8%",
+          "T0034": "0.0%",
+          "T0034.002": "18.8%",
+          "T0050": "0.0%",
+          "T0050.005": "0.0%"
+        }
+      }
+    },
+    "S0019": {
+      "subset_cases": 54,
+      "stages": {
+        "S0019.01": {
+          "T0009.003": "48.1%",
+          "T0062.001": "3.7%",
+          "T0014.004": "18.5%",
+          "T0017.001": "70.4%",
+          "T0026": "1.8%"
+        },
+        "S0019.02": {
+          "T0062.001": "3.7%",
+          "T0014.003": "11.1%",
+          "T0017": "0.0%",
+          "T0017.001": "70.4%",
+          "T0017.004": "3.7%",
+          "T0024": "20.4%",
+          "T0026": "1.8%",
+          "T0030": "0.0%",
+          "T0033": "48.1%",
+          "T0034": "0.0%",
+          "T0034.002": "92.6%",
+          "T0049.006": "0.0%"
+        },
+        "S0019.03": {
+          "T0062.001": "3.7%",
+          "T0017": "0.0%",
+          "T0017.001": "70.4%",
+          "T0033": "48.1%",
+          "T0034.001": "1.8%",
+          "T0038": "37.0%"
+        },
+        "S0019.04": {
+          "T0047": "0.0%",
+          "T0048": "0.0%",
+          "T0048.004": "0.0%",
+          "T0049": "0.0%",
+          "T0050": "0.0%"
+        }
+      }
+    },
+    "S0020": {
+      "subset_cases": 74,
+      "stages": {
+        "S0020.01": {
+          "T0009": "9.5%",
+          "T0009.007": "18.9%",
+          "T0014": "1.4%",
+          "T0014.001": "29.7%",
+          "T0014.004": "18.9%",
+          "T0026": "1.4%"
+        },
+        "S0020.02": {
+          "T0009": "9.5%",
+          "T0009.005": "13.5%",
+          "T0014": "1.4%",
+          "T0014.001": "29.7%",
+          "T0017": "0.0%",
+          "T0017.001": "29.7%",
+          "T0030": "28.4%",
+          "T0033": "2.7%"
+        },
+        "S0020.03": {
+          "T0036.003": "9.5%",
+          "T0047": "0.0%",
+          "T0048": "0.0%",
+          "T0049": "0.0%",
+          "T0050": "0.0%"
+        }
+      }
+    },
+    "S0021": {
+      "subset_cases": 42,
+      "stages": {
+        "S0021.01": {
+          "T0009.011": "28.6%",
+          "T0016.001": "7.1%",
+          "T0034": "0.0%",
+          "T0034.001": "61.9%",
+          "T0034.002": "38.1%"
+        },
+        "S0021.02": {
+          "T0009.009": "28.6%",
+          "T0062": "0.0%",
+          "T0011": "0.0%",
+          "T0034": "0.0%",
+          "T0034.001": "61.9%",
+          "T0034.002": "38.1%"
+        }
+      }
+    },
+    "S0022": {
+      "subset_cases": 300,
+      "stages": {
+        "S0022.01": {
+          "T0009": "1.7%",
+          "T0009.002": "0.7%",
+          "T0009.005": "1.0%",
+          "T0014": "1.0%",
+          "T0017": "0.0%",
+          "T0017.001": "5.0%",
+          "T0020": "0.0%",
+          "T0021": "0.7%",
+          "T0028": "0.0%",
+          "T0030": "0.3%",
+          "T0034": "0.0%",
+          "T0036": "0.0%",
+          "T0041": "0.0%",
+          "T0042": "0.0%",
+          "T0045": "0.0%",
+          "T0051": "0.0%",
+          "T0058": "0.0%",
+          "T0060": "0.0%"
+        },
+        "S0022.02": {
+          "T0014": "1.0%",
+          "T0015": "3.3%",
+          "T0017": "0.0%",
+          "T0017.001": "5.0%",
+          "T0017.004": "3.3%",
+          "T0018": "0.0%",
+          "T0020.002": "6.3%",
+          "T0034": "0.0%",
+          "T0034.001": "76.7%",
+          "T0035": "0.0%",
+          "T0039": "0.3%",
+          "T0045": "0.0%"
+        },
+        "S0022.03": {
+          "T0009.006": "0.3%",
+          "T0009.008": "0.7%",
+          "T0017.006": "2.0%",
+          "T0020.001": "0.0%",
+          "T0020.002": "6.3%",
+          "T0020.004": "0.0%",
+          "T0034": "0.0%",
+          "T0034.002": "17.7%"
+        },
+        "S0022.04": {
+          "T0009.007": "0.7%",
+          "T0017.001": "5.0%",
+          "T0020.002": "6.3%",
+          "T0027": "2.3%",
+          "T0030": "0.3%",
+          "T0033": "25.0%",
+          "T0034": "0.0%",
+          "T0038": "10.3%"
+        }
+      }
+    }
+  },
+  "script_rows": [
+    {
+      "id": "S0001",
+      "name": "網路購物詐騙",
+      "name_en": "Online Shopping Fraud",
+      "coverage": "97.7%",
+      "subset_cases": 300
+    },
+    {
+      "id": "S0002",
+      "name": "假投資詐騙",
+      "name_en": "Fake Investment Fraud",
+      "coverage": "99.0%",
+      "subset_cases": 300
+    },
+    {
+      "id": "S0003",
+      "name": "假交友(投資詐財)詐騙",
+      "name_en": "Romance then Investment Fraud",
+      "coverage": "99.0%",
+      "subset_cases": 300
+    },
+    {
+      "id": "S0004",
+      "name": "釣魚連結詐騙",
+      "name_en": "Phishing Link Fraud",
+      "coverage": "100.0%",
+      "subset_cases": 300
+    },
+    {
+      "id": "S0005",
+      "name": "假借銀行貸款詐騙",
+      "name_en": "Fake Bank Loan Fraud",
+      "coverage": "98.7%",
+      "subset_cases": 300
+    },
+    {
+      "id": "S0006",
+      "name": "假檢警詐騙",
+      "name_en": "Fake Police and Prosecutor Fraud",
+      "coverage": "99.7%",
+      "subset_cases": 300
+    },
+    {
+      "id": "S0007",
+      "name": "假中獎通知詐騙",
+      "name_en": "Fake Prize Notification Fraud",
+      "coverage": "99.3%",
+      "subset_cases": 300
+    },
+    {
+      "id": "S0008",
+      "name": "假買家騙賣家詐騙",
+      "name_en": "Fake Buyer Fraud",
+      "coverage": "93.7%",
+      "subset_cases": 300
+    },
+    {
+      "id": "S0009",
+      "name": "假求職詐騙",
+      "name_en": "Fake Job Offer Fraud",
+      "coverage": "99.0%",
+      "subset_cases": 300
+    },
+    {
+      "id": "S0010",
+      "name": "假交友(徵婚詐財)詐騙",
+      "name_en": "Romance Marriage Fraud",
+      "coverage": "98.0%",
+      "subset_cases": 300
+    },
+    {
+      "id": "S0011",
+      "name": "假廣告詐騙",
+      "name_en": "Fake Advertisement Fraud",
+      "coverage": "98.7%",
+      "subset_cases": 300
+    },
+    {
+      "id": "S0012",
+      "name": "騙取金融帳戶(卡片)詐騙",
+      "name_en": "Financial Account or Card Theft Fraud",
+      "coverage": "92.7%",
+      "subset_cases": 300
+    },
+    {
+      "id": "S0013",
+      "name": "色情應召詐財詐騙",
+      "name_en": "Sexual Escort Fraud",
+      "coverage": "99.3%",
+      "subset_cases": 300
+    },
+    {
+      "id": "S0014",
+      "name": "盜(冒)用 LINE 帳號詐騙",
+      "name_en": "Stolen or Impersonated LINE Account Fraud",
+      "coverage": "98.1%",
+      "subset_cases": 161
+    },
+    {
+      "id": "S0015",
+      "name": "猜猜我是誰詐騙",
+      "name_en": "Guess Who I Am Fraud",
+      "coverage": "97.7%",
+      "subset_cases": 256
+    },
+    {
+      "id": "S0016",
+      "name": "虛擬遊戲詐騙",
+      "name_en": "Virtual Game Fraud",
+      "coverage": "78.3%",
+      "subset_cases": 300
+    },
+    {
+      "id": "S0017",
+      "name": "假慈善機關(急難救助)詐騙",
+      "name_en": "Fake Charity or Emergency Relief Fraud",
+      "coverage": "97.7%",
+      "subset_cases": 300
+    },
+    {
+      "id": "S0018",
+      "name": "假推銷詐騙",
+      "name_en": "Fake Sales Pitch Fraud",
+      "coverage": "86.1%",
+      "subset_cases": 101
+    },
+    {
+      "id": "S0019",
+      "name": "六合彩詐騙",
+      "name_en": "Lottery Tip Fraud",
+      "coverage": "98.2%",
+      "subset_cases": 54
+    },
+    {
+      "id": "S0020",
+      "name": "收購郵銀簿(電信門號)詐騙",
+      "name_en": "Buying Passbooks or Phone Numbers Fraud",
+      "coverage": "90.5%",
+      "subset_cases": 74
+    },
+    {
+      "id": "S0021",
+      "name": "假快遞詐騙",
+      "name_en": "Fake Courier Fraud",
+      "coverage": "100.0%",
+      "subset_cases": 42
+    },
+    {
+      "id": "S0022",
+      "name": "假預付型消費詐騙",
+      "name_en": "Fake Prepaid Consumption Fraud",
+      "coverage": "94.7%",
+      "subset_cases": 300
+    }
+  ],
+  "category_lookup": {
+    "CHARITY": "0.67%",
+    "INVESTMENT": "19.46%",
+    "JOBS_AND_EMPLOYMENT": "2.05%",
+    "MONEY_MULES": "2.74%",
+    "PRODUCT_AND_SERVICE": "49.50%",
+    "ROMANCE": "11.28%",
+    "UNEXPECTED_MONEY": "1.17%",
+    "IMPERSONATION": "11.05%",
+    "THREAT_AND_EXTORTION": "0.15%",
+    "OTHER": "1.93%"
+  },
+  "category_model": {
+    "CHARITY": "0.05%",
+    "INVESTMENT": "19.60%",
+    "JOBS_AND_EMPLOYMENT": "0.87%",
+    "MONEY_MULES": "9.18%",
+    "PRODUCT_AND_SERVICE": "21.65%",
+    "ROMANCE": "7.64%",
+    "UNEXPECTED_MONEY": "3.59%",
+    "IMPERSONATION": "34.24%",
+    "THREAT_AND_EXTORTION": "1.26%",
+    "OTHER": "1.92%"
+  },
+  "category_lookup_cases": {
+    "CHARITY": 300,
+    "INVESTMENT": 780,
+    "JOBS_AND_EMPLOYMENT": 300,
+    "MONEY_MULES": 375,
+    "PRODUCT_AND_SERVICE": 2524,
+    "ROMANCE": 602,
+    "UNEXPECTED_MONEY": 369,
+    "IMPERSONATION": 2467,
+    "THREAT_AND_EXTORTION": 80,
+    "OTHER": 680
+  },
+  "category_model_cases": {
+    "CHARITY": 10,
+    "INVESTMENT": 930,
+    "JOBS_AND_EMPLOYMENT": 104,
+    "MONEY_MULES": 1250,
+    "PRODUCT_AND_SERVICE": 1577,
+    "ROMANCE": 428,
+    "UNEXPECTED_MONEY": 553,
+    "IMPERSONATION": 3056,
+    "THREAT_AND_EXTORTION": 102,
+    "OTHER": 467
+  },
+  "category_rows": [
+    {
+      "id": "CHARITY",
+      "lookup_cases": 300,
+      "lookup_weighted": 360.0,
+      "lookup": "0.67%",
+      "model_cases": 10,
+      "model_weighted": 25.7,
+      "model": "0.05%"
+    },
+    {
+      "id": "INVESTMENT",
+      "lookup_cases": 780,
+      "lookup_weighted": 10421.0,
+      "lookup": "19.46%",
+      "model_cases": 930,
+      "model_weighted": 10495.6,
+      "model": "19.60%"
+    },
+    {
+      "id": "JOBS_AND_EMPLOYMENT",
+      "lookup_cases": 300,
+      "lookup_weighted": 1097.0,
+      "lookup": "2.05%",
+      "model_cases": 104,
+      "model_weighted": 464.6,
+      "model": "0.87%"
+    },
+    {
+      "id": "MONEY_MULES",
+      "lookup_cases": 375,
+      "lookup_weighted": 1468.0,
+      "lookup": "2.74%",
+      "model_cases": 1250,
+      "model_weighted": 4916.4,
+      "model": "9.18%"
+    },
+    {
+      "id": "PRODUCT_AND_SERVICE",
+      "lookup_cases": 2524,
+      "lookup_weighted": 26504.0,
+      "lookup": "49.50%",
+      "model_cases": 1577,
+      "model_weighted": 11593.5,
+      "model": "21.65%"
+    },
+    {
+      "id": "ROMANCE",
+      "lookup_cases": 602,
+      "lookup_weighted": 6039.0,
+      "lookup": "11.28%",
+      "model_cases": 428,
+      "model_weighted": 4090.7,
+      "model": "7.64%"
+    },
+    {
+      "id": "UNEXPECTED_MONEY",
+      "lookup_cases": 369,
+      "lookup_weighted": 624.0,
+      "lookup": "1.17%",
+      "model_cases": 553,
+      "model_weighted": 1920.5,
+      "model": "3.59%"
+    },
+    {
+      "id": "IMPERSONATION",
+      "lookup_cases": 2467,
+      "lookup_weighted": 5915.0,
+      "lookup": "11.05%",
+      "model_cases": 3056,
+      "model_weighted": 18333.4,
+      "model": "34.24%"
+    },
+    {
+      "id": "THREAT_AND_EXTORTION",
+      "lookup_cases": 80,
+      "lookup_weighted": 80.0,
+      "lookup": "0.15%",
+      "model_cases": 102,
+      "model_weighted": 674.1,
+      "model": "1.26%"
+    },
+    {
+      "id": "OTHER",
+      "lookup_cases": 680,
+      "lookup_weighted": 1036.0,
+      "lookup": "1.93%",
+      "model_cases": 467,
+      "model_weighted": 1029.5,
+      "model": "1.92%"
+    }
+  ],
+  "family_rows": [
+    {
+      "family": "account_compromise",
+      "family_name": "帳戶侵害類",
+      "family_name_en": "Account compromise",
+      "category": "IMPERSONATION",
+      "cases": 300,
+      "weighted": 2228.0
+    },
+    {
+      "family": "account_compromise",
+      "family_name": "帳戶侵害類",
+      "family_name_en": "Account compromise",
+      "category": "MONEY_MULES",
+      "cases": 374,
+      "weighted": 1467.0
+    },
+    {
+      "family": "account_compromise",
+      "family_name": "帳戶侵害類",
+      "family_name_en": "Account compromise",
+      "category": "PRODUCT_AND_SERVICE",
+      "cases": 300,
+      "weighted": 1774.0
+    },
+    {
+      "family": "benefit_inducement",
+      "family_name": "利益誘導類",
+      "family_name_en": "Benefit inducement",
+      "category": "INVESTMENT",
+      "cases": 600,
+      "weighted": 10241.0
+    },
+    {
+      "family": "benefit_inducement",
+      "family_name": "利益誘導類",
+      "family_name_en": "Benefit inducement",
+      "category": "JOBS_AND_EMPLOYMENT",
+      "cases": 300,
+      "weighted": 1097.0
+    },
+    {
+      "family": "benefit_inducement",
+      "family_name": "利益誘導類",
+      "family_name_en": "Benefit inducement",
+      "category": "UNEXPECTED_MONEY",
+      "cases": 354,
+      "weighted": 609.0
+    },
+    {
+      "family": "emotional_manipulation",
+      "family_name": "情感操控類",
+      "family_name_en": "Emotional manipulation",
+      "category": "CHARITY",
+      "cases": 300,
+      "weighted": 360.0
+    },
+    {
+      "family": "emotional_manipulation",
+      "family_name": "情感操控類",
+      "family_name_en": "Emotional manipulation",
+      "category": "ROMANCE",
+      "cases": 600,
+      "weighted": 6037.0
+    },
+    {
+      "family": "identity_manipulation",
+      "family_name": "身分操控類",
+      "family_name_en": "Identity manipulation",
+      "category": "IMPERSONATION",
+      "cases": 717,
+      "weighted": 1605.0
+    },
+    {
+      "family": "transaction_fraud",
+      "family_name": "交易欺詐類",
+      "family_name_en": "Transaction fraud",
+      "category": "PRODUCT_AND_SERVICE",
+      "cases": 1643,
+      "weighted": 22693.0
+    },
+    {
+      "family": "無對應劇本",
+      "family_name": "無對應劇本",
+      "family_name_en": "No matching script",
+      "category": "IMPERSONATION",
+      "cases": 1450,
+      "weighted": 2082.0
+    },
+    {
+      "family": "無對應劇本",
+      "family_name": "無對應劇本",
+      "family_name_en": "No matching script",
+      "category": "INVESTMENT",
+      "cases": 180,
+      "weighted": 180.0
+    },
+    {
+      "family": "無對應劇本",
+      "family_name": "無對應劇本",
+      "family_name_en": "No matching script",
+      "category": "MONEY_MULES",
+      "cases": 1,
+      "weighted": 1.0
+    },
+    {
+      "family": "無對應劇本",
+      "family_name": "無對應劇本",
+      "family_name_en": "No matching script",
+      "category": "OTHER",
+      "cases": 680,
+      "weighted": 1036.0
+    },
+    {
+      "family": "無對應劇本",
+      "family_name": "無對應劇本",
+      "family_name_en": "No matching script",
+      "category": "PRODUCT_AND_SERVICE",
+      "cases": 581,
+      "weighted": 2037.0
+    },
+    {
+      "family": "無對應劇本",
+      "family_name": "無對應劇本",
+      "family_name_en": "No matching script",
+      "category": "ROMANCE",
+      "cases": 2,
+      "weighted": 2.0
+    },
+    {
+      "family": "無對應劇本",
+      "family_name": "無對應劇本",
+      "family_name_en": "No matching script",
+      "category": "THREAT_AND_EXTORTION",
+      "cases": 80,
+      "weighted": 80.0
+    },
+    {
+      "family": "無對應劇本",
+      "family_name": "無對應劇本",
+      "family_name_en": "No matching script",
+      "category": "UNEXPECTED_MONEY",
+      "cases": 15,
+      "weighted": 15.0
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+---
+type: technique
+id: T0065
+name: 以私密影像威脅勒索
+name_en: "Extort Victims with Intimate Images"
+tactic_id: TA0006
+description: |
+  詐騙者取得或偽稱持有受害者的私密影像、視訊截圖或裸聊紀錄，並以散布給親友、同學、同事或公開網路為威脅，要求付款或其他利益。
+
+  常見情境是先以交友、色情或視訊互動取得影像，再改以第三人出面索款。付款方式常見轉帳或購買點數。即使受害者已付款，威脅仍可能繼續。
+
+  此手法利用的是影像外流的恐懼與羞辱，與一般假冒檢警或帳戶凍結的恐嚇不同：把柄被說成已經掌握在詐騙者手中，而且與受害者的私人影像直接相關。
+
+description_en: |
+  Fraudsters obtain, or falsely claim to hold, victims' intimate images, video screenshots, or nude-chat records, and threaten to distribute them to relatives, classmates, colleagues, or the public internet, in order to demand payment or other benefits.
+
+  A common scenario is to first obtain images through dating, sexual, or video interaction, then have a third party demand payment. Common payment methods are transfers or purchasing points. Even after victims pay, the threat may continue.
+
+  This technique exploits fear and humiliation over image leakage. It differs from ordinary intimidation that impersonates police or claims an account freeze: the leverage is described as already held by the fraudster and is directly related to the victim's private images.
+
+permissions: []
+platforms: []
+tools: []
+mitigations:
+  - id: M0006
+    description: "防詐教育可提升對以私密影像勒索的辨識能力。"
+    description_en: "Anti-fraud education improves recognition of extortion that uses intimate images."
+  - id: M0008
+    description: "遭到影像威脅時，可撥打反詐騙諮詢專線求助。"
+    description_en: "If threatened with image exposure, call the anti-fraud hotline for help."
+detection:
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0001.012
+      description: "比對以散布私密影像為威脅的常見話術。"
+    - id: D0002.005
+      description: "檢查交友或視訊互動中過快出現的親密要求。"
+
+external_references: []

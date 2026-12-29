@@ -2,20 +2,36 @@
 type: technique
 id: T0024
 name: 邀請進入群組
+name_en: "Invite Victims into Groups"
 tactic_id: TA0005
 description: |
   詐騙者發送群組邀請，吸引受害者加入。在這些群組中，詐騙者會預先安排多個暗樁，扮演不同角色和身分，形成一個看似真實且自然的社群網路。
 
   這些暗樁通常分為幾種典型類型：可信賴的前輩、熱心的協助者、看似中立的觀察者，以及扮演目標感興趣領域專家的角色。他們會製造看似真實的互動，共同營造一個值得信任的群組氛圍。
 
-  暗樁的主要目的是逐步降低受害者的戒心，製造一種被群體接納和信任的錯覺。他們會精心編排對話，製造社交壓力和歸屬感，引導受害者逐步洩露更多個人資訊或執行特定指令，最終達成詐騙目的。
+  暗樁製造被群體接納和信任的場面，誘導受害者配合。他們會精心編排對話，製造社交壓力和歸屬感，引導受害者逐步洩露更多個人資訊或執行特定指令，最終達成詐騙目的。
+
+description_en: |
+  Fraudsters send group invitations to attract victims to join. In these groups, fraudsters pre-arrange multiple shills who play different roles and identities, forming a social network that appears real and natural.
+
+  These shills are usually divided into several typical types: a trustworthy senior, an enthusiastic helper, an apparently neutral observer, and a role playing an expert in a field of interest to the target. They create interactions that appear real, and jointly create a group atmosphere worthy of trust.
+
+  The shills create a scene of group acceptance and trust, and induce victims to comply. They carefully arrange conversations, create social pressure and a sense of belonging, and guide victims to gradually disclose more personal information or carry out specific instructions, ultimately achieving the fraud purpose.
 
 permissions: []
 platforms: []
-tools: []
-mitigations: []
+tools:
+  - id: TL0028
+    description: "可用於分析社群群組的成員互動模式。"
+mitigations:
+  - id: M0007
+    description: "被要求加入通訊軟體帳號或群組時，可先查詢該帳號是否曾被通報。"
+    description_en: "When asked to add a messaging account or join a group, first check whether the account has been reported."
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0002.003
+      description: "監控群組成員結構與核心帳號控制話題的情形。"
 
 external_references: []

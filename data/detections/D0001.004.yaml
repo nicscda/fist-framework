@@ -1,6 +1,7 @@
 type: component
 id: D0001.004
 name: 以人工智慧技術生成影片
+name_en: "AI-Generated Videos"
 description: |
   詐騙者利用深度偽造技術（Deepfake）生成高度擬真的假影片，模仿特定人物的外貌和行為。例如：製作政治人物的假影片，發布誤導性資訊，或創建偽造的產品演示影片吸引投資。
 
@@ -9,6 +10,15 @@ description: |
   - 檢測眨眼頻率異常（Deepfake 常見缺陷）
   - 分析影片光流（Optical Flow）一致性
   - 使用深度偽造檢測技術（例如：Microsoft Video Authenticator）
+
+description_en: |
+  Fraudsters use deepfake technology (Deepfake) to generate highly realistic fake videos that imitate the appearance and behavior of specific people. For example: producing fake videos of political figures to publish misleading information, or creating forged product demonstration videos to attract investment.
+
+  Detection methods:
+
+  - Detect abnormal blink frequency (a common Deepfake defect)
+  - Analyze video optical flow (Optical Flow) consistency
+  - Use deepfake detection technology (for example: Microsoft Video Authenticator)
 
 external_references:
   - source_name: FIST

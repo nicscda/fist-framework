@@ -1,6 +1,7 @@
 type: component
 id: D0004.004
 name: 交易管道與支付方式
+name_en: "Transaction Channels and Payment Methods"
 description: |
   透過支付方式監控，分析資金進出管道，辨識可疑交易行為。
 
@@ -13,6 +14,19 @@ description: |
   - 偵測異常電子支付交易
 
     若帳戶透過數位支付平台（例如：PayPal、LinePay）進行高額轉帳，且對象為不明帳戶，可能是非法資金清洗。
+
+description_en: |
+  Through payment method monitoring, analyze fund inflow and outflow channels to identify suspicious transaction behavior.
+
+  Detection methods:
+
+  - Detect abnormal ATM withdrawals
+
+    Large volumes of ATM cash withdrawals within a short time may mean fraudsters are withdrawing illicit proceeds in cash (commonly known as money mules).
+
+  - Detect abnormal electronic payment transactions
+
+    If an account makes high-value transfers through digital payment platforms (for example: PayPal, LinePay) and the counterparties are unknown accounts, it may be illegal fund laundering.
 
 external_references:
   - source_name: FIST

@@ -2,16 +2,34 @@
 type: technique
 id: T0009.011
 name: 製作假商品買賣文本
+name_en: "Create Fake Goods Trading Scripts"
 tactic_id: TA0002
 description: |
   這類手法通常提供假商品買賣的機會，以誘騙受害者購買不存在或與描述不符的商品，俗稱一頁式廣告購物詐騙。
 
   此手法通常展示吸引人的商品圖片、詳細的產品描述，以及極具吸引力的價格或優惠，來引誘受害者進行購買。受害者一旦支付金錢後，可能完全收不到商品，或收到與廣告不符的劣質品。受害者往往因為損失金額不大，或害怕正當法律途徑的繁瑣過程，而不去追究損失，造成詐騙犯罪黑數。
 
+description_en: |
+  This type of technique usually offers fake goods-trading opportunities to induce victims to purchase goods that do not exist or that do not match the description, commonly known as one-page advertisement shopping fraud.
+
+  This technique usually displays attractive product images, detailed product descriptions, and highly attractive prices or offers to lure victims into making a purchase. Once victims pay, they may receive no goods at all, or receive inferior goods that do not match the advertisement. Victims often do not pursue the loss because the amount lost is not large, or because they fear the cumbersome process of legitimate legal channels, creating a dark figure of fraud crime.
+
 permissions: []
 platforms: []
 tools: []
-mitigations: []
+mitigations:
+  - id: M0003
+    description: "比對商品價格與市場行情，可發現異常低價的假商品。"
+    description_en: "Comparing prices with the market can reveal abnormally cheap fake goods."
+  - id: M0004
+    description: "確認交易對象前避免提前匯款並使用有保障的交易平台，可降低假交易損失。"
+    description_en: "Avoiding advance payment and using a protected platform before confirming the counterparty reduces fake-trade losses."
+  - id: M0009
+    description: "一頁式廣告購物受騙後，可依物流方式向物流業者或超商申請退款。"
+    description_en: "After a one-page ad shopping scam, a refund can be requested from the logistics provider or convenience store according to the delivery method."
+  - id: M0002
+    description: "假商品買賣常導向仿冒交易網站，可先驗證網站真實性。"
+    description_en: "Fake goods trading often leads to counterfeit transaction sites; verify the site first."
 detection:
   description:
   components: []

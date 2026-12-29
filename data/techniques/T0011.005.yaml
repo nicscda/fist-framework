@@ -2,18 +2,30 @@
 type: technique
 id: T0011.005
 name: 製作假電子郵件
+name_en: "Create Fake Emails"
 tactic_id: TA0002
 description: |
   詐騙者偽造看似來自可信來源的電子郵件，用以誘使受害者相信郵件內容並執行特定行為。詐騙者通常會偽造寄件者地址、郵件標頭（Email Header）等資訊，並模仿特定組織或個人的郵件格式、署名及內容風格，以增加郵件的可信度。
 
   製作假電子郵件時，詐騙者會運用郵件伺服器設定、網域註冊及郵件協定等技術，打造近似於正常商業郵件或官方通知的外觀。透過精心設計的版面配置、企業標誌、文字格式以及附件檔案，增加假郵件的可信度，提高受害者開啟郵件並回應的機率。
 
+description_en: |
+  Fraudsters forge emails that appear to come from a trusted source, in order to induce victims to believe the email content and perform specific actions. Fraudsters usually forge information such as the sender address and email headers (Email Header), and imitate the email format, signature, and content style of a specific organization or individual, in order to increase the credibility of the email.
+
+  When creating fake emails, fraudsters use techniques such as mail server configuration, domain registration, and mail protocols to create an appearance close to that of a normal commercial email or official notice. Through carefully designed layout, corporate logos, text formatting, and attached files, they increase the credibility of the fake email and raise the probability that victims will open the email and respond.
+
 permissions: []
 platforms: []
 tools: []
-mitigations: []
+mitigations:
+  - id: M0001
+    description: "查證訊息發送者身分與內容來源，可辨識偽造的詐騙訊息。"
+    description_en: "Checking the sender identity and content source can identify forged scam messages."
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0001.011
+      description: "分析語言結構異常，可辨識詐騙腳本的痕跡。"
 
 external_references: []

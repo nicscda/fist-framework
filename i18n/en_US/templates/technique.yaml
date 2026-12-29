@@ -20,6 +20,7 @@
 type: technique # Fixed, immutable field
 id: "changeme" # Align with root ID for sub-techniques, e.g., T0001.001
 name: "changeme" # Human-readable, no wrap
+name_en: "changeme" # English name, optional, no wrap
 tactic_id: "changeme" # Belongs to which tactic by ID
 
 # Supplementary Information (Optional)
@@ -28,6 +29,8 @@ tactic_id: "changeme" # Belongs to which tactic by ID
 # Note:
 # Please remove unused fields and use `[]` for empty arrays.
 description: |
+  changeme
+description_en: |
   changeme
 
 permissions:

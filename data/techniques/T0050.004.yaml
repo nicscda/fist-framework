@@ -2,9 +2,13 @@
 type: technique
 id: T0050.004
 name: 移除網路主機
+name_en: "Remove Network Servers"
 tactic_id: TA0008
 description: |
   詐騙者可能通過移除伺服器或停用相關網路主機，徹底清除網路上的詐騙痕跡。
+
+description_en: |
+  Fraudsters may thoroughly clear fraud traces on the network by removing servers or disabling related network servers.
 
 permissions: []
 platforms: []

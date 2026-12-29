@@ -137,6 +137,219 @@
                 }
             ]
         },
+        "category": {
+            "title": "詐騙類型",
+            "type": "object",
+            "properties": {
+                "type": {
+                    "const": "category"
+                },
+                "id": {
+                    "pattern": "^(CHARITY|INVESTMENT|JOBS_AND_EMPLOYMENT|MONEY_MULES|PRODUCT_AND_SERVICE|ROMANCE|UNEXPECTED_MONEY|IMPERSONATION|THREAT_AND_EXTORTION|OTHER)$"
+                },
+                "inclusion": {
+                    "description": "納入條件",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000
+                },
+                "inclusion_en": {
+                    "description": "英文納入條件",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000
+                },
+                "exclusion": {
+                    "description": "排除條件",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000
+                },
+                "exclusion_en": {
+                    "description": "英文排除條件",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000
+                },
+                "judgment_order": {
+                    "description": "判斷順序",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 8000
+                },
+                "judgment_order_en": {
+                    "description": "英文判斷順序",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 8000
+                }
+            },
+            "required": [
+                "inclusion",
+                "inclusion_en",
+                "exclusion",
+                "exclusion_en",
+                "judgment_order",
+                "judgment_order_en"
+            ]
+        },
+        "script": {
+            "title": "劇本",
+            "type": "object",
+            "properties": {
+                "type": {
+                    "const": "script"
+                },
+                "id": {
+                    "pattern": "^S[0-9]{4}$"
+                },
+                "family_id": {
+                    "description": "五大類型編號",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                },
+                "family_name": {
+                    "description": "五大類型名稱",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                },
+                "family_name_en": {
+                    "description": "五大類型英文名稱",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                },
+                "category_id": {
+                    "description": "九大分類",
+                    "type": "string",
+                    "$ref": "#/definitions/category/properties/id"
+                },
+                "category_secondary": {
+                    "description": "次分類",
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "$ref": "#/definitions/category/properties/id"
+                        }
+                    ]
+                },
+                "case_types": {
+                    "description": "對應的 165 案件類型",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "maxItems": 100,
+                    "uniqueItems": true
+                },
+                "case_types_en": {
+                    "description": "對應的 165 案件類型英文名稱",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "maxItems": 100,
+                    "uniqueItems": true
+                },
+                "stages": {
+                    "description": "依序的階段",
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 100,
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 100
+                            },
+                            "title": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 100
+                            },
+                            "title_en": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 100
+                            },
+                            "description": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "maxLength": 1000
+                            },
+                            "description_en": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "maxLength": 4000
+                            },
+                            "techniques": {
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "$ref": "#/definitions/technique/properties/id"
+                                },
+                                "maxItems": 100,
+                                "uniqueItems": true
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "title",
+                            "title_en"
+                        ]
+                    }
+                },
+                "revision_note": {
+                    "description": "修訂註記",
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "maxLength": 1000
+                },
+                "revision_note_en": {
+                    "description": "英文修訂註記",
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "maxLength": 1000
+                },
+                "revision_summary": {
+                    "description": "修訂摘要",
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "maxLength": 4000
+                },
+                "revision_summary_en": {
+                    "description": "英文修訂摘要",
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "maxLength": 4000
+                }
+            },
+            "required": [
+                "family_id",
+                "family_name",
+                "family_name_en",
+                "category_id",
+                "stages"
+            ]
+        },
         "mitigation": {
             "title": "緩解措施",
             "type": "object",
@@ -290,6 +503,15 @@
                             ],
                             "maxLength": 1000
                         },
+                        "description_en": {
+                            "description": "英文偵測說明",
+                            "type": [
+                                "string",
+                                "null"
+                            ],
+                            "minLength": 1,
+                            "maxLength": 4000
+                        },
                         "components": {
                             "description": "偵測元件",
                             "type": "array",
@@ -397,8 +619,23 @@
                 "type": "string",
                 "enum": [
                     "android",
+                    "Azure AD",
+                    "Containers",
+                    "Control Server",
+                    "Data Historian",
+                    "Engineering Workstation",
+                    "Field Controller/RTU/PLC/IED",
+                    "Google Workspace",
+                    "Human-Machine Interface",
+                    "IaaS",
+                    "Input/Output Server",
+                    "iOS",
                     "linux",
                     "macos",
+                    "Office 365",
+                    "PRE",
+                    "SaaS",
+                    "Safety Instrumented System/Protection Relay",
                     "windows"
                 ]
             },
@@ -448,6 +685,15 @@
                         "minLength": 1,
                         "maxLength": 100
                     },
+                    "name_en": {
+                        "description": "英文名稱",
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "minLength": 1,
+                        "maxLength": 100
+                    },
                     "description": {
                         "description": "說明",
                         "type": [
@@ -455,6 +701,15 @@
                             "null"
                         ],
                         "maxLength": 1000
+                    },
+                    "description_en": {
+                        "description": "英文說明",
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "minLength": 1,
+                        "maxLength": 4000
                     },
                     "external_references": {
                         "description": "外部參考",
@@ -498,6 +753,15 @@
                     },
                     "description": {
                         "description": "說明",
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "minLength": 1,
+                        "maxLength": 1000
+                    },
+                    "description_en": {
+                        "description": "英文說明",
                         "type": [
                             "string",
                             "null"
@@ -623,6 +887,15 @@
                         ],
                         "minLength": 1,
                         "maxLength": 1000
+                    },
+                    "description_en": {
+                        "description": "英文說明",
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "minLength": 1,
+                        "maxLength": 4000
                     }
                 },
                 "required": [
@@ -661,6 +934,9 @@
                     "$ref": "#/definitions/contributor"
                 },
                 {
+                    "$ref": "#/definitions/category"
+                },
+                {
                     "$ref": "#/definitions/detection"
                 },
                 {
@@ -671,6 +947,9 @@
                 },
                 {
                     "$ref": "#/definitions/phase"
+                },
+                {
+                    "$ref": "#/definitions/script"
                 },
                 {
                     "$ref": "#/definitions/tactic"

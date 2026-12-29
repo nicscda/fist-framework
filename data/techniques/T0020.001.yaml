@@ -2,16 +2,29 @@
 type: technique
 id: T0020.001
 name: 冒名政府機構或代表
+name_en: "Impersonate Government Agencies or Representatives"
 tactic_id: TA0004
 description: |
   詐騙者冒充政府機關或官員，例如：使用偽造證件或官方語言，宣稱受害者需要繳納稅款、罰款或接受刑事調查，從而進行詐騙活動。
 
+description_en: |
+  Fraudsters impersonate government agencies or officials, for example: using forged identity documents or official language, claiming that victims need to pay taxes or fines or undergo a criminal investigation, and thereby carrying out fraud operations.
+
 permissions: []
 platforms: []
 tools: []
-mitigations: []
+mitigations:
+  - id: M0001
+    description: "查證發送者身分可識破冒用權威或知名人士的訊息。"
+    description_en: "Checking the sender identity can expose messages that impersonate authorities or celebrities."
+  - id: M0008
+    description: "冒名政府機構時，撥打反詐騙專線可核實。"
+    description_en: "When someone impersonates a government agency, calling the anti-fraud hotline can verify the claim."
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0003.005
+      description: "冒名政府機構常以電話接觸，可用網路電話與異常 SIP 呼叫偵測。"
 
 external_references: []

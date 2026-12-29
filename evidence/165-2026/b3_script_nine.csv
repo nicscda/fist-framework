@@ -1,0 +1,23 @@
+script,family_id,family_zh,primary,secondary,stages
+網路購物詐騙,transaction_fraud,交易欺詐類,PRODUCT_AND_SERVICE,,4
+假投資詐騙,benefit_inducement,利益誘導類,INVESTMENT,,3
+假交友(投資詐財)詐騙,benefit_inducement,利益誘導類,INVESTMENT,ROMANCE,3
+釣魚連結詐騙,account_compromise,帳戶侵害類,IMPERSONATION,,3
+假借銀行貸款詐騙,account_compromise,帳戶侵害類,PRODUCT_AND_SERVICE,MONEY_MULES,3
+假檢警詐騙,identity_manipulation,身分操控類,IMPERSONATION,THREAT_AND_EXTORTION,3
+假中獎通知詐騙,benefit_inducement,利益誘導類,UNEXPECTED_MONEY,,4
+假買家騙賣家詐騙,transaction_fraud,交易欺詐類,PRODUCT_AND_SERVICE,IMPERSONATION,4
+假求職詐騙,benefit_inducement,利益誘導類,JOBS_AND_EMPLOYMENT,,3
+假交友(徵婚詐財)詐騙,emotional_manipulation,情感操控類,ROMANCE,INVESTMENT,4
+假廣告詐騙,transaction_fraud,交易欺詐類,PRODUCT_AND_SERVICE,CHARITY,3
+騙取金融帳戶(卡片)詐騙,account_compromise,帳戶侵害類,MONEY_MULES,,2
+色情應召詐財詐騙,emotional_manipulation,情感操控類,ROMANCE,,4
+盜(冒)用 LINE 帳號詐騙,identity_manipulation,身分操控類,IMPERSONATION,,2
+猜猜我是誰詐騙,identity_manipulation,身分操控類,IMPERSONATION,,3
+虛擬遊戲詐騙,transaction_fraud,交易欺詐類,PRODUCT_AND_SERVICE,,3
+假慈善機關(急難救助)詐騙,emotional_manipulation,情感操控類,CHARITY,,3
+假推銷詐騙,transaction_fraud,交易欺詐類,PRODUCT_AND_SERVICE,,3
+六合彩詐騙,benefit_inducement,利益誘導類,UNEXPECTED_MONEY,INVESTMENT,4
+收購郵銀簿(電信門號)詐騙,account_compromise,帳戶侵害類,MONEY_MULES,,3
+假快遞詐騙,transaction_fraud,交易欺詐類,PRODUCT_AND_SERVICE,,2
+假預付型消費詐騙,transaction_fraud,交易欺詐類,PRODUCT_AND_SERVICE,,4

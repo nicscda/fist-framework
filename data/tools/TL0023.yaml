@@ -2,8 +2,12 @@
 type: tool
 id: TL0023
 name: SwapText (CVPR 2020)
+name_en: "SwapText (CVPR 2020)"
 description: |
   SwapText 是 CVPR 2020 的一篇論文，探討基於影像的文本風格轉換技術，其方法可用於檢測語句中情感與風格的突變。
+
+description_en: |
+  SwapText is a CVPR 2020 paper that explores image-based text style transfer techniques; its methods can be used to detect sudden changes in emotion and style in sentences.
 
 platforms: []
 tool_types: []

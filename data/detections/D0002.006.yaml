@@ -1,6 +1,7 @@
 type: component
 id: D0002.006
 name: 快速轉移至其他平台
+name_en: "Rapid Shift to Other Platforms"
 description: |
   詐騙者經常誘導受害者從原平台轉移至其他平台，例如：由交友軟體、Instagram 轉移至LINE、Telegram，以規避監控與溯源。
 
@@ -9,6 +10,15 @@ description: |
   - 對話外部連結分析
 
     檢測 URL 或 QR Code 風險評分（整合 PhishTank 資料庫）。
+
+description_en: |
+  Fraudsters often induce victims to move from the original platform to other platforms, for example: from dating apps or Instagram to LINE or Telegram, to evade monitoring and tracing.
+
+  Detection methods:
+
+  - External link analysis in conversations
+
+    Detect URL or QR Code risk scores (integrating the PhishTank database).
 
 external_references:
   - source_name: FIST

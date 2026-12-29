@@ -2,18 +2,29 @@
 type: technique
 id: T0015.001
 name: 進行隨機撥號
+name_en: "Perform Random Dialing"
 tactic_id: TA0003
 description: |
   使用隨機撥號的方式觸及大眾，以建立受害者資料庫、或尋找可能上當的目標，並可能結合自動化技術進行號碼篩選。
 
   隨機撥號是一種利用自動化系統，隨機撥打電話號碼的詐騙手法，目的是擴大觸及範圍、建立受害者資料庫，以便找到潛在的詐騙受害者，進一步篩選出有效的號碼，集中資源進行進一步詐騙活動。此技術包括高頻率的連續撥號、錄音訊息引導或詐騙話術等。一旦受害者接聽，詐騙者會進一步使用話術，誘導受害者提供個人資訊或受詐騙的引導操作。此技術可能導致受害者洩露個人資料，進而遭受金錢或財務等損失。
 
+description_en: |
+  Use random dialing to reach the public, in order to build a victim database or find targets who may fall for the scam, and may combine automated techniques for number screening.
+
+  Random dialing is a fraud technique that uses automated systems to dial telephone numbers at random, with the purpose of expanding reach and building a victim database, so as to find potential fraud victims, further screen out valid numbers, and concentrate resources on further fraud operations. This technique includes high-frequency consecutive dialing, recorded-message guidance, or fraud scripts. Once a victim answers, the fraudster further uses scripts to induce the victim to provide personal information or to follow guided operations of the fraud. This technique may cause victims to leak personal data and thereby suffer monetary, financial, and other losses.
+
 permissions: []
 platforms: []
-tools: []
+tools:
+  - id: TL0041
+    description: "可用於來電辨識與查詢詐騙電話資料庫。"
 mitigations: []
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0003.004
+      description: "偵測高頻短時的試探性通話。"
 
 external_references: []

@@ -2,18 +2,36 @@
 type: technique
 id: T0008.001
 name: 製作人工智慧生成的影片
+name_en: "Create AI-Generated Videos"
 tactic_id: TA0002
 description: |
   利用 AI 技術（例如：深度偽造）創建看似真實但實際上是假的影片內容。這可能包括偽造真實人物從未有過的言論或行為。
 
   製作人工智慧生成的影片是一種利用深度學習和生成對抗網路（GAN）等 AI 技術來創建假內容的技術。這種影片可以讓真實人物在虛構的情境中出現，並表達他們實際上從未說過的話或做過的事。這類技術的發展使得辨別影片真偽變得更加困難，可能導致對個人、企業或社會的信任危機。詐騙者可以利用這些影片進行詐騙、名譽損害或其他惡意行為。
 
+description_en: |
+  Use AI technology (for example: deepfake) to create video content that appears real but is in fact fake. This may include forging statements or behaviors that a real person never made.
+
+  Create AI-Generated Videos is a technique that uses AI technologies such as deep learning and generative adversarial networks (GAN) to create fake content. Such videos can make a real person appear in a fictional situation and express words they never actually said or things they never actually did. The development of this type of technique has made it more difficult to distinguish whether a video is genuine or fake, and may lead to a crisis of trust toward individuals, enterprises, or society. Fraudsters can use these videos to carry out fraud, reputational harm, or other malicious acts.
+
 permissions: []
 platforms: []
-tools: []
-mitigations: []
+tools:
+  - id: TL0008
+    description: "可用於檢測影片中的深度偽造痕跡。"
+  - id: TL0009
+    description: "可用於檢測影片中經過深度偽造處理的異常特徵。"
+  - id: TL0010
+    description: "可用於分析臉部特徵以辨識偽造影片。"
+mitigations:
+  - id: M0001
+    description: "交叉比對可靠來源並利用查核平台，可驗證偽造的影音內容。"
+    description_en: "Cross-checking reliable sources and using verification platforms can validate forged audio or video."
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0001.004
+      description: "偵測深度偽造影片的痕跡。"
 
 external_references: []

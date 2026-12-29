@@ -2,6 +2,7 @@
 type: technique
 id: T0047.002
 name: 使用虛擬身分
+name_en: "Use Fictitious Identities"
 tactic_id: TA0008
 description: |
   詐騙者創建完全虛假的身分，並使用虛構的個人資料來掩飾行動，以避免在執行詐騙任務時暴露真實資訊。
@@ -22,12 +23,34 @@ description: |
 
   虛擬身分的高靈活性讓詐騙者能快速更換身分，並適應不同的詐騙場景，從而提升了行動的隱蔽性和欺騙性。
 
+description_en: |
+  Fraudsters create entirely false identities and use fictional personal data to conceal operations, in order to avoid exposing true information when carrying out fraud tasks.
+
+  Fraudsters usually create fictitious identities in the following ways:
+
+  - Forging documents
+
+    Producing fake identity documents, passports, or bank account data.
+
+  - Fake names and fictional backgrounds
+
+    Using fake names and photos on social media or email, and fabricating credible background stories to increase credibility.
+
+  - Technical tools
+
+    Using tools such as virtual private networks (VPN), anonymous email, and encrypted messaging apps, or using AI-generated images, videos, or audio.
+
+  The high flexibility of fictitious identities enables fraudsters to quickly change identities and adapt to different fraud scenarios, thereby increasing the covertness and deceptiveness of operations.
+
 permissions: []
 platforms: []
 tools: []
 mitigations: []
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0002.001
+      description: "分析帳號註冊時間與資料一致性，可辨識可疑帳號。"
 
 external_references: []

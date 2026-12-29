@@ -2,9 +2,13 @@
 type: technique
 id: T0049
 name: 隱藏資通流
+name_en: "Conceal ICT Flows"
 tactic_id: TA0008
 description: |
   詐騙者利用各種技術和策略隱藏其資訊、通訊的流動痕跡，確保自身行動無法被追查發現。
+
+description_en: |
+  Fraudsters use various techniques and strategies to hide traces of the flow of their information and communications, ensuring that their operations cannot be traced and discovered.
 
 permissions: []
 platforms: []

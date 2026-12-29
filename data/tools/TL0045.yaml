@@ -2,8 +2,12 @@
 type: tool
 id: TL0045
 name: NICE Actimize
+name_en: "NICE Actimize"
 description: |
   NICE Actimize 提供交易異常監控與詐欺防護解決方案，能夠監控高頻交易與異常交易模式。
+
+description_en: |
+  NICE Actimize provides transaction anomaly monitoring and fraud protection solutions, and can monitor high-frequency transactions and abnormal transaction patterns.
 
 platforms: []
 tool_types: []

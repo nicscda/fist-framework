@@ -32,7 +32,7 @@ Provides common fields: id, name, description, external_references, contributors
         <div>
           {{- "belongs to phase" | translate | capitalize -}}:&nbsp;
           <a href="{{- page.dir | append: '../phases/' | append: source.phase.id | relative_url -}}">
-            {{- source.phase.name -}}
+            {{- source.phase | display_name -}}
           </a>
         <div>
         {%- endif -%}
@@ -40,7 +40,7 @@ Provides common fields: id, name, description, external_references, contributors
         <div>
           {{- "tactic" | translate | capitalize -}}:&nbsp;
           <a href="{{- page.dir | append: '../tactics/' | append: source.tactic.id | relative_url -}}">
-            {{- source.tactic.name -}}
+            {{- source.tactic | display_name -}}
             <br>
           </a>
         </div>
@@ -49,7 +49,7 @@ Provides common fields: id, name, description, external_references, contributors
         <div>
           {{- "parent technique" | translate | titleize -}}:&nbsp;
           <a href="{{- page.dir | append: '../techniques/' | append: source.parent.id | relative_url -}}">
-            {{- source.parent.name -}}
+            {{- source.parent | display_name -}}
           </a>
         </div>
         {%- endif -%}
@@ -57,8 +57,48 @@ Provides common fields: id, name, description, external_references, contributors
         <div>
           {{- "source" | translate | capitalize -}}:&nbsp;
           <a href="{{- page.dir | append: '../detections/' | append: source.source.id | relative_url -}}">
-            {{- source.source.name -}}
+            {{- source.source | display_name -}}
           </a>
+        </div>
+        {%- endif -%}
+        {%- if source.category -%}
+        <div>
+          {{- "category" | translate | capitalize -}}:&nbsp;
+          <a href="{{- page.dir | append: '../categories/' | append: source.category.id | relative_url -}}">
+            {{- source.category | display_name -}}
+          </a>
+        </div>
+        {%- endif -%}
+        {%- if source.secondary_category -%}
+        <div>
+          {{- "secondary category" | translate | capitalize -}}:&nbsp;
+          <a href="{{- page.dir | append: '../categories/' | append: source.secondary_category.id | relative_url -}}">
+            {{- source.secondary_category | display_name -}}
+          </a>
+        </div>
+        {%- endif -%}
+        {%- if source.family_name -%}
+        <div>
+          {{- "family" | translate | capitalize -}}:&nbsp;
+          {%- if page.lang == "en-US" or page.lang == "en" -%}
+            {{- source.family_name_en -}}
+          {%- else -%}
+            {{- source.family_name -}}
+          {%- endif -%}
+        </div>
+        {%- endif -%}
+        {%- if source.case_types.size > 0 -%}
+        <div>
+          {{- "case types" | translate | capitalize -}}:&nbsp;
+          {%- if page.lang == "en-US" or page.lang == "en" -%}
+            {%- if source.case_types_en.size > 0 -%}
+              {{- source.case_types_en | join: ", " -}}
+            {%- else -%}
+              {{- source.case_types | join: ", " -}}
+            {%- endif -%}
+          {%- else -%}
+            {{- source.case_types | join: "、" -}}
+          {%- endif -%}
         </div>
         {%- endif -%}
         {%- if source.identity_class -%}
@@ -161,7 +201,47 @@ Provides common fields: id, name, description, external_references, contributors
       </div>
     </aside>
     <div class="col-12 col-lg-8 col-xl-9 mb-4 order-lg-first">
-      {{- source.description | markdownify -}}
+      {{- source | display_description | markdownify -}}
+      {%- if source.type == "category" -%}
+      <section class="mb-4">
+        <h4>{{- "inclusion" | translate | capitalize -}}</h4>
+        <p>{%- if page.lang == "en-US" or page.lang == "en" -%}{{- source.inclusion_en -}}{%- else -%}{{- source.inclusion -}}{%- endif -%}</p>
+        <h4>{{- "exclusion" | translate | capitalize -}}</h4>
+        <p>{%- if page.lang == "en-US" or page.lang == "en" -%}{{- source.exclusion_en -}}{%- else -%}{{- source.exclusion -}}{%- endif -%}</p>
+        <h4>{{- "judgment order" | translate | capitalize -}}</h4>
+        <p>{%- if page.lang == "en-US" or page.lang == "en" -%}{{- source.judgment_order_en | newline_to_br -}}{%- else -%}{{- source.judgment_order | newline_to_br -}}{%- endif -%}</p>
+        {%- if source.lookup_share -%}
+        <p>{{- "lookup share" | translate | capitalize -}}: {{- source.lookup_share -}}
+          {%- if page.lang == "en-US" or page.lang == "en" -%}
+          ({{- "estimated share" | translate -}})
+          {%- else -%}
+          （{{- "estimated share" | translate -}}）
+          {%- endif -%}
+        </p>
+        {%- endif -%}
+        {%- if source.lookup_cases -%}
+        <p>{{- "lookup subset cases" | translate | capitalize -}}: {{- source.lookup_cases -}}</p>
+        {%- endif -%}
+        {%- if source.model_share -%}
+        <p>{{- "model share" | translate | capitalize -}}: {{- source.model_share -}}
+          {%- if page.lang == "en-US" or page.lang == "en" -%}
+          ({{- "estimated share" | translate -}})
+          {%- else -%}
+          （{{- "estimated share" | translate -}}）
+          {%- endif -%}
+        </p>
+        {%- endif -%}
+        {%- if source.model_cases -%}
+        <p>{{- "model subset cases" | translate | capitalize -}}: {{- source.model_cases -}}</p>
+        {%- endif -%}
+      </section>
+      {%- endif -%}
+      {%- if source.revision_note -%}
+      <section class="mb-4">
+        <h4>{%- if page.lang == "en-US" or page.lang == "en" -%}{{- source.revision_note_en | default: source.revision_note -}}{%- else -%}{{- source.revision_note -}}{%- endif -%}</h4>
+        <p>{%- if page.lang == "en-US" or page.lang == "en" -%}{{- source.revision_summary_en -}}{%- else -%}{{- source.revision_summary -}}{%- endif -%}</p>
+      </section>
+      {%- endif -%}
     </div>
     <div class="col-12 mb-4">
       {%- if source.contact_information -%}
@@ -185,10 +265,10 @@ Provides common fields: id, name, description, external_references, contributors
             <tr>
               <td>
                 <a title="{{- tactic.id -}}" href="{{- page.dir | append: '../tactics/' | append: tactic.id | relative_url -}}">
-                  {{- tactic.name -}}
+                  {{- tactic | display_name -}}
                 </a>
               </td>
-              <td>{{- tactic.description | split: newline | first | markdownify -}}</td>
+              <td>{{- tactic | display_description | split: newline | first | markdownify -}}</td>
             </tr>
             {%- endfor -%}
           </tbody>
@@ -210,10 +290,10 @@ Provides common fields: id, name, description, external_references, contributors
             <tr>
               <td>
                 <a title="{{- technique.id -}}" href="{{- page.dir | append: '../techniques/' | append: technique.id | relative_url -}}">
-                  {{- technique.name -}}
+                  {{- technique | display_name -}}
                 </a>
               </td>
-              <td>{{- technique.description | split: newline | first | markdownify -}}</td>
+              <td>{{- technique | display_description | split: newline | first | markdownify -}}</td>
             </tr>
             {%- endfor -%}
           </tbody>
@@ -235,10 +315,10 @@ Provides common fields: id, name, description, external_references, contributors
             <tr>
               <td>
                 <a title="{{- technique.id -}}" href="{{- page.dir | append: '../techniques/' | append: technique.id | relative_url -}}">
-                  {{- technique.name -}}
+                  {{- technique | display_name -}}
                 </a>
               </td>
-              <td>{{- technique.description | split: newline | first | markdownify -}}</td>
+              <td>{{- technique | display_description | split: newline | first | markdownify -}}</td>
             </tr>
             {%- endfor -%}
           </tbody>
@@ -260,10 +340,10 @@ Provides common fields: id, name, description, external_references, contributors
             <tr>
               <td>
                 <a title="{{- tool.id -}}" href="{{- page.dir | append: '../tools/' | append: tool.id | relative_url -}}">
-                  {{- tool.name -}}
+                  {{- tool | display_name -}}
                 </a>
               </td>
-              <td>{{- tool.description | markdownify -}}</td>
+              <td>{{- tool | display_description | markdownify -}}</td>
             </tr>
             {%- endfor -%}
           </tbody>
@@ -285,10 +365,10 @@ Provides common fields: id, name, description, external_references, contributors
             <tr>
               <td>
                 <a title="{{- mitigation.id -}}" href="{{- page.dir | append: '../mitigations/' | append: mitigation.id | relative_url -}}">
-                  {{- mitigation.name -}}
+                  {{- mitigation | display_name -}}
                 </a>
               </td>
-              <td>{{- mitigation.description | markdownify -}}</td>
+              <td>{{- mitigation | display_description | markdownify -}}</td>
             </tr>
             {%- endfor -%}
           </tbody>
@@ -299,7 +379,7 @@ Provides common fields: id, name, description, external_references, contributors
       <section class="mb-4">
         <h4>{{- "detection components" | translate | titleize -}}</h4>
         {%- if source.detection.components.size > 0 -%}
-        {{- source.detection.description | markdownify -}}
+        {{- source.detection | display_description | markdownify -}}
         <table class="table">
           <thead>
             <tr>
@@ -312,10 +392,10 @@ Provides common fields: id, name, description, external_references, contributors
             <tr>
               <td>
                 <a title="{{- component.id -}}" href="{{- page.dir | append: '../detections/' | append: component.id | relative_url -}}">
-                  {{- component.name -}}
+                  {{- component | display_name -}}
                 </a>
               </td>
-              <td>{{- component.description | markdownify -}}</td>
+              <td>{{- component | display_description | markdownify -}}</td>
             </tr>
             {%- endfor -%}
           </tbody>
@@ -338,10 +418,10 @@ Provides common fields: id, name, description, external_references, contributors
             <tr>
               <td>
                 <a title="{{- component.id -}}" href="{{- page.dir | append: '../detections/' | append: component.id | relative_url -}}">
-                  {{- component.name -}}
+                  {{- component | display_name -}}
                 </a>
               </td>
-              <td>{{- component.description | split: newline | first | markdownify -}}</td>
+              <td>{{- component | display_description | split: newline | first | markdownify -}}</td>
             </tr>
             {%- endfor -%}
           </tbody>
@@ -363,10 +443,10 @@ Provides common fields: id, name, description, external_references, contributors
             <tr>
               <td>
                 <a title="{{- phase.id -}}" href="{{- page.dir | append: '../phases/' | append: phase.id | relative_url -}}">
-                  {{- phase.name -}}
+                  {{- phase | display_name -}}
                 </a>
               </td>
-              <td>{{- phase.description | split: newline | first | markdownify -}}</td>
+              <td>{{- phase | display_description | split: newline | first | markdownify -}}</td>
             </tr>
             {%- endfor -%}
           </tbody>
@@ -388,10 +468,10 @@ Provides common fields: id, name, description, external_references, contributors
             <tr>
               <td>
                 <a title="{{- tactic.id -}}" href="{{- page.dir | append: '../tactics/' | append: tactic.id | relative_url -}}">
-                  {{- tactic.name -}}
+                  {{- tactic | display_name -}}
                 </a>
               </td>
-              <td>{{- tactic.description | split: newline | first | markdownify -}}</td>
+              <td>{{- tactic | display_description | split: newline | first | markdownify -}}</td>
             </tr>
             {%- endfor -%}
           </tbody>
@@ -413,10 +493,10 @@ Provides common fields: id, name, description, external_references, contributors
             <tr>
               <td>
                 <a title="{{- technique.id -}}" href="{{- page.dir | append: '../techniques/' | append: technique.id | relative_url -}}">
-                  {{- technique.name -}}
+                  {{- technique | display_name -}}
                 </a>
               </td>
-              <td>{{- technique.description | split: newline | first | markdownify -}}</td>
+              <td>{{- technique | display_description | split: newline | first | markdownify -}}</td>
             </tr>
             {%- endfor -%}
           </tbody>
@@ -438,10 +518,10 @@ Provides common fields: id, name, description, external_references, contributors
             <tr>
               <td>
                 <a title="{{- mitigation.id -}}" href="{{- page.dir | append: '../mitigations/' | append: mitigation.id | relative_url -}}">
-                  {{- mitigation.name -}}
+                  {{- mitigation | display_name -}}
                 </a>
               </td>
-              <td>{{- mitigation.description | split: newline | first | markdownify -}}</td>
+              <td>{{- mitigation | display_description | split: newline | first | markdownify -}}</td>
             </tr>
             {%- endfor -%}
           </tbody>
@@ -463,10 +543,10 @@ Provides common fields: id, name, description, external_references, contributors
             <tr>
               <td>
                 <a title="{{- detection.id -}}" href="{{- page.dir | append: '../detections/' | append: detection.id | relative_url -}}">
-                  {{- detection.name -}}
+                  {{- detection | display_name -}}
                 </a>
               </td>
-              <td>{{- detection.description | split: newline | first | markdownify -}}</td>
+              <td>{{- detection | display_description | split: newline | first | markdownify -}}</td>
             </tr>
             {%- endfor -%}
           </tbody>
@@ -488,14 +568,83 @@ Provides common fields: id, name, description, external_references, contributors
             <tr>
               <td>
                 <a title="{{- tool.id -}}" href="{{- page.dir | append: '../tools/' | append: tool.id | relative_url -}}">
-                  {{- tool.name -}}
+                  {{- tool | display_name -}}
                 </a>
               </td>
-              <td>{{- tool.description | split: newline | first | markdownify -}}</td>
+              <td>{{- tool | display_description | split: newline | first | markdownify -}}</td>
             </tr>
             {%- endfor -%}
           </tbody>
         </table>
+      </section>
+      {%- endif -%}
+
+      {%- if source.type == "technique" or source.scripts.size > 0 -%}
+      <section class="mb-4">
+        <h4>
+          {%- if source.type == "technique" -%}
+            {{- "appears in scripts" | translate | capitalize -}}
+          {%- else -%}
+            {{- "scripts" | translate | capitalize -}}
+          {%- endif -%}
+        </h4>
+        {%- if source.scripts.size > 0 -%}
+        <ul>
+          {%- for script in source.scripts -%}
+          <li>
+            <a href="{{- page.dir | append: '../scripts/' | append: script.id | relative_url -}}">
+              {{- script.id }} {{ script | display_name -}}
+            </a>
+          </li>
+          {%- endfor -%}
+        </ul>
+        {%- else -%}
+        <p>{{- "no evidence in this data" | translate -}}</p>
+        {%- endif -%}
+      </section>
+      {%- endif -%}
+      {%- if source.stages.size > 0 -%}
+      <section class="mb-4">
+        <h4>{{- "stages" | translate | capitalize -}}</h4>
+        {%- if source.subset_cases -%}
+        <p>{{- "appearance rate denominator" | translate | capitalize -}}: {{ source.subset_cases }}</p>
+        {%- endif -%}
+        {%- for stage in source.stages -%}
+        <h5>{{- stage | display_name -}}</h5>
+        <p>{{- stage | display_description | markdownify -}}</p>
+        <ul>
+          {%- for technique in stage.techniques -%}
+          <li>
+            <a href="{{- page.dir | append: '../techniques/' | append: technique.id | relative_url -}}">
+              {{- technique.id }} {{ technique | display_name -}}
+            </a>
+            {%- if technique.appearance_rate -%}
+              {%- if page.lang == "en-US" or page.lang == "en" -%}
+              ({{- "appearance rate" | translate -}}: {{ technique.appearance_rate }})
+              {%- else -%}
+              （{{- "appearance rate" | translate -}}: {{ technique.appearance_rate }}）
+              {%- endif -%}
+            {%- else -%}
+              {%- if page.lang == "en-US" or page.lang == "en" -%}
+              ({{- "no evidence in this data" | translate -}})
+              {%- else -%}
+              （{{- "no evidence in this data" | translate -}}）
+              {%- endif -%}
+            {%- endif -%}
+          </li>
+          {%- endfor -%}
+        </ul>
+        {%- endfor -%}
+      </section>
+      {%- endif -%}
+      {%- if source.type == "technique" -%}
+      <section class="mb-4">
+        <h4>{{- "case evidence" | translate | capitalize -}}</h4>
+        {%- if source.evidence -%}
+        <p>{{- "subset cases" | translate | capitalize -}}: {{ source.evidence.cases }}{% if page.lang == "en-US" or page.lang == "en" %}; {% else %}；{% endif %}{{- "weighted estimate" | translate | capitalize -}}: {{ source.evidence.weighted }}</p>
+        {%- else -%}
+        <p>{{- "no evidence in this data" | translate -}}</p>
+        {%- endif -%}
       </section>
       {%- endif -%}
 
@@ -508,8 +657,16 @@ Provides common fields: id, name, description, external_references, contributors
           {%- for external_reference in source.external_references -%}
           {%- assign ref_label = external_reference.external_id | prepend: "&nbsp;(" | append: ")" | remove_first: "&nbsp;()" -%}
           {%- assign ref_label = ref_label | prepend: external_reference.source_name -%}
-          {%- if external_reference.description -%}
-          {%- assign ref_label = external_reference.description | markdownify -%}
+          {%- assign ref_description = external_reference.description -%}
+          {%- if page.lang == "en-US" or page.lang == "en" -%}
+            {%- if external_reference.description_en -%}
+              {%- assign ref_description = external_reference.description_en -%}
+            {%- elsif ref_description -%}
+              {%- assign ref_description = ref_description | replace: "檢索日期", "Accessed" -%}
+            {%- endif -%}
+          {%- endif -%}
+          {%- if ref_description -%}
+          {%- assign ref_label = ref_description | markdownify -%}
           {%- endif -%}
           <li>
             {%- if external_reference.url -%}

@@ -2,12 +2,20 @@
 type: mitigation
 id: M0011
 name: 防毒軟體
+name_en: "Antivirus Software"
 description: |
   透過防毒軟體偵測並阻擋惡意程式、病毒與網路釣魚攻擊，確保系統安全。
 
   1. 定期更新防毒軟體病毒資料庫，確保能偵測最新威脅
   2. 執行全系統掃描，找出所有疑似惡意程式或病毒
   3. 依防毒軟體指示隔離或清除檢測到的威脅，並重新啟動系統確認安全
+
+description_en: |
+  Use antivirus software to detect and block malware, viruses, and phishing attacks, and ensure system security.
+
+  1. Regularly update the antivirus software virus database to ensure the latest threats can be detected
+  2. Run a full system scan to find all suspected malware or viruses
+  3. Follow the antivirus software instructions to quarantine or remove detected threats, and restart the system to confirm it is safe
 
 external_references:
   - source_name: Antivirus_software

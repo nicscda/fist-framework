@@ -20,6 +20,7 @@
 type: technique # 固定欄位，不可變更
 id: "changeme" # 子技術需與根 ID 對齊，例如 T0001.001
 name: "changeme" # 人類可讀名稱，不換行
+name_en: "changeme" # 英文名稱，選填，不換行
 tactic_id: "changeme" # 所屬戰術 ID
 
 # 補充資訊（選填）
@@ -28,6 +29,8 @@ tactic_id: "changeme" # 所屬戰術 ID
 # 注意：
 # 不需要的欄位請直接刪除；保留的陣列欄位若無內容請使用 `[]`。
 description: |
+  changeme
+description_en: |
   changeme
 
 permissions:

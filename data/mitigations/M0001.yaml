@@ -2,6 +2,7 @@
 type: mitigation
 id: M0001
 name: 訊息內容真實性驗證
+name_en: "Verify Message Content Authenticity"
 description: |
   驗證訊息內容與來源的真實性和可靠性，確保該資訊來源與是受信任的且內容沒有被竄改。
 
@@ -10,6 +11,15 @@ description: |
   3. 檢查訊息是否有不自然或可疑的急迫性要求
   4. 利用資訊查核平台進行驗證
   5. 對於重大決策相關的訊息，尋求專業機構或專家確認
+
+description_en: |
+  Verify the authenticity and reliability of message content and sources, and ensure that the information source is trusted and that the content has not been tampered with.
+
+  1. Verify the sender's identity and the legitimacy and credibility of the information platform
+  2. Cross-check whether the message content is consistent with other reliable sources
+  3. Check whether the message contains unnatural or suspicious urgency demands
+  4. Use fact-checking platforms for verification
+  5. For messages related to major decisions, seek confirmation from professional institutions or experts
 
 external_references:
   - source_name: 165全民防詐網

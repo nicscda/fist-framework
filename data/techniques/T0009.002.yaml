@@ -2,18 +2,34 @@
 type: technique
 id: T0009.002
 name: 製作假投資文本
+name_en: "Create Fake Investment Scripts"
 tactic_id: TA0002
 description: |
   這類手法通常提供高報酬、低風險的投資項目，也會用「限量」、「VIP 會員」等有限的投資機會，並使用專業術語或偽造的業績數據來增強可信度，目的是吸引受害者進行投資。
 
-  為了讓受害者被誘導進行大筆投資，受害者可能會先獲取些許利益，但最終仍導致資金損失。這種手法經常出現在網路廣告、社群媒體或專門的投資論壇或群組中，並利用受害者對財務增長的渴望來實施詐騙。
+  為了誘導受害者進行大筆投資，詐騙者可能先讓受害者取得些許利益，但最終仍導致資金損失。這種手法經常出現在網路廣告、社群媒體或專門的投資論壇或群組中，並以此誘導受害者投入資金。
+
+  詐騙者會在被害人要求出金時，以稅金、保證金或解凍費為由，製作追加繳費的說明並要求繼續付款。
+
+description_en: |
+  This type of technique usually offers investment projects with high returns and low risk, and also uses limited investment opportunities such as "limited quantity" and "VIP membership", and uses professional terminology or forged performance data to enhance credibility, with the purpose of attracting victims to invest.
+
+  In order to induce victims to make large investments, fraudsters may first let victims obtain some benefit, but this ultimately still leads to a loss of funds. This technique often appears in online advertisements, social media, or dedicated investment forums or groups, and uses this to induce victims to put in funds.
+
+  Fraudsters write an extra-fee notice and demand further payment as tax, a deposit, or an unfreeze fee when the victim asks to withdraw funds.
 
 permissions: []
 platforms: []
 tools: []
-mitigations: []
+mitigations:
+  - id: M0005
+    description: "確認投資顧問公司是否合法登記，可識破假投資與冒名投顧。"
+    description_en: "Checking whether an investment adviser is lawfully registered can expose fake investments and impersonated advisers."
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0001.010
+      description: "比對常見詐騙關鍵字，例如保證獲利、限時優惠。"
 
 external_references: []

@@ -2,16 +2,26 @@
 type: technique
 id: T0011.002
 name: 製作假公文
+name_en: "Create Fake Official Documents"
 tactic_id: TA0002
 description: |
-  偽造政府機關、企業或合法組織的正式文件來實施詐騙行為。這些假公文通常包括通知書、稅務單、罰款通知、法律文件或其他形式的官方文件，目的是詐騙目標受害者，讓其誤以為收到合法且具有權威性的指示。
+  偽造政府機關、企業或合法組織的正式文件來實施詐騙行為。這些假公文通常包括通知書、稅務單、罰款通知、法律文件或其他形式的官方文件，目的是讓目標受害者把這些文件當成合法且具有權威性的指示。
+
+description_en: |
+  Forge formal documents of government agencies, enterprises, or legitimate organizations to carry out fraud. These fake official documents usually include notices, tax bills, fine notices, legal documents, or other forms of official documents, with the purpose of having the target victim treat the documents as legitimate and authoritative instructions.
 
 permissions: []
 platforms: []
 tools: []
-mitigations: []
+mitigations:
+  - id: M0001
+    description: "向原發文機關或機構查證，可辨識偽造的文件。"
+    description_en: "Checking with the original issuing agency can identify forged documents."
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0001.003
+      description: "檢查影像是否經過拼接或變造，可發現偽造的圖片與文件影像。"
 
 external_references: []

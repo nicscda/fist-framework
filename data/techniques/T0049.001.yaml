@@ -2,16 +2,25 @@
 type: technique
 id: T0049.001
 name: 使用人頭電話號碼
+name_en: "Use Mule Phone Numbers"
 tactic_id: TA0008
 description: |
   詐騙者通過購買或冒用他人的電話號碼來進行聯絡，俗稱人頭電話，減少被追查及定位的風險。這些電話號碼通常來自身分盜竊的受害者、外籍勞工或遊民，或以現金購買的臨時 SIM 卡等，從而難以追查。
 
+description_en: |
+  Fraudsters contact others by purchasing or misusing another person's telephone number, commonly known as a mule phone, reducing the risk of being traced and located. These telephone numbers usually come from victims of identity theft, foreign workers, or homeless people, or temporary SIM cards purchased with cash, and are therefore difficult to trace.
+
 permissions: []
 platforms: []
-tools: []
+tools:
+  - id: TL0044
+    description: "可用於查詢電話號碼的類型、地區與營運商。"
 mitigations: []
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0003.007
+      description: "偵測短期租用號碼、SIM 卡輪替等號碼異常行為。"
 
 external_references: []

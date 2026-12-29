@@ -1,6 +1,7 @@
 type: component
 id: D0002.001
 name: 帳號資訊
+name_en: "Account Information"
 description: |
   分析社群平台上的可疑帳號，例如：新註冊但短時間內活躍度極高、缺乏真實個人資訊的帳號、或人設明顯與發表文章內容不符（帳號一致性）等。
 
@@ -29,6 +30,35 @@ description: |
   - 可信社群驗證分析
 
     檢查該帳號是否有其他可信的社群驗證，例如：LinkedIn 職業背景驗證、其他用戶的互動評價等。如果該帳號宣稱是知名投資人，但其社群影響力極低、無專業背景可查，則可能存在詐騙風險。
+
+description_en: |
+  Analyze suspicious accounts on social platforms, for example: newly registered accounts with extremely high activity in a short time, accounts lacking real personal information, or personas clearly inconsistent with the content of published posts (account consistency), and so on.
+
+  Detection methods:
+
+  - Analysis of the interval between registration time and activity burst
+
+    For example: 50 posts within 1 hour.
+
+  - Profile picture Hash comparison
+
+    Compare against public databases of misappropriated images.
+
+  - NLP language style analysis
+
+    Use natural language processing (NLP) techniques to analyze the posting style of the account, including vocabulary use, grammatical structure, spelling error rate, and so on, to judge whether it matches the claimed identity. For example: an account claiming to be an investment expert but using unprofessional vocabulary, or differing too greatly from the language style commonly used by professional investors.
+
+  - Topic consistency detection
+
+    Use topic modeling (Topic Modeling) to analyze the account's past posting content, and check whether its topics match its self-description. For example: the account's past posts mainly involved entertainment or food, but it suddenly shifts to being an investment advisor.
+
+  - Multi-account comparison
+
+    Check accounts on the same device or IP address, and analyze whether they present different identities on different accounts, for example: one claiming to be an "investment expert", while another is a "UN officer".
+
+  - Trusted community verification analysis
+
+    Check whether the account has other trusted community verification, for example: LinkedIn professional background verification, interaction ratings from other users, and so on. If the account claims to be a well-known investor, but its community influence is extremely low and no professional background can be found, there may be a fraud risk.
 
 external_references:
   - source_name: FIST

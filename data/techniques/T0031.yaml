@@ -2,14 +2,25 @@
 type: technique
 id: T0031
 name: 要求提供身分證件或機敏資料
+name_en: "Request Identity Documents or Sensitive Data"
 tactic_id: TA0005
 description: |
   詐騙者要求受害者提供個人識別文件（例如：身分證、駕照或健保卡等），常聲稱用於核實身分或完成必要的程序，實際目的是進行身分盜用或進一步的詐騙活動。
 
+  詐騙者也會以核實、開通或解除異常為由，騙取簡訊或應用程式驗證碼，作為後續盜用帳號或轉出資金的憑據。
+
+description_en: |
+  Fraudsters require victims to provide personal identification documents (for example: national identity cards, driver's licenses, or National Health Insurance cards), often claiming that they are used to verify identity or complete a necessary procedure; the actual purpose is to carry out identity theft or further fraud operations.
+
+  Fraudsters also obtain SMS or app verification codes under the pretext of verification, activation, or clearing an exception, and use those codes to take over accounts or move funds.
+
 permissions: []
 platforms: []
 tools: []
-mitigations: []
+mitigations:
+  - id: M0008
+    description: "遇到可疑要求時撥打反詐騙專線諮詢，可在交付前取得專業判斷。"
+    description_en: "When a request looks suspicious, calling the anti-fraud hotline can provide professional judgment before handing anything over."
 detection:
   description:
   components: []

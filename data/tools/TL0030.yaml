@@ -2,8 +2,12 @@
 type: tool
 id: TL0030
 name: Twitter AnomalyDetection
+name_en: "Twitter AnomalyDetection"
 description: |
   Twitter 開源的 AnomalyDetection 工具，可用於時間序列資料的異常檢測。
+
+description_en: |
+  Twitter's open-source AnomalyDetection tool can be used for anomaly detection in time-series data.
 
 platforms: []
 tool_types: []

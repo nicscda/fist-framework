@@ -2,8 +2,12 @@
 type: tool
 id: TL0046
 name: SAS Fraud Management
+name_en: "SAS Fraud Management"
 description: |
   SAS Fraud Management 使用統計與機器學習模型，對交易金額進行異常檢測，辨識大額或小額高頻異常交易。
+
+description_en: |
+  SAS Fraud Management uses statistical and machine learning models to perform anomaly detection on transaction amounts, identifying large-amount or small-amount high-frequency abnormal transactions.
 
 platforms: []
 tool_types: []

@@ -2,9 +2,10 @@
 type: technique
 id: T0005
 name: 取得資訊的社交工程
+name_en: "Social Engineering for Information"
 tactic_id: TA0001
 description: |
-  詐騙者使用社交工程技術來取得目標對象的機敏資訊，這些手法通常心理學技術，操縱目標的信任感或使其陷入壓力狀態，從而誘導他們洩漏關鍵的個人資訊或公司機密。這些手法可能包括釣魚攻擊、冒充身分、甚至利用目標的情緒弱點來突破。
+  詐騙者使用社交工程技術來取得目標對象的機敏資訊，這些手法通常使用心理學技術，操縱目標的信任感或使其陷入壓力狀態，從而誘導他們洩漏關鍵的個人資訊或公司機密。這些手法可能包括釣魚攻擊、冒充身分、甚至以情緒施壓要求對方提供資料。
 
   常見的社交工程手法包括：
 
@@ -16,7 +17,22 @@ description: |
 
     例如：帳號密碼、內部系統的使用方式或其他機密資料。
 
-  社交工程的成功取決於詐騙者與目標的互動技巧以及受害者的防範心態，因此容易被忽視，但其對機敏資訊的洩露可能造成嚴重後果。
+  社交工程以互動取得機敏資訊，洩露後可能造成嚴重後果。
+
+description_en: |
+  Fraudsters use social engineering techniques to obtain sensitive information of the target. These techniques usually use psychological techniques to manipulate the target's sense of trust or place the target under pressure, thereby inducing them to disclose key personal information or company secrets. These techniques may include phishing attacks, impersonation, and applying emotional pressure to demand data.
+
+  Common social engineering techniques include:
+
+  - Pretending to be an employee of a company or institution, making telephone contact or sending emails, and asking for the target's personal or company information.
+
+    For example: claiming to be from a bank or the IT department, and asking the victim to confirm account information or provide a password.
+
+  - Disguising as a friend or colleague of the victim, first gaining their trust through social media or other channels, and then delivering phishing links in order to obtain sensitive information.
+
+    For example: account passwords, how to use internal systems, or other confidential data.
+
+  Social engineering obtains sensitive information through interaction, and the resulting leakage may have serious consequences.
 
 permissions: []
 platforms: []

@@ -2,6 +2,7 @@
 type: technique
 id: T0049.008
 name: 合法掩護
+name_en: "Use Legitimate Fronts"
 tactic_id: TA0008
 description: |
   詐騙者利用合法公司或組織架構作為掩護，將非法行為隱藏在合法行動的背後，降低被偵查的風險。
@@ -17,12 +18,31 @@ description: |
 
   此技術使詐騙行動更加難以被追蹤，並提供法律上的掩護，增加執法機構調查的挑戰。
 
+description_en: |
+  Fraudsters use legitimate companies or organizational structures as cover, hiding illegal acts behind legitimate operations and reducing the risk of being investigated.
+
+  Common methods of using legitimate fronts include:
+
+  - Shell companies
+
+    Registering companies that are lawful but have no actual business, as intermediaries for fund flows or operations.
+  - Cover of legitimate transactions
+
+    Mixing illegally obtained funds into legitimate operating revenue, and hiding fraud by forging transaction records.
+
+  This technique makes fraud operations harder to trace, provides legal cover, and increases the challenge of investigation by law enforcement agencies.
+
 permissions: []
 platforms: []
-tools: []
+tools:
+  - id: TL0036
+    description: "可用於查詢企業登記資訊，核實公司資料。"
 mitigations: []
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0002.009
+      description: "查核公司行號與商家地址的真實性。"
 
 external_references: []

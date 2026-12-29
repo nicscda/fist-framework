@@ -1,0 +1,65 @@
+type: script
+id: S0015
+name: 猜猜我是誰詐騙
+name_en: Guess Who I Am Fraud
+family_id: identity_manipulation
+family_name: 身分操控類
+family_name_en: Identity manipulation
+category_id: IMPERSONATION
+category_secondary: null
+case_types:
+  - 猜猜我是誰詐騙
+case_types_en:
+  - Guess-who-I-am fraud
+description: 清華大學團隊的 22 套劇本之一：猜猜我是誰詐騙。階段依序描述詐騙者的接觸、操作與取財步驟，並對應現行手法編號。
+description_en:
+  "One of the 22 scripts from the NTHU team: Guess Who I Am Fraud. Stages describe,
+  in order, how the fraudster makes contact, operates, and takes property, and map those steps
+  to current technique IDs."
+stages:
+  - id: S0015.01
+    title: 假冒主管並傳送假訂單
+    title_en: Impersonate a supervisor and send a fake order
+    description: 詐騙者假冒公司主管，將財務人員加入群組並傳送訂單資訊。
+    description_en:
+      The fraudster impersonates a company supervisor, adds finance staff to a
+      group, and sends order information.
+    techniques:
+      - T0005
+      - T0009.011
+      - T0014.003
+      - T0017.004
+      - T0020
+      - T0020.001
+      - T0020.002
+      - T0024
+  - id: S0015.02
+    title: 以當日付款為由要求電匯
+    title_en: Demand a same-day wire transfer
+    description: 詐騙者偽稱訂單貨款須於當日付清，要求操作外幣電匯。
+    description_en:
+      The fraudster claims the order payment is due the same day and demands a
+      foreign-currency wire transfer.
+    techniques:
+      - T0017.005
+      - T0018.001
+      - T0018.003
+      - T0033
+      - T0034.002
+  - id: S0015.03
+    title: 款項匯出後中斷聯繫
+    title_en: Stop contact after the wire is sent
+    description: 詐騙者在大筆金額匯出後中斷聯繫。
+    description_en: The fraudster stops contact after a large amount has been wired.
+    techniques:
+      - T0033
+      - T0034.002
+      - T0047
+      - T0048
+      - T0049
+      - T0050
+      - T0055
+external_references:
+  - source_name: 清華大學團隊
+    description: 22 套詐騙劇本
+    description_en: Twenty-two fraud scripts

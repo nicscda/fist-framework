@@ -2,6 +2,7 @@
 type: mitigation
 id: M0004
 name: 避免提前匯款與私下交易
+name_en: "Avoid Advance Payment and Off-Platform Transactions"
 description: |
   在確認物品及交易對象的真實性前，避免提前匯款，以防財務詐騙損失。
 
@@ -9,6 +10,14 @@ description: |
   2. 使用具「仲裁」或「爭議處理」功能的交易平台
   3. 避免私下面交前就付款，或對方以「押金」、「保證金」等名義要求提前匯款
   4. 保留對方聯繫方式、交易紀錄，以便後續追查或申訴
+
+description_en: |
+  Before confirming the authenticity of the goods and the transaction counterpart, avoid making advance payments, to prevent financial fraud losses.
+
+  1. Choose security mechanisms with third-party payment or cash on delivery to reduce financial risk
+  2. Use transaction platforms that have "arbitration" or "dispute handling" functions
+  3. Avoid paying before an in-person meeting, or when the other party requests advance payment under names such as "deposit" or "security deposit"
+  4. Keep the other party's contact information and transaction records to facilitate subsequent tracing or complaints
 
 external_references:
   - source_name: 預防詐騙方法

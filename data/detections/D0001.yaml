@@ -1,6 +1,7 @@
 type: source
 id: D0001
 name: 內容
+name_en: "Content"
 description: |
   內容包含詐騙者在準備、宣傳階段利用不同媒介傳播的訊息，以及在接觸階段與受害者的互動內容，通常以虛假或誤導性的資訊引誘受害者上當受騙。
 
@@ -21,6 +22,27 @@ description: |
   - 文本
 
     文本偵測針對詐騙者使用的文字內容進行分析，主要關注詐騙話術的結構與特徵，協助受害者辨識詐騙訊息。
+
+description_en: |
+  Content includes messages that fraudsters disseminate through different media during the Preparation and Dissemination phases, as well as interaction content with victims during the Contact phase, and typically uses false or misleading information to lure victims into being deceived.
+
+  The content components detected take multiple forms, including images, videos, audio, and text, as follows:
+
+  - Images
+
+    Methods by which fraudsters use visual content such as images to deceive, covering approaches such as AI generation, misappropriation, and forged or altered content.
+
+  - Videos
+
+    Methods by which fraudsters use video content (combining images and audio) to deceive, covering approaches such as AI generation, misappropriation, and forged or altered content.
+
+  - Audio
+
+    Audio detection targets methods by which fraudsters use audio content to deceive, covering approaches such as AI generation, misappropriation, and forged or altered content.
+
+  - Text
+
+    Text detection analyzes the textual content used by fraudsters, focusing mainly on the structure and features of fraud scripts, and helps victims identify fraud messages.
 
 platforms: []
 

@@ -2,8 +2,12 @@
 type: tool
 id: TL0006
 name: 29a.ch
+name_en: "29a.ch"
 description: |
   29a.ch 提供線上影像取證工具，可檢測圖片中的複製痕跡及其他操縱痕跡。
+
+description_en: |
+  29a.ch provides online image forensics tools that can detect copy traces and other manipulation traces in images.
 
 platforms: []
 tool_types: []

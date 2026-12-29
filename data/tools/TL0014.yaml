@@ -2,8 +2,12 @@
 type: tool
 id: TL0014
 name: Truepic
+name_en: "Truepic"
 description: |
   Truepic 是一個媒體真實性驗證平台，提供圖像和影片完整性檢查服務，可辨識被後製或經過 Photoshop 處理的內容。
+
+description_en: |
+  Truepic is a media authenticity verification platform that provides image and video integrity checking services and can identify content that has been post-processed or processed with Photoshop.
 
 platforms: []
 tool_types: []

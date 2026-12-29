@@ -1,6 +1,7 @@
 type: component
 id: D0001.008
 name: 盜用聲音（移花接木、斷章取義）
+name_en: "Misappropriated Audio (Spliced or Out of Context)"
 description: |
   詐騙者竊取並重新拼接真實音訊，改變語意以誤導受害者。例如：將名人講話片段裁剪重組，使其看似支持某項假活動。
 
@@ -13,6 +14,19 @@ description: |
   - 上下文語意連貫性分析
 
     例如：NLP 模型判定突兀轉折。
+
+description_en: |
+  Fraudsters steal and re-splice real audio, changing the meaning to mislead victims. For example: cutting and recombining speech clips of celebrities so that they appear to support a fake campaign.
+
+  Detection methods:
+
+  - Audio waveform splice-point detection
+
+    For example: Audacity spectrum visualization.
+
+  - Contextual semantic coherence analysis
+
+    For example: NLP models determining abrupt shifts.
 
 external_references:
   - source_name: FIST

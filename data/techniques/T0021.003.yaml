@@ -2,9 +2,10 @@
 type: technique
 id: T0021.003
 name: 下載博弈軟體
+name_en: "Gambling Apps"
 tactic_id: TA0005
 description: |
-  騙者以高額回報或娛樂性為誘因，誘導受害者下載特定的博弈軟體或自行開發的假博弈平台，進而操控受害者進行投注或儲值，最終目的為騙取受害者資金。
+  詐騙者以高額回報或娛樂性為誘因，誘導受害者下載特定的博弈軟體或自行開發的假博弈平台，進而操控受害者進行投注或儲值，最終目的為騙取受害者資金。
 
   詐騙方式包括：
 
@@ -22,16 +23,44 @@ description: |
 
   - 偽裝合法性
 
-    模擬合法的博弈平台設計，包括使用真實看似官方的支付通道及高品質的介面設計，降低受害者的疑心。
+    模擬合法的博弈平台設計，包括使用真實看似官方的支付通道及高品質的介面設計，使介面看起來像合法平台。
 
   - 誘導儲值
 
     設計「出金需達到最低儲值額度」或「出金需完成指定次數投注」等條件，迫使受害者繼續儲值或投注，進一步擴大損失。
 
+description_en: |
+  Fraudsters use high returns or entertainment as inducements to induce victims to download specific gambling apps or fake gambling platforms they developed themselves, and then manipulate victims into placing bets or topping up; the ultimate purpose is to obtain victims' funds by fraud.
+
+  Fraud methods include:
+
+  - Exaggerating returns
+
+    Fraudsters claim that games in the app are easy to win, and emphasize the characteristics of "low risk, high return" to attract victims to try.
+
+  - Fake rewards
+
+    Provide small fake bonuses or wins at the initial stage, in order to establish victims' trust and prompt them to further put in more money.
+
+  - Manipulating game results
+
+    Use backend systems to manipulate game results, so that victims gradually increase bets after small wins at the initial stage, and ultimately lose all funds.
+
+  - Disguising legitimacy
+
+    Simulate the design of legitimate gambling platforms, including using payment channels that appear official and high-quality interface design, so that the interface looks like a legitimate platform.
+
+  - Inducing top-up
+
+    Design conditions such as "withdrawal requires reaching a minimum top-up amount" or "withdrawal requires completing a specified number of bets", forcing victims to continue topping up or betting, further expanding losses.
+
 permissions: []
 platforms: []
 tools: []
-mitigations: []
+mitigations:
+  - id: M0011
+    description: "誘導下載其他應用程式時，防毒軟體可協助阻擋惡意程式。"
+    description_en: "When induced to download other apps, antivirus software can help block malware."
 detection:
   description:
   components: []

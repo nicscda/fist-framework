@@ -2,8 +2,12 @@
 type: tool
 id: TL0005
 name: pHash
+name_en: "pHash"
 description: |
   pHash 提供圖像指紋技術，用於比較圖片之間的相似度，可識別重複或改動極小的圖片，用來檢測圖片的盜用行為。
+
+description_en: |
+  pHash provides image fingerprinting technology used to compare similarity between images, and can identify duplicate images or images with only minimal changes, for detecting image misappropriation.
 
 platforms: []
 tool_types: []

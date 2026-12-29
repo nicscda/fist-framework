@@ -2,11 +2,17 @@
 type: technique
 id: T0040
 name: 擴展不同平台活動
+name_en: "Expand Activity Across Platforms"
 tactic_id: TA0007
 description: |
   詐騙者將詐騙活動拓展至新的社群平台或通訊管道，以擴大觸及範圍並增加潛在受害者的數量。
 
   為了觸及更多的受害者，詐騙者會將原本集中於某一社群平台的詐騙活動擴展到其他平台或聯絡管道，利用平台之間的差異和龐大的使用者人數來擴大其影響力。這種方式可能包括利用不同平台的特色功能，例如：即時通訊、社群活動、影片分享等，以吸引各類型的使用者。
+
+description_en: |
+  Fraudsters expand fraud operations to new social platforms or communication channels, in order to expand reach and increase the number of potential victims.
+
+  In order to reach more victims, fraudsters expand fraud operations originally concentrated on one social platform to other platforms or contact channels, using differences between platforms and large user numbers to expand their influence. This method may include using distinctive functions of different platforms, for example: instant messaging, social activities, and video sharing, to attract various types of users.
 
 permissions: []
 platforms: []

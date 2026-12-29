@@ -2,6 +2,7 @@
 type: technique
 id: T0025
 name: 邀約實體見面
+name_en: "Invite Victims to Meet in Person"
 tactic_id: TA0005
 description: |
   詐騙者邀約受害者實體見面，其中可能是假的邀約，詐騙者會要求受害者先支付金額，實際上卻無法實體見面；也可能是真的邀約，目的是建立更直接、更具說服力的互動，或收取受害者的現金等。  
@@ -16,10 +17,29 @@ description: |
 
     詐騙者向受害者兜售假的商品（例如：靈骨塔位），並邀實體見面簽立合約。
 
+description_en: |
+  Fraudsters invite victims to meet in person. This may be a fake invitation, in which the fraudster requires the victim to pay an amount first but in fact cannot meet in person; or it may be a genuine invitation, with the purpose of establishing more direct and more persuasive interaction, or collecting cash from the victim.
+
+  Scripts for inviting an in-person meeting include:
+
+  - Fake romance
+
+    After the fraudster has cultivated an intimate relationship with the victim, the fraudster says they can meet in person, but airfare and similar fees must be paid.
+
+  - Fake transaction
+
+    The fraudster sells fake goods to the victim (for example: columbarium niches) and invites an in-person meeting to sign a contract.
+
 permissions: []
 platforms: []
 tools: []
-mitigations: []
+mitigations:
+  - id: M0004
+    description: "避免以押金、保證金等名義提前付款，可阻擋誘導轉帳或購買通貨商品的要求。"
+    description_en: "Refusing advance payment under deposit or bond pretexts can block demands to transfer funds or buy cash-equivalent goods."
+  - id: M0008
+    description: "邀約實體見面並涉及付款前，可先撥打反詐騙專線。"
+    description_en: "Before an in-person meeting that involves payment, call the anti-fraud hotline first."
 detection:
   description:
   components: []

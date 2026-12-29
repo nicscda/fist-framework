@@ -1,6 +1,7 @@
 type: component
 id: D0003.005
 name: VoIP 詐騙與異常 SIP 呼叫
+name_en: "VoIP Fraud and Anomalous SIP Calls"
 description: |
   詐騙集團經常透過 VoIP（網路電話）與SIP（Session Initiation Protocol）進行詐騙，使用假號碼或短期租用號碼，以躲避監控。
 
@@ -13,6 +14,19 @@ description: |
   - VoIP 服務供應商比對
 
     比對號碼是否來自 Twilio、Plivo、TextNow 等短期租用的 VoIP 供應商。
+
+description_en: |
+  Fraud groups often carry out fraud through VoIP (internet telephony) and SIP (Session Initiation Protocol), using fake numbers or short-term rented numbers to evade monitoring.
+
+  Detection methods:
+
+  - Anomalous SIP signaling detection
+
+    Compare the User-Agent of the SIP source, and analyze whether it comes from a known fraud VoIP provider.
+
+  - VoIP service provider matching
+
+    Compare whether numbers come from short-term rented VoIP providers such as Twilio, Plivo, and TextNow.
 
 external_references:
   - source_name: FIST

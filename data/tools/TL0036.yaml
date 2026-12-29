@@ -2,8 +2,12 @@
 type: tool
 id: TL0036
 name: 經濟部商工登記公示系統
+name_en: "MOEA Business Registration Public Search System"
 description: |
   臺灣經濟部提供的商工登記公示系統，可查詢企業與商家的登記資訊，協助核實營業登記證號碼與公司資料。
+
+description_en: |
+  The MOEA Business Registration Public Search System provided by Taiwan's Ministry of Economic Affairs can query registration information of enterprises and businesses, helping to verify business registration certificate numbers and company data.
 
 platforms: []
 tool_types: []

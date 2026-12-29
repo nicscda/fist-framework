@@ -2,6 +2,7 @@
 type: technique
 id: T0003
 name: 分析社群媒體
+name_en: "Analyze Social Media"
 tactic_id: TA0001
 description: |
   詐騙者詳細檢視潛在受害者的個人檔案及貼文，分析其興趣愛好與人際網路等資料，或潛伏在群組內，進行更精準的詐騙活動，增加成功的機會。
@@ -11,15 +12,31 @@ description: |
   - 收集受害者的個人資訊，例如：生日、地址、學歷等，以進行身分盜用或其他詐騙活動。
   - 分析受害者的興趣與日常活動，以設計更具針對性的詐騙內容。
   - 檢視受害者的朋友清單，找出共同好友或聯繫人，進而利用這些關係建立信任。
-  - 監控受害者的動態與互動，找出其情感狀態或脆弱時刻，從而設計更有說服力的詐騙劇本。
+  - 監控受害者的動態與互動，掌握其近期活動，從而設計後續接觸劇本。
   - 潛伏在某群組，觀察其運作模式，並進行偽造，或伺機宣傳引導至詐騙用的平台。
 
   社群媒體提供了豐富的公開資料來源，詐騙者可以透過這些資訊深入了解受害者，從而增加詐騙攻擊的效果與可信度。
 
+description_en: |
+  Fraudsters closely examine potential victims' profiles and posts, analyze data such as their interests and social networks, or lurk in groups, to carry out more precise fraud operations and increase the chance of success.
+
+  Specific methods of executing the technique include:
+
+  - Collecting victims' personal information, for example: birthdays, addresses, and educational background, in order to carry out identity theft or other fraud operations.
+  - Analyzing victims' interests and daily activities in order to design more targeted fraud content.
+  - Examining victims' friend lists to find mutual friends or contacts, and then using these relationships to establish trust.
+  - Monitoring victims' updates and interactions to learn recent activity, and thereby designing subsequent contact scripts.
+  - Lurking in a group, observing its operating patterns, and carrying out forgery, or waiting for an opportunity to promote and guide users to a platform used for fraud.
+
+  Social media provides a rich source of public data. Fraudsters can use this information to gain an in-depth understanding of victims, thereby increasing the effectiveness and credibility of fraud attacks.
+
 permissions: []
 platforms: []
 tools: []
-mitigations: []
+mitigations:
+  - id: M0012
+    description: "關閉公開個人資料可減少詐騙者從社群媒體取得的分析素材。"
+    description_en: "Limiting public personal data reduces material that fraudsters can collect from social media."
 detection:
   description:
   components: []

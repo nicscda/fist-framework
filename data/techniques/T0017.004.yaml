@@ -1,19 +1,31 @@
 ---
 type: technique
 id: T0017.004
-name: 利用信任
+name: 騙取信任
+name_en: "Gain Trust by Deception"
 tactic_id: TA0004
 description: |
-  詐騙者假冒權威或知名機構、人物，營造高度可信度，使受害者失去警覺而信任。手法例如：假冒銀行、政府、慈善團體或知名藝人等，以官方通知、緊急處理、名人背書等話術降低受害者的防備，話術例如「這是法院通知」、「我是銀行專員」、「官方客服通知」等。
+  詐騙者假冒權威或知名機構、人物，營造高度可信度，使對方把訊息當成可信來源。手法例如：假冒銀行、政府、慈善團體或知名藝人等，以官方通知、緊急處理、名人背書等話術要求配合，話術例如「這是法院通知」、「我是銀行專員」、「官方客服通知」等。
 
-  實際情境可能包括假冒官方網站、發送帶有標誌的電子郵件或證件、錄製名人影片甚至利用 AI 深度偽造的影片或語音來增加真實感。詐騙者會要求受害者提供機敏資料，例如：帳號密碼、身分證明、匯款或下載惡意程式等，使受害者在信任的前提下輕易受騙。
+  實際情境可能包括假冒官方網站、發送帶有標誌的電子郵件或證件、錄製名人影片甚至利用 AI 深度偽造的影片或語音來增加真實感。詐騙者會要求受害者提供機敏資料，例如：帳號密碼、身分證明、匯款或下載惡意程式等，使受害者在未再查證的情況下配合。
+
+description_en: |
+  Fraudsters impersonate authorities or well-known institutions or figures, creating a high degree of credibility, so that the recipient treats the message as coming from a trusted source. Techniques include impersonating banks, government, charitable groups, or well-known entertainers, using scripts such as official notices, emergency handling, and celebrity endorsement to demand compliance. Scripts include "this is a court notice", "I am a bank specialist", and "official customer service notice".
+
+  Actual scenarios may include impersonating official websites, sending emails or identity documents bearing logos, recording celebrity videos, or even using AI deepfake videos or audio to increase a sense of authenticity. Fraudsters require victims to provide sensitive data, for example: account passwords, identity documents, remittances, or downloading malware, so that victims comply without checking again.
 
 permissions: []
 platforms: []
 tools: []
-mitigations: []
+mitigations:
+  - id: M0001
+    description: "查證發送者身分可識破冒用權威或知名人士的訊息。"
+    description_en: "Checking the sender identity can expose messages that impersonate authorities or celebrities."
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0001.012
+      description: "比對常見的心理操縱話術模式。"
 
 external_references: []

@@ -2,16 +2,29 @@
 type: technique
 id: T0014.005
 name: 發布於網拍平台
+name_en: "Publish on Online Marketplace Platforms"
 tactic_id: TA0003
 description: |
   詐騙者利用網拍平台發布假商品或服務，誘使受害者進行交易。詐騙者可能會在網拍平台上發布假商品或服務，例如：假冒品牌商品、虛構的投資機會等，誘使受害者進行交易。這種技術取決於受害者對網拍平台的信任，認為平台上的商品或服務都是合法的。
 
+description_en: |
+  Fraudsters use online marketplace platforms to publish fake goods or services, inducing victims to conduct transactions. Fraudsters may publish fake goods or services on online marketplace platforms, for example: counterfeit branded goods, fictional investment opportunities, and so on, inducing victims to conduct transactions. This technique depends on victims' trust in online marketplace platforms, believing that the goods or services on the platform are all legitimate.
+
 permissions: []
 platforms: []
 tools: []
-mitigations: []
+mitigations:
+  - id: M0003
+    description: "比對商品價格與市場行情，可發現異常低價的假商品。"
+    description_en: "Comparing prices with the market can reveal abnormally cheap fake goods."
+  - id: M0004
+    description: "確認交易對象前避免提前匯款並使用有保障的交易平台，可降低假交易損失。"
+    description_en: "Avoiding advance payment and using a protected platform before confirming the counterparty reduces fake-trade losses."
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0001.010
+      description: "網拍刊登常以異常低價或限時優惠吸引買家。"
 
 external_references: []

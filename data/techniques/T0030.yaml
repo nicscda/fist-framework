@@ -2,16 +2,29 @@
 type: technique
 id: T0030
 name: 要求提供或開設金融帳戶/工具
+name_en: "Request Financial Accounts or Instruments"
 tactic_id: TA0005
 description: |
-  詐騙者要求受害者提供或開設金融帳戶或工具（例如：金融卡、信託財產專戶等），通常藉由假借合法程序或利用受害者的信任，誘騙受害者進行指令，以達成竊取財務資產的目的。常見的手法，例如：提供工作機會給受害者、監管受害者財產等。
+  詐騙者要求受害者提供或開設金融帳戶或工具（例如：金融卡、信託財產專戶等），通常藉由假借合法程序，要求受害者依指示操作，以達成竊取財務資產的目的。常見的手法，例如：提供工作機會給受害者、監管受害者財產等。
+
+description_en: |
+  Fraudsters require victims to provide or open financial accounts or instruments (for example: bank cards, trust asset dedicated accounts), usually under the pretext of a legitimate procedure, requiring victims to follow instructions, in order to achieve the purpose of stealing financial assets. Common techniques include: offering job opportunities to victims, supervising victims' assets, and so on.
 
 permissions: []
 platforms: []
 tools: []
-mitigations: []
+mitigations:
+  - id: M0008
+    description: "遇到可疑要求時撥打反詐騙專線諮詢，可在交付前取得專業判斷。"
+    description_en: "When a request looks suspicious, calling the anti-fraud hotline can provide professional judgment before handing anything over."
+  - id: M0004
+    description: "要求提供或開設金融帳戶前，避免交付帳戶與提前匯款。"
+    description_en: "Before providing or opening a financial account, avoid handing over accounts or paying in advance."
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0004.007
+      description: "偵測涉及詐騙的銀行或支付帳戶。"
 
 external_references: []

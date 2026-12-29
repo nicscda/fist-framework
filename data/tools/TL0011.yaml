@@ -2,8 +2,12 @@
 type: tool
 id: TL0011
 name: Microsoft Video Indexer
+name_en: "Microsoft Video Indexer"
 description: |
   微軟提供的媒體分析服務，具有免費服務可供測試。透過其 API 可進行影片場景偵測、人臉辨識和語音轉文字，有助於辨識不自然的剪輯痕跡。
+
+description_en: |
+  A media analysis service provided by Microsoft, with a free service available for testing. Through its API, video scene detection, face recognition, and speech-to-text can be performed, helping to identify unnatural editing traces.
 
 platforms: []
 tool_types: []

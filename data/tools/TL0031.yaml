@@ -2,8 +2,12 @@
 type: tool
 id: TL0031
 name: IBM Watson Tone Analyzer
+name_en: "IBM Watson Tone Analyzer"
 description: |
   IBM Watson Tone Analyzer 可辨識文本中的情感語調，並對語言中的親暱與操控性用語進行分析。
+
+description_en: |
+  IBM Watson Tone Analyzer can identify emotional tone in text, and analyze intimate and manipulative language.
 
 platforms: []
 tool_types: []

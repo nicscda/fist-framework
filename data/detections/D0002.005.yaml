@@ -1,14 +1,24 @@
 type: component
 id: D0002.005
 name: 過度親密
+name_en: "Excessive Intimacy"
 description: |
-  詐騙者常在對話初期即使用親暱稱謂，例如：「寶貝」、「老公」、「老婆」等，快速建立情感聯繫，試圖讓受害者陷於虛假的親密關係中，失去防備心。
+  詐騙者常在對話初期即使用親暱稱謂，例如：「寶貝」、「老公」、「老婆」等，快速建立情感聯繫，試圖把受害者帶入虛假的親密關係，再提出要求。
 
   偵測方法：
 
   - NLP 模型情感識別
 
     分析過度親密詞彙與話題變化模式。
+
+description_en: |
+  Fraudsters often use intimate forms of address early in a conversation, for example: "baby", "husband", "wife", and so on, to quickly establish an emotional connection, attempting to draw the victim into a false intimate relationship and then make requests.
+
+  Detection methods:
+
+  - NLP model emotion recognition
+
+    Analyze overly intimate vocabulary and topic change patterns.
 
 external_references:
   - source_name: FIST

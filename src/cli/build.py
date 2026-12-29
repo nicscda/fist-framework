@@ -49,6 +49,13 @@ from .utils import add_comment, as_subdir, as_subfile, combine_callbacks, safe_p
     help=_("Remove existing outputs first"),
 )
 @click.option(
+    "--allocate-ids",
+    is_flag=True,
+    default=False,
+    show_default=True,
+    help=_("Assign missing STIX UUIDv4 registry entries before building"),
+)
+@click.option(
     "-o",
     "--output",
     "artifact",
@@ -91,6 +98,7 @@ def build(
     recursive: bool,
     output_dir: Path,
     auto_clean: bool,
+    allocate_ids: bool,
     **kwargs,
 ):
     if not paths:
@@ -149,10 +157,15 @@ def build(
                     )
                 ),
             ),
+            allocate_ids=allocate_ids,
         )
+        try:
+            bundle_path = parser.to_stix()
+        except FileNotFoundError as exc:
+            ctx.fail(str(exc))
         click.echo(
             _("STIX bundle saved to {path!r}").format(
-                path=get_display_path(parser.to_stix())
+                path=get_display_path(bundle_path)
             )
         )
         click.echo(

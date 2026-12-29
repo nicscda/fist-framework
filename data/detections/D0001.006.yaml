@@ -1,6 +1,7 @@
 type: component
 id: D0001.006
 name: 偽變造影片
+name_en: "Forged or Altered Videos"
 description: |
   透過後製技術篡改影片內容或字幕，例如：替換臉部、修改字幕或變造背景。
 
@@ -13,6 +14,19 @@ description: |
     例如：Adobe Photoshop 偽造工具痕跡。
 
   - 字幕與口型同步分析
+
+description_en: |
+  Tamper with video content or subtitles through post-production techniques, for example: replacing faces, modifying subtitles, or altering backgrounds.
+
+  For example: replacing the person in the original video with the fraudster, or falsifying product test videos to mislead consumers.
+
+  Detection methods:
+
+  - Face edge detection
+
+    For example: traces of Adobe Photoshop forgery tools.
+
+  - Subtitle and lip-sync analysis
 
 external_references:
   - source_name: FIST

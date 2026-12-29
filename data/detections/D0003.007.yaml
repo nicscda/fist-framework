@@ -1,6 +1,7 @@
 type: component
 id: D0003.007
 name: 通訊號碼異常行為
+name_en: "Anomalous Communication Number Behavior"
 description: |
   詐騙者可能使用短期租用號碼、SIM 卡輪替（例如：貓池）、虛擬號碼進行詐騙。
 
@@ -17,6 +18,23 @@ description: |
   - 異常區號監控
 
     檢測是否有來自高風險國家區碼（例如：+44 70代表轉接號碼）。
+
+description_en: |
+  Fraudsters may use short-term rented numbers, SIM card rotation (for example: SIM boxes), and virtual numbers to carry out fraud.
+
+  Detection methods:
+
+  - SIM card change frequency analysis
+
+    Detect the same device ID changing multiple SIM cards within a short time.
+
+  - Virtual number matching
+
+    Analyze whether numbers come from VoIP services such as Google Voice and TextNow.
+
+  - Abnormal area code monitoring
+
+    Detect whether there are area codes from high-risk countries (for example: +44 70 represents a transit number).
 
 external_references:
   - source_name: FIST

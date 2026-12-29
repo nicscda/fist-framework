@@ -2,8 +2,12 @@
 type: tool
 id: TL0003
 name: Google Reverse Image Search
+name_en: "Google Reverse Image Search"
 description: |
   Google 搜尋服務提供以圖搜圖功能，可透過此反向工程技術，追溯圖片來源並識別濫用情形。
+
+description_en: |
+  The Google search service provides search-by-image functionality; through this reverse engineering technique, image sources can be traced and misuse identified.
 
 platforms: []
 tool_types: []

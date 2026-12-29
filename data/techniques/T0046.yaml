@@ -2,11 +2,12 @@
 type: technique
 id: T0046
 name: 受害者失去人身自由
+name_en: "Deprive Victims of Personal Liberty"
 tactic_id: TA0007
 description: |
   詐騙者通過威脅或暴力手段，強迫被害者參與詐騙行為，並對其進行嚴密控制，以確保行動的執行和持續。
 
-  在這類情境下，受害者通常是已被詐騙者控制的人，可能包括經濟弱勢群體、被非法扣押的移民，或因其他因素無法反抗的個人。詐騙者利用恐懼作為主要武器，對受害者施加壓力，例如：
+  在這類情境下，受害者通常已被詐騙者控制，例如遭非法扣押或被限制行動。詐騙者以威脅對受害者施加壓力，例如：
 
   - 威脅公開被害者的隱私資訊或犯罪證據，迫使其聽命行事。
   - 威脅被害者及其家人，聲稱如不合作將面臨傷害甚至死亡。
@@ -19,7 +20,25 @@ description: |
   - 要求受害者參與金錢轉移或協助掩蓋詐騙資金來源。
   - 摘除器官或性交易。
 
-  強迫手段通常伴隨心理和生理上的控制，例如：剝奪睡眠或施加暴力，讓受害者喪失反抗能力。此外，詐騙者可能利用被害者的文化背景或語言障礙，來隔絕他們與外界的聯繫，進一步強化控制。這種行為不僅對受害者造成嚴重的身心創傷，也使詐騙行動更加隱匿，對執法機構追蹤詐騙網路構成極大挑戰。
+  強迫手段通常伴隨心理和生理上的控制，例如：剝奪睡眠或施加暴力，讓受害者喪失反抗能力。此外，詐騙者可能把被害者安置在語言不通的環境，隔絕他們與外界的聯繫，進一步強化控制。這種行為不僅對受害者造成嚴重的身心創傷，也使詐騙行動更加隱匿，對執法機構追蹤詐騙網路構成極大挑戰。
+
+description_en: |
+  Fraudsters, through threats or violence, force victims to participate in fraud, and exercise close control over them to ensure execution and continuation of the operation.
+
+  In such scenarios, victims are usually already controlled by fraudsters, for example illegally detained or restricted in movement. Fraudsters apply pressure through threats, for example:
+
+  - Threatening to disclose victims' private information or evidence of crime, forcing them to obey.
+  - Threatening victims and their families, claiming that if they do not cooperate they will face harm or even death.
+  - Illegally detaining victims, restricting their freedom, and forcing them to complete fraud operations.
+
+  Common coercive acts include:
+
+  - Requiring victims to register bank accounts or credit cards and hand them over to fraudsters for use.
+  - Forcing victims to make fraud calls or online contact, deceiving other victims.
+  - Requiring victims to participate in money transfers or assist in concealing the source of fraud funds.
+  - Organ removal or sex trafficking.
+
+  Coercive means are usually accompanied by psychological and physiological control, for example: sleep deprivation or violence, causing victims to lose the ability to resist. In addition, fraudsters may place victims in a setting where they do not share the local language, isolating them from the outside world and further strengthening control. This behavior not only causes serious physical and mental trauma to victims, but also makes fraud operations more concealed, posing a great challenge to law enforcement agencies tracking fraud networks.
 
 permissions: []
 platforms: []

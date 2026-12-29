@@ -4,6 +4,7 @@ import click
 
 from ..utils.config import ENV_VAR_PREFIX, PACKAGE_NAME, VERSION
 from .add import add
+from .allocate_ids import allocate_ids
 from .build import build
 from .config import config
 from .transl import transl
@@ -73,6 +74,7 @@ def cli(ctx: click.Context, **kwargs):
 
 
 cli.add_command(add)
+cli.add_command(allocate_ids)
 cli.add_command(build)
 cli.add_command(config)
 cli.add_command(transl)

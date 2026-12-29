@@ -2,6 +2,7 @@
 type: technique
 id: T0014.004
 name: 發布社群媒體文章
+name_en: "Publish Social Media Posts"
 tactic_id: TA0003
 description: |
   詐騙者在社群媒體平台上發布文章、圖片、影片或其他內容，以誘騙潛在受害者。
@@ -10,12 +11,26 @@ description: |
 
   這類手法能有效傳播詐騙訊息，誘導受害者進入詐騙網站、提供個人資料或進行交易等。受害者可能因此遭受個人資料外洩或金錢、財務等損失。
 
+description_en: |
+  Fraudsters publish posts, images, videos, or other content on social media platforms to deceive potential victims.
+
+  Such content usually includes false investment opportunities, impersonated official announcements, phishing links, or enticing content such as dating and pornography, with the purpose of using the wide dissemination power of social media to contact potential victims in order to carry out subsequent fraud operations.
+
+  This type of technique can effectively disseminate fraud messages, inducing victims to enter fraudulent websites, provide personal data, or conduct transactions. Victims may thereby suffer personal data leakage or monetary, financial, and other losses.
+
 permissions: []
 platforms: []
-tools: []
+tools:
+  - id: TL0033
+    description: "可用於過濾社群貼文下大量重複或相似的留言。"
 mitigations: []
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0002.007
+      description: "偵測大量重複相似的留言或貼文。"
+    - id: D0001.012
+      description: "社群媒體文章常用話術建立信任並誘導後續聯繫。"
 
 external_references: []

@@ -20,6 +20,7 @@
 type: tactic # Fixed, immutable field
 id: "changeme" # Recommended to match the file name
 name: "changeme" # Human-readable, no wrap
+name_en: "changeme" # English name, optional, no wrap
 phase_id: "changeme" # Belongs to which phase by ID
 
 # Supplementary Information (Optional)
@@ -28,6 +29,8 @@ phase_id: "changeme" # Belongs to which phase by ID
 # Note:
 # Please remove unused fields and use `[]` for empty arrays.
 description: |
+  changeme
+description_en: |
   changeme
 
 external_references:

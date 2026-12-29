@@ -2,6 +2,7 @@
 type: technique
 id: T0005.001
 name: 網路釣魚
+name_en: "Phishing"
 tactic_id: TA0001
 description: |
   網路釣魚是一種常見的社交工程手法，詐騙者透過偽造的電子郵件、網站或訊息，誘導受害者點擊惡意連結或輸入機密資訊。釣魚攻擊的目的是取得機敏資訊，例如：帳號密碼、信用卡資訊或企業機密等。
@@ -12,12 +13,32 @@ description: |
   - 包含緊急措辭，例如：「您的帳戶已被鎖定，請立即驗證」。
   - 提供看似合法，但實際上惡意的連結或附件。
 
+description_en: |
+  Phishing is a common social engineering technique in which fraudsters use forged emails, websites, or messages to induce victims to click malicious links or enter confidential information. The purpose of a phishing attack is to obtain sensitive information, for example: account passwords, credit card information, or corporate secrets.
+
+  The main characteristics of phishing are as follows:
+
+  - Emails or messages usually claim to come from well-known institutions (for example: banks, e-commerce platforms).
+  - They contain urgent wording, for example: "Your account has been locked; please verify immediately".
+  - They provide links or attachments that appear legitimate but are in fact malicious.
+
 permissions: []
 platforms: []
-tools: []
-mitigations: []
+tools:
+  - id: TL0032
+    description: "可用於查詢連結是否為已知釣魚網站。"
+mitigations:
+  - id: M0002
+    description: "檢查網址結構、相似域名與網站註冊資訊，可辨識詐騙或釣魚網站。"
+    description_en: "Checking URL structure, lookalike domains, and site registration can identify scam or phishing sites."
+  - id: M0011
+    description: "防毒軟體可偵測並阻擋惡意程式與網路釣魚攻擊。"
+    description_en: "Antivirus software can detect and block malware and phishing attacks."
 detection:
-  description:
-  components: []
+  description: "可用下列偵測元件查核此手法相關的內容、行為、資通流或金流。"
+  description_en: "The following detection components can check content, behavior, communications, or fund flows related to this technique."
+  components:
+    - id: D0003.001
+      description: "分析網域註冊資訊與是否涉及已知惡意活動。"
 
 external_references: []
